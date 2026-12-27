@@ -300,6 +300,7 @@ func _update_seen() -> void:
 			continue
 		if (node as Node3D).global_position.distance_to(player.global_position) < 7.5:
 			_seen_ids[id] = true
+			_save_progress()
 			_show_msg("BEARDEX: A NEW PUFFLE SEEN!")
 			if _dex_panel != null and _dex_panel.visible:
 				_refresh_dex()
@@ -525,6 +526,7 @@ func _on_pickup(kind: String) -> void:
 		var power: String = {"puffle_red": "fire", "puffle_yellow": "honey", "puffle_crystal": "crystal"}.get(kind, "")
 		if power != "":
 			player.call("apply_power", power)
+		_save_progress()
 	_update_hud()
 
 func _on_power_collected(item_kind: String) -> void:
@@ -665,6 +667,7 @@ func _on_puffle_caught(type_id: String) -> void:
 	_seen_ids[type_id] = true
 	caught_count = _caught_ids.size()
 	_caught_label.text = "CAUGHT  %d" % caught_count
+	_save_progress()
 	_show_msg("CAUGHT %s!" % String(dex_entry(type_id).get("name", "A PUFFLE")).to_upper())
 	if _dex_panel != null and _dex_panel.visible:
 		_refresh_dex()
