@@ -6,7 +6,7 @@
     "companion_entries": 160,
     "companion_families": 1
   },
-  "description": "Habitat eligibility index for the existing Super Bear Rush Beardex and Companion Puffle chapter. Every existing roster entry is retained once; habitat assignments are based on family domain and elemental family hints. This is an encounter registry, not proof that all models or spawn points are already present in the live world.",
+  "description": "Habitat eligibility index for the existing Super Bear Rush Beardex and Companion Puffle chapter. Every existing roster entry is retained once; habitat assignments are based on family domain and elemental family hints. This is an encounter registry, not proof that all models or spawn points are already present in the live world. Explicit insect-family and cyber/pixel-family habitat affinities ensure Bug and Steel biomes have eligible families.",
   "family_habitats": {
     "classic": [
       "normal",
@@ -46,8 +46,8 @@
       "ground"
     ],
     "cyber": [
-      "fairy",
-      "grass"
+      "steel",
+      "electric"
     ],
     "angel": [
       "psychic",
@@ -82,8 +82,8 @@
       "grass"
     ],
     "pixel": [
-      "fairy",
-      "grass"
+      "steel",
+      "psychic"
     ],
     "blackhole": [
       "dark",
@@ -180,11 +180,12 @@
       "normal"
     ],
     "animal-butterfly": [
-      "normal",
+      "bug",
+      "fairy",
       "grass"
     ],
     "animal-bee": [
-      "normal",
+      "bug",
       "grass"
     ],
     "animal-tiger": [
@@ -582,12 +583,6 @@
       "ap_bear_baby",
       "ap_bear_sprite",
       "ap_bear_guardian",
-      "ap_butterfly_baby",
-      "ap_butterfly_sprite",
-      "ap_butterfly_guardian",
-      "ap_bee_baby",
-      "ap_bee_sprite",
-      "ap_bee_guardian",
       "ap_squishygummies_baby",
       "ap_squishygummies_sprite",
       "ap_squishygummies_guardian",
@@ -828,6 +823,18 @@
       "pb_elemental_secret",
       "pb_elemental_ultimate",
       "pb_elemental_transcendent",
+      "pb_cyber_common",
+      "pb_cyber_uncommon",
+      "pb_cyber_rare",
+      "pb_cyber_superrare",
+      "pb_cyber_epic",
+      "pb_cyber_legendary",
+      "pb_cyber_mythical",
+      "pb_cyber_celestial",
+      "pb_cyber_divine",
+      "pb_cyber_secret",
+      "pb_cyber_ultimate",
+      "pb_cyber_transcendent",
       "pb_mythic_common",
       "pb_mythic_uncommon",
       "pb_mythic_rare",
@@ -924,18 +931,6 @@
       "pb_fluffy_secret",
       "pb_fluffy_ultimate",
       "pb_fluffy_transcendent",
-      "pb_cyber_common",
-      "pb_cyber_uncommon",
-      "pb_cyber_rare",
-      "pb_cyber_superrare",
-      "pb_cyber_epic",
-      "pb_cyber_legendary",
-      "pb_cyber_mythical",
-      "pb_cyber_celestial",
-      "pb_cyber_divine",
-      "pb_cyber_secret",
-      "pb_cyber_ultimate",
-      "pb_cyber_transcendent",
       "pb_plushie_common",
       "pb_plushie_uncommon",
       "pb_plushie_rare",
@@ -996,18 +991,6 @@
       "pb_toon_secret",
       "pb_toon_ultimate",
       "pb_toon_transcendent",
-      "pb_pixel_common",
-      "pb_pixel_uncommon",
-      "pb_pixel_rare",
-      "pb_pixel_superrare",
-      "pb_pixel_epic",
-      "pb_pixel_legendary",
-      "pb_pixel_mythical",
-      "pb_pixel_celestial",
-      "pb_pixel_divine",
-      "pb_pixel_secret",
-      "pb_pixel_ultimate",
-      "pb_pixel_transcendent",
       "pb_butterfly_common",
       "pb_butterfly_uncommon",
       "pb_butterfly_rare",
@@ -1430,6 +1413,18 @@
       "pb_angel_secret",
       "pb_angel_ultimate",
       "pb_angel_transcendent",
+      "pb_pixel_common",
+      "pb_pixel_uncommon",
+      "pb_pixel_rare",
+      "pb_pixel_superrare",
+      "pb_pixel_epic",
+      "pb_pixel_legendary",
+      "pb_pixel_mythical",
+      "pb_pixel_celestial",
+      "pb_pixel_divine",
+      "pb_pixel_secret",
+      "pb_pixel_ultimate",
+      "pb_pixel_transcendent",
       "pb_blackhole_common",
       "pb_blackhole_uncommon",
       "pb_blackhole_rare",
@@ -1491,7 +1486,14 @@
       "mp_divinetier_world_serpent",
       "mp_divinetier_hollow_guardian"
     ],
-    "bug": [],
+    "bug": [
+      "ap_butterfly_baby",
+      "ap_butterfly_sprite",
+      "ap_butterfly_guardian",
+      "ap_bee_baby",
+      "ap_bee_sprite",
+      "ap_bee_guardian"
+    ],
     "rock": [
       "pb_crystal_common",
       "pb_crystal_uncommon",
@@ -1733,8 +1735,7 @@
       "ap_voidlynx_sprite",
       "ap_voidlynx_guardian"
     ],
-    "steel": [],
-    "fairy": [
+    "steel": [
       "pb_cyber_common",
       "pb_cyber_uncommon",
       "pb_cyber_rare",
@@ -1747,6 +1748,20 @@
       "pb_cyber_secret",
       "pb_cyber_ultimate",
       "pb_cyber_transcendent",
+      "pb_pixel_common",
+      "pb_pixel_uncommon",
+      "pb_pixel_rare",
+      "pb_pixel_superrare",
+      "pb_pixel_epic",
+      "pb_pixel_legendary",
+      "pb_pixel_mythical",
+      "pb_pixel_celestial",
+      "pb_pixel_divine",
+      "pb_pixel_secret",
+      "pb_pixel_ultimate",
+      "pb_pixel_transcendent"
+    ],
+    "fairy": [
       "pb_angel_common",
       "pb_angel_uncommon",
       "pb_angel_rare",
@@ -1759,18 +1774,6 @@
       "pb_angel_secret",
       "pb_angel_ultimate",
       "pb_angel_transcendent",
-      "pb_pixel_common",
-      "pb_pixel_uncommon",
-      "pb_pixel_rare",
-      "pb_pixel_superrare",
-      "pb_pixel_epic",
-      "pb_pixel_legendary",
-      "pb_pixel_mythical",
-      "pb_pixel_celestial",
-      "pb_pixel_divine",
-      "pb_pixel_secret",
-      "pb_pixel_ultimate",
-      "pb_pixel_transcendent",
       "pb_glowmoth_common",
       "pb_glowmoth_uncommon",
       "pb_glowmoth_rare",
@@ -1792,6 +1795,9 @@
       "ap_deer_baby",
       "ap_deer_sprite",
       "ap_deer_guardian",
+      "ap_butterfly_baby",
+      "ap_butterfly_sprite",
+      "ap_butterfly_guardian",
       "ap_squishy_baby",
       "ap_squishy_sprite",
       "ap_squishy_guardian",
@@ -3482,8 +3488,8 @@
       "tier": "common",
       "stars": 1,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3496,8 +3502,8 @@
       "tier": "uncommon",
       "stars": 2,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3510,8 +3516,8 @@
       "tier": "rare",
       "stars": 3,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3524,8 +3530,8 @@
       "tier": "superrare",
       "stars": 4,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3538,8 +3544,8 @@
       "tier": "epic",
       "stars": 5,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3552,8 +3558,8 @@
       "tier": "legendary",
       "stars": 6,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3566,8 +3572,8 @@
       "tier": "mythical",
       "stars": 7,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3580,8 +3586,8 @@
       "tier": "celestial",
       "stars": 8,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3594,8 +3600,8 @@
       "tier": "divine",
       "stars": 9,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3608,8 +3614,8 @@
       "tier": "secret",
       "stars": 10,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3622,8 +3628,8 @@
       "tier": "ultimate",
       "stars": 11,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -3636,8 +3642,8 @@
       "tier": "transcendent",
       "stars": 12,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "electric"
       ],
       "special": false,
       "companion": false
@@ -4994,8 +5000,8 @@
       "tier": "common",
       "stars": 1,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5008,8 +5014,8 @@
       "tier": "uncommon",
       "stars": 2,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5022,8 +5028,8 @@
       "tier": "rare",
       "stars": 3,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5036,8 +5042,8 @@
       "tier": "superrare",
       "stars": 4,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5050,8 +5056,8 @@
       "tier": "epic",
       "stars": 5,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5064,8 +5070,8 @@
       "tier": "legendary",
       "stars": 6,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5078,8 +5084,8 @@
       "tier": "mythical",
       "stars": 7,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5092,8 +5098,8 @@
       "tier": "celestial",
       "stars": 8,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5106,8 +5112,8 @@
       "tier": "divine",
       "stars": 9,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5120,8 +5126,8 @@
       "tier": "secret",
       "stars": 10,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5134,8 +5140,8 @@
       "tier": "ultimate",
       "stars": 11,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -5148,8 +5154,8 @@
       "tier": "transcendent",
       "stars": 12,
       "habitats": [
-        "fairy",
-        "grass"
+        "steel",
+        "psychic"
       ],
       "special": false,
       "companion": false
@@ -7210,7 +7216,8 @@
       "tier": "Rare",
       "stars": 3,
       "habitats": [
-        "normal",
+        "bug",
+        "fairy",
         "grass"
       ],
       "special": false,
@@ -7224,7 +7231,8 @@
       "tier": "Rare",
       "stars": 3,
       "habitats": [
-        "normal",
+        "bug",
+        "fairy",
         "grass"
       ],
       "special": false,
@@ -7238,7 +7246,8 @@
       "tier": "Rare",
       "stars": 3,
       "habitats": [
-        "normal",
+        "bug",
+        "fairy",
         "grass"
       ],
       "special": false,
@@ -7252,7 +7261,7 @@
       "tier": "Rare",
       "stars": 3,
       "habitats": [
-        "normal",
+        "bug",
         "grass"
       ],
       "special": false,
@@ -7266,7 +7275,7 @@
       "tier": "Rare",
       "stars": 3,
       "habitats": [
-        "normal",
+        "bug",
         "grass"
       ],
       "special": false,
@@ -7280,7 +7289,7 @@
       "tier": "Rare",
       "stars": 3,
       "habitats": [
-        "normal",
+        "bug",
         "grass"
       ],
       "special": false,
