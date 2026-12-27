@@ -25,6 +25,10 @@ var _clear_label: Label
 # ROUND 9 HUD + Beardex state
 var _hearts_label: Label
 var _caught_label: Label
+var _xp_label: Label
+var experience_points := 0
+var player_level := 1
+const PROFILE_SAVE_PATH := "user://super_bear_rush_profile.json"
 var _msg_label: Label
 var _msg_until := 0.0
 var _boss_holder: Control
@@ -126,6 +130,7 @@ func _ready() -> void:
 			_out_dir = a.trim_prefix("--out=")
 	_build_environment()
 	_load_beardex()
+	_load_profile()
 	course = CourseScript.new()
 	add_child(course)
 	course.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -277,6 +282,7 @@ func _update_seen() -> void:
 			continue
 		if (node as Node3D).global_position.distance_to(player.global_position) < 7.5:
 			_seen_ids[id] = true
+			_grant_xp(10, "new Puffle discovered")
 			_show_msg("BEARDEX: A NEW PUFFLE SEEN!")
 			if _dex_panel != null and _dex_panel.visible:
 				_refresh_dex()
@@ -439,6 +445,14 @@ func _build_hud() -> void:
 	world_label.label_settings = ws
 	world_label.position = Vector2(830, 16)
 	layer.add_child(world_label)
+	_xp_label = Label.new()
+	_xp_label.text = "LEVEL %d  ·  XP %d/%d" % [player_level, experience_points, xp_to_next_level()]
+	_xp_label.add_theme_font_size_override("font_size", 23)
+	_xp_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.48))
+	_xp_label.add_theme_color_override("font_outline_color", Color(0.16, 0.08, 0.03))
+	_xp_label.add_theme_constant_override("outline_size", 7)
+	_xp_label.position = Vector2(830, 58)
+	layer.add_child(_xp_label)
 	var pause_button := _make_menu_button("Ⅱ  PAUSE")
 	pause_button.custom_minimum_size = Vector2(170, 52)
 	pause_button.add_theme_font_size_override("font_size", 20)
@@ -852,6 +866,7 @@ func _restart_adventure() -> void:
 func _on_pickup(kind: String) -> void:
 	if kind == "coin" or kind == "stomp":
 		coins += 1
+		_grant_xp(5, "coin collected")
 		# raising: gathering coins with a companion buddy alongside
 		# slowly raises that companion's bond (see BOND note above)
 		if is_companion(buddy_type):
@@ -861,10 +876,12 @@ func _on_pickup(kind: String) -> void:
 				_grant_buddy_bond(1)
 	elif kind.begins_with("star"):
 		star_coins += 1
+		_grant_xp(50, "star found")
 	elif kind.begins_with("puffle"):
 		# ROUND 6: a found hidden puffle is the bonus — and grabbing it
 		# grants its colour's power on the spot, like the blocks do
 		puffles_found += 1
+		_grant_xp(35, "hidden Puffle found")
 		var power: String = {"puffle_red": "fire", "puffle_yellow": "honey", "puffle_crystal": "crystal"}.get(kind, "")
 		if power != "":
 			player.call("apply_power", power)
@@ -883,10 +900,13 @@ func _update_hud() -> void:
 	_coin_label.text = "COINS  %d" % coins
 	_star_label.text = "STAR COINS  %d/3" % star_coins
 	_puffle_label.text = "PUFFLES  %d/%d" % [puffles_found, _puffle_total]
+	if _xp_label != null:
+		_xp_label.text = "LEVEL %d  ·  XP %d/%d" % [player_level, experience_points, xp_to_next_level()]
 
 func _on_flag() -> void:
 	cleared = true
 	_clear_label.visible = true
+	_grant_xp(150, "stage cleared")
 	if is_companion(buddy_type):
 		_grant_buddy_bond(2) # finishing the course together raises the bond
 
@@ -910,6 +930,7 @@ func _on_companion_extracted(dex_id: String, spot: String) -> void:
 		_extracted_spots[spot] = true
 		puffles_found += 1
 		_update_hud()
+	_grant_xp(40, "companion extracted")
 	var e := dex_entry(dex_id)
 	_show_msg("EXTRACTED %s (%s)! BEARDEX STAMPED" % [String(e.get("name", "COMPANION")).to_upper(), String(e.get("finish", "")).to_upper()])
 	if _dex_panel != null and _dex_panel.visible:
@@ -976,6 +997,78 @@ func play_static_duet() -> bool:
 	_show_msg("THE NEST IS QUIET — EXTRACT A WILD COMPANION FIRST")
 	return false
 
+
+# ------------------------------------------------------------ PROFILE / XP
+func xp_to_next_level() -> int:
+	return 100 + maxi(0, player_level - 1) * 50
+
+func _grant_xp(amount: int, reason: String) -> void:
+	if amount <= 0:
+		return
+	experience_points += amount
+	var levels_gained := 0
+	while experience_points >= xp_to_next_level():
+		experience_points -= xp_to_next_level()
+		player_level += 1
+		levels_gained += 1
+	_update_hud()
+	if levels_gained > 0:
+		_show_msg("LEVEL UP!  LEVEL %d  ·  %s" % [player_level, reason.to_upper()])
+	_save_profile()
+
+func _load_profile() -> void:
+	if not FileAccess.file_exists(PROFILE_SAVE_PATH):
+		return
+	var file := FileAccess.open(PROFILE_SAVE_PATH, FileAccess.READ)
+	if file == null:
+		return
+	var parsed = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary or int(parsed.get("schema_version", 0)) > 1:
+		return
+	var data: Dictionary = parsed
+	experience_points = maxi(0, int(data.get("experience_points", 0)))
+	player_level = maxi(1, int(data.get("player_level", 1)))
+	coins = maxi(0, int(data.get("coins", 0)))
+	star_coins = maxi(0, int(data.get("star_coins", 0)))
+	puffles_found = maxi(0, int(data.get("puffles_found", 0)))
+	for id in data.get("seen_ids", []):
+		_seen_ids[String(id)] = true
+	for id in data.get("caught_ids", []):
+		_caught_ids[String(id)] = true
+	for id in data.get("mastered_ids", []):
+		_mastered_ids[String(id)] = true
+	for spot in data.get("extracted_spots", []):
+		_extracted_spots[String(spot)] = true
+	var saved_companions = data.get("companions", [])
+	if saved_companions is Array:
+		_companions = saved_companions.duplicate(true)
+	caught_count = _caught_ids.size()
+
+func _save_profile() -> void:
+	var data := {
+		"schema_version": 1,
+		"player_level": player_level,
+		"experience_points": experience_points,
+		"coins": coins,
+		"star_coins": star_coins,
+		"puffles_found": puffles_found,
+		"seen_ids": _seen_ids.keys(),
+		"caught_ids": _caught_ids.keys(),
+		"companions": _companions,
+		"mastered_ids": _mastered_ids.keys(),
+		"extracted_spots": _extracted_spots.keys()
+	}
+	var file := FileAccess.open(PROFILE_SAVE_PATH, FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(data))
+		file.close()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_save_profile()
+
+
 # ------------------------------------------------------------------ ROUND 9 handlers
 func _on_health_changed(h: int, m: int) -> void:
 	if _hearts_label != null:
@@ -1014,6 +1107,7 @@ func _on_puffle_caught(type_id: String) -> void:
 	_seen_ids[type_id] = true
 	caught_count = _caught_ids.size()
 	_caught_label.text = "CAUGHT  %d" % caught_count
+	_grant_xp(35, "Puffle caught")
 	_show_msg("CAUGHT %s!" % String(dex_entry(type_id).get("name", "A PUFFLE")).to_upper())
 	if _dex_panel != null and _dex_panel.visible:
 		_refresh_dex()
@@ -1024,6 +1118,7 @@ func _on_boss_health(hp: int, max_hp: int) -> void:
 
 func _on_boss_defeated() -> void:
 	_boss_holder.visible = false
+	_grant_xp(100, "boss defeated")
 	_show_msg("BOSS DOWN! THE WAY TO THE FLAG IS OPEN — AND THE PORTAL GLOWS")
 
 func _on_portal_traveled() -> void:
