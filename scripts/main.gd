@@ -8,6 +8,7 @@ extends Node3D
 const PlayerScript := preload("res://scripts/player.gd")
 const CourseScript := preload("res://scripts/course.gd")
 const ClimateScript := preload("res://scripts/world_climate.gd")
+const ArmyverseCosmosScript := preload("res://scripts/armyverse_cosmos.gd")
 const PuffleModelLibrary := preload("res://scripts/puffle_model_library.gd")
 
 var player: CharacterBody3D
