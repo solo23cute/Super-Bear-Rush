@@ -19,6 +19,7 @@ signal puffle_caught(type_id: String)
 signal boss_health_changed(hp: int, max_hp: int)
 signal boss_defeated
 signal portal_traveled(galaxy_id: int, world_id: int, dish_id: int)
+signal dish_power_collected(dish_name: String)
 # COMPANION PUFFLES (sprite rollout): extraction + glitch nest
 signal companion_extracted(dex_id: String, spot: String)
 signal companion_spooked(dex_id: String, spot: String)
@@ -2816,6 +2817,8 @@ func _on_power_item_body(body: Node3D, area: Area3D) -> void:
 		return
 	_power_items.erase(area)
 	emit_signal("power_collected", String(area.get_meta("kind")))
+	if area.has_meta("dish_name"):
+		emit_signal("dish_power_collected", String(area.get_meta("dish_name")))
 	area.queue_free()
 
 func _make_enemy(pos: Vector3, patrol_range: float, speed: float, phase: float) -> void:
@@ -3965,3 +3968,17 @@ func cosmos_world_stage(world_id: int) -> Dictionary:
 	var d := ArmyverseCosmosScript.dish(int(w.get("dish_id", 1)))
 	w["dish_powerup"] = d
 	return w
+
+## Spawn one of SpriteHollow's 400 edible power-ups as a collectible orb.
+func spawn_cosmos_dish_powerup(dish_id: int, at: Vector3) -> void:
+	var dish := ArmyverseCosmosScript.dish(dish_id)
+	var effect := String(dish.get("effect", "magnet"))
+	var kind := "puffle_" + effect
+	if effect == "rainbow_dash":
+		kind = "puffle_rainbowDash"
+	elif effect == "double_rewards":
+		kind = "puffle_doubleRewards"
+	_build_catalog_power_pickup(kind, at)
+	if not _power_items.is_empty():
+		_power_items.back().set_meta("dish_id", dish_id)
+		_power_items.back().set_meta("dish_name", String(dish.get("name", "Cosmic Dish")))
