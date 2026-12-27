@@ -21,6 +21,7 @@ on:
       - 'assets/**'
       - 'scenes/**'
       - 'scripts/**'
+      - 'tests/**'
       - 'project.godot'
       - 'tools/verify_models.py'
       - '.github/workflows/godot-validation.yml'
