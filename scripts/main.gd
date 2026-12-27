@@ -144,6 +144,10 @@ func _ready() -> void:
 	_climate_director.call("set_biome", "normal")
 	_load_beardex()
 	_load_profile()
+	for cosmos_id in _caught_ids.keys() + _seen_ids.keys():
+		var cosmos_key := String(cosmos_id)
+		if cosmos_key.begins_with("spritehollow_"):
+			_register_cosmos_bloodline(int(cosmos_key.trim_prefix("spritehollow_")))
 	course = CourseScript.new()
 	add_child(course)
 	course.process_mode = Node.PROCESS_MODE_PAUSABLE
@@ -1732,6 +1736,20 @@ func _on_boss_defeated() -> void:
 	_grant_xp(100, "boss defeated")
 	_show_msg("BOSS DOWN! THE WAY TO THE FLAG IS OPEN — AND THE PORTAL GLOWS")
 
+func _register_cosmos_bloodline(bloodline_id: int) -> void:
+	var bloodline := ArmyverseCosmosScript.bloodline(bloodline_id)
+	var galaxy := ArmyverseCosmosScript.galaxy(int(bloodline["galaxy_id"]))
+	var family_key := "cosmos_%07d" % int(bloodline["family_id"])
+	if not _dex_family_by_key.has(family_key):
+		var cosmos_family := {"key": family_key, "name": "Cosmos Family %07d" % int(bloodline["family_id"]), "domain": String(galaxy["name"]), "element": String(bloodline["element"])}
+		_dex_families.append(cosmos_family)
+		_dex_family_by_key[family_key] = cosmos_family
+	var dex_id := "spritehollow_%04d" % bloodline_id
+	if not _dex_by_id.has(dex_id):
+		var entry := {"id": dex_id, "name": String(bloodline["name"]), "family": family_key, "rarity": String(bloodline["rarity"]), "domain": String(galaxy["name"]), "model": String(bloodline["model_id"]), "element": String(bloodline["element"]), "bloodline_id": bloodline_id, "companion": true}
+		_dex_entries.append(entry)
+		_dex_by_id[dex_id] = entry
+
 func _on_dish_power_collected(dish_name: String) -> void:
 	_show_msg("DISH POWER-UP: " + dish_name.to_upper())
 
@@ -1741,17 +1759,7 @@ func _on_portal_traveled(galaxy_id: int, world_id: int, dish_id: int) -> void:
 	var world := ArmyverseCosmosScript.world(world_id)
 	var dish := ArmyverseCosmosScript.dish(dish_id)
 	var bloodline_id := posmod(world_id * 97, ArmyverseCosmosScript.BLOODLINE_COUNT) + 1
-	var bloodline := ArmyverseCosmosScript.bloodline(bloodline_id)
-	var family_key := "cosmos_%03d" % int(bloodline["family_id"])
-	if not _dex_family_by_key.has(family_key):
-		var cosmos_family := {"key": family_key, "name": "Cosmos Family %03d" % int(bloodline["family_id"]), "domain": String(galaxy["name"]), "element": String(bloodline["element"])}
-		_dex_families.append(cosmos_family)
-		_dex_family_by_key[family_key] = cosmos_family
-	var bloodline_dex_id := "spritehollow_%04d" % bloodline_id
-	if not _dex_by_id.has(bloodline_dex_id):
-		var bloodline_entry := {"id": bloodline_dex_id, "name": String(bloodline["name"]), "family": family_key, "rarity": String(bloodline["rarity"]), "domain": String(galaxy["name"]), "model": String(bloodline["model_id"]), "element": String(bloodline["element"]), "bloodline_id": bloodline_id, "companion": true}
-		_dex_entries.append(bloodline_entry)
-		_dex_by_id[bloodline_dex_id] = bloodline_entry
+	_register_cosmos_bloodline(bloodline_id)
 	if course != null and course.has_method("spawn_cosmos_bloodline"):
 		course.call("spawn_cosmos_bloodline", bloodline_id, Vector3(4.5, 0.35, -18.0))
 	if course != null and course.has_method("spawn_cosmos_dish_powerup"):
