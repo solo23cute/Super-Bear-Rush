@@ -145,6 +145,8 @@ func _ready() -> void:
 	_load_progress()
 	_build_hud()
 	_update_hud()
+	_caught_label.text = "CAUGHT  %d" % caught_count
+	_clear_label.visible = cleared
 	if _smoke_mode:
 		_run_smoke()
 	elif _capture_mode:
