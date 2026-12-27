@@ -37,6 +37,7 @@ var _facing := 0.0 ## yaw; bear model faces +Z at yaw 0
 var _anim_t := 0.0
 var _coyote := 0.0
 var _jump_buffer := 0.0
+var _air_jumps_left := 0
 var _was_on_floor := true
 var _squash := 0.0 ## seconds left of landing squash
 
@@ -372,7 +373,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = move_toward(velocity.y, clampf((target_y - global_position.y) * 5.0, -2.4, 2.4), 26.0 * delta)
 		_coyote = 0.10
 	elif not is_on_floor():
-		velocity.y -= GRAVITY * delta
+		var gravity_scale := 0.42 if power == "bee" else 1.0
+		if power in ["wing", "cloud", "squirrel"] and Input.is_action_pressed("jump") and velocity.y < 0.0:
+			gravity_scale = 0.30 # hold jump to glide / slow the fall
+		velocity.y -= GRAVITY * gravity_scale * delta
 		_coyote -= delta
 	else:
 		_coyote = 0.10
@@ -381,7 +385,12 @@ func _physics_process(delta: float) -> void:
 	if input_enabled and not celebrating:
 		if Input.is_action_just_pressed("jump"):
 			if rolling:
+				# Rock-form roll hop preserves momentum on uncurl.
 				set_rolling(false)
+				if power == "rock":
+					velocity.y = JUMP_VEL * 1.18
+					velocity.x *= 1.12
+					velocity.z *= 1.12
 				_jump_buffer = 0.0
 			else:
 				_jump_buffer = 0.10
@@ -391,6 +400,11 @@ func _physics_process(delta: float) -> void:
 			velocity.y = 7.5 if swimming else JUMP_VEL
 			_jump_buffer = 0.0
 			_coyote = 0.0
+			_air_jumps_left = 1 if power in ["wing", "cloud", "bee", "squirrel"] else 0
+		elif _jump_buffer > 0.0 and _air_jumps_left > 0 and not swimming:
+			velocity.y = JUMP_VEL * 0.82
+			_air_jumps_left -= 1
+			_jump_buffer = 0.0
 		if power == "fire" and Input.is_action_just_pressed("toss"):
 			toss_fireball()
 		if Input.is_action_just_pressed("capture"):
@@ -401,7 +415,8 @@ func _physics_process(delta: float) -> void:
 	if rolling:
 		if dir.length() > 0.1:
 			_roll_idle = 0.0
-			var rt := dir * (ROLL_SPEED * (1.25 if boost_left > 0.0 else 1.0))
+			var roll_power := 1.35 if power == "rock" else 1.0
+			var rt := dir * (ROLL_SPEED * roll_power * (1.25 if boost_left > 0.0 else 1.0))
 			velocity.x = move_toward(velocity.x, rt.x, 30.0 * delta)
 			velocity.z = move_toward(velocity.z, rt.z, 30.0 * delta)
 		else:
@@ -418,6 +433,8 @@ func _physics_process(delta: float) -> void:
 		var target := dir * SPEED
 		if boost_left > 0.0:
 			target *= 1.45
+		if power == "ice":
+			target *= 1.22
 		if swimming:
 			target *= 0.55
 		if celebrating:
@@ -632,11 +649,39 @@ func power_display() -> String:
 			return "POWER: HONEY GLOW"
 		"crystal":
 			return "POWER: CRYSTAL SHIELD"
+		"wing":
+			return "POWER: SKY WINGS"
+		"cloud":
+			return "POWER: CLOUD HOPPER"
+		"ice":
+			return "POWER: FROST DASH"
+		"rock":
+			return "POWER: BOULDER ROLL"
+		"bubble":
+			return "POWER: BUBBLE BURST"
+		"boomerang":
+			return "POWER: RETURNING ORB"
+		"cat":
+			return "POWER: CLAW CLIMBER"
+		"propeller":
+			return "POWER: PROPELLER LIFT"
+		"drill":
+			return "POWER: TUNNEL DRILL"
+		"leaf":
+			return "POWER: TAIL GLIDER"
+		"bee":
+			return "POWER: HONEY WINGS"
+		"squirrel":
+			return "POWER: GLIDE SUIT"
 	return ""
 
 func apply_power(kind: String) -> void:
+	var supported := ["big", "fire", "honey", "crystal", "wing", "cloud", "ice", "rock", "bubble", "boomerang", "cat", "propeller", "drill", "leaf", "bee", "squirrel"]
+	if not supported.has(kind):
+		return
 	power = kind
 	power_left = 12.0 if kind == "honey" else 0.0
+	_air_jumps_left = 0
 	_refresh_power_visuals()
 	emit_signal("power_changed", power_display())
 
