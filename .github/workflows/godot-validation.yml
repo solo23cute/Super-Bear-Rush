@@ -1,0 +1,77 @@
+name: Godot validation
+
+on:
+  push:
+    branches:
+      - main
+      - "fix/**"
+      - "feature/**"
+    paths:
+      - 'assets/**'
+      - 'scenes/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'project.godot'
+      - 'tools/verify_models.py'
+      - '.github/workflows/godot-validation.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'assets/**'
+      - 'scenes/**'
+      - 'scripts/**'
+      - 'tests/**'
+      - 'project.godot'
+      - 'tools/verify_models.py'
+      - '.github/workflows/godot-validation.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: godot-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v5
+
+      - name: Install Godot 4.4.1
+        run: |
+          set -euo pipefail
+          curl -L --fail --retry 3 \
+            https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_linux.x86_64.zip \
+            -o /tmp/godot.zip
+          mkdir -p /tmp/godot
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          chmod +x /tmp/godot/Godot_v4.4.1-stable_linux.x86_64
+          echo "GODOT=/tmp/godot/Godot_v4.4.1-stable_linux.x86_64" >> "$GITHUB_ENV"
+
+      - name: Verify all 13 bundled Companion Puffle models
+        run: |
+          python3 -m pip install --quiet numpy pillow
+          python3 tools/verify_models.py
+
+      - name: Import project and parse scripts
+        run: |
+          "$GODOT" --headless --editor --path . --quit
+
+      - name: Load all 13 companion models through Godot
+        run: |
+          "$GODOT" --headless --path . --script res://tests/companion_model_smoke.gd
+
+      - name: Run headless gameplay smoke checks
+        run: |
+          set -o pipefail
+          "$GODOT" --headless --path . -- --smoke 2>&1 | tee godot-smoke.log
+
+      - name: Upload smoke log
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: godot-smoke-log
+          path: godot-smoke.log
+          if-no-files-found: ignore

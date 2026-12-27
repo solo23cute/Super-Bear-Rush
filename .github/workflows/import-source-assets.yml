@@ -1,0 +1,58 @@
+name: Import source game assets
+
+on:
+  push:
+    branches:
+      - fix/single-player-no-puffle-followers
+    paths:
+      - '.github/workflows/import-source-assets.yml'
+      - 'tools/import_source_assets.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-assets:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out Super Bear Rush working branch
+        uses: actions/checkout@v5
+        with:
+          ref: fix/single-player-no-puffle-followers
+
+      - name: Check out Candy Rush source
+        uses: actions/checkout@v5
+        with:
+          repository: solo23cute/Candy-Rush-mobile-game-
+          ref: main
+          path: _asset_sources/candy-rush
+
+      - name: Check out Puffle Rush source
+        uses: actions/checkout@v5
+        with:
+          repository: solo23cute/puffle-rush
+          ref: main
+          path: _asset_sources/puffle-rush
+
+      - name: Check out SpriteHollow source
+        uses: actions/checkout@v5
+        with:
+          repository: solo23cute/SpriteHollow
+          ref: main
+          path: _asset_sources/spritehollow
+
+      - name: Copy source assets into isolated folders
+        run: python3 tools/import_source_assets.py
+
+      - name: Commit imported copies
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/imported
+          if git diff --cached --quiet; then
+            echo "No source asset changes to import."
+            exit 0
+          fi
+          git commit -m "Import preserved Candy Rush, Puffle Rush, and SpriteHollow assets"
+          git push origin HEAD:fix/single-player-no-puffle-followers

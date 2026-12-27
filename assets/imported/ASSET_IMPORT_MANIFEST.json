@@ -1,0 +1,5357 @@
+{
+  "purpose": "Source-preserving copies of game assets. Original repositories are never modified.",
+  "sources": {
+    "candy-rush": "solo23cute/Candy-Rush-mobile-game- (main)",
+    "puffle-rush": "solo23cute/puffle-rush (main)",
+    "spritehollow": "solo23cute/SpriteHollow (main)"
+  },
+  "asset_count": 761,
+  "total_bytes": 361655149,
+  "counts_by_source": {
+    "candy-rush": 133,
+    "puffle-rush": 6,
+    "spritehollow": 622
+  },
+  "counts_by_extension": {
+    ".bin": 1,
+    ".glb": 25,
+    ".gltf": 1,
+    ".jpeg": 1,
+    ".jpg": 60,
+    ".json": 45,
+    ".mp3": 2,
+    ".png": 614,
+    ".svg": 1,
+    ".ttf": 8,
+    ".webp": 3
+  },
+  "assets": [
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/Gemini_Generated_Image_srk9e0srk9e0srk9.jpeg",
+      "original_path": "app/src/main/assets/Gemini_Generated_Image_srk9e0srk9e0srk9.jpeg",
+      "bytes": 424624,
+      "extension": ".jpeg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/assets/island_grass.webp",
+      "original_path": "app/src/main/assets/assets/island_grass.webp",
+      "bytes": 109994,
+      "extension": ".webp"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/assets/puff-poster.jpg",
+      "original_path": "app/src/main/assets/assets/puff-poster.jpg",
+      "bytes": 424624,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/assets/sky.jpg",
+      "original_path": "app/src/main/assets/assets/sky.jpg",
+      "bytes": 1417794,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/assets/sparkle_gem.webp",
+      "original_path": "app/src/main/assets/assets/sparkle_gem.webp",
+      "bytes": 152710,
+      "extension": ".webp"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/assets/star_coin.webp",
+      "original_path": "app/src/main/assets/assets/star_coin.webp",
+      "bytes": 36526,
+      "extension": ".webp"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/model2/baseColor_1.jpg",
+      "original_path": "app/src/main/assets/model2/baseColor_1.jpg",
+      "bytes": 614860,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/model2/buffer.bin",
+      "original_path": "app/src/main/assets/model2/buffer.bin",
+      "bytes": 7773044,
+      "extension": ".bin"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/model2/metallicRoughness_1.jpg",
+      "original_path": "app/src/main/assets/model2/metallicRoughness_1.jpg",
+      "bytes": 131932,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/model2/optimized.gltf",
+      "original_path": "app/src/main/assets/model2/optimized.gltf",
+      "bytes": 2215,
+      "extension": ".gltf"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/blue_puffle.glb",
+      "original_path": "app/src/main/assets/models/blue_puffle.glb",
+      "bytes": 2477828,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/blue_puffle2.glb",
+      "original_path": "app/src/main/assets/models/blue_puffle2.glb",
+      "bytes": 2477828,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/blue_puffle_pr.glb",
+      "original_path": "app/src/main/assets/models/blue_puffle_pr.glb",
+      "bytes": 1470076,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/bunny.glb",
+      "original_path": "app/src/main/assets/models/bunny.glb",
+      "bytes": 496476,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/crystal_creature.glb",
+      "original_path": "app/src/main/assets/models/crystal_creature.glb",
+      "bytes": 2850528,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/crystal_creature2.glb",
+      "original_path": "app/src/main/assets/models/crystal_creature2.glb",
+      "bytes": 2850476,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/cute_penguin.glb",
+      "original_path": "app/src/main/assets/models/cute_penguin.glb",
+      "bytes": 2276372,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/donut_sphere.glb",
+      "original_path": "app/src/main/assets/models/donut_sphere.glb",
+      "bytes": 1080784,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/donut_sphere2.glb",
+      "original_path": "app/src/main/assets/models/donut_sphere2.glb",
+      "bytes": 2749604,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/fluffy_creature.glb",
+      "original_path": "app/src/main/assets/models/fluffy_creature.glb",
+      "bytes": 1080688,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/fluffy_creature2.glb",
+      "original_path": "app/src/main/assets/models/fluffy_creature2.glb",
+      "bytes": 2792612,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/fluffy_creature3.glb",
+      "original_path": "app/src/main/assets/models/fluffy_creature3.glb",
+      "bytes": 3053756,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/fluffy_creature_pr.glb",
+      "original_path": "app/src/main/assets/models/fluffy_creature_pr.glb",
+      "bytes": 1683356,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/galaxy_ram.glb",
+      "original_path": "app/src/main/assets/models/galaxy_ram.glb",
+      "bytes": 2879108,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/galaxy_ram2.glb",
+      "original_path": "app/src/main/assets/models/galaxy_ram2.glb",
+      "bytes": 2879108,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/penguin.glb",
+      "original_path": "app/src/main/assets/models/penguin.glb",
+      "bytes": 2276372,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/penguin2.glb",
+      "original_path": "app/src/main/assets/models/penguin2.glb",
+      "bytes": 2169140,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/pink_fluffy.glb",
+      "original_path": "app/src/main/assets/models/pink_fluffy.glb",
+      "bytes": 3053756,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/pr_crystal_creature.glb",
+      "original_path": "app/src/main/assets/models/pr_crystal_creature.glb",
+      "bytes": 1724408,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/pr_galaxy_ram.glb",
+      "original_path": "app/src/main/assets/models/pr_galaxy_ram.glb",
+      "bytes": 1919356,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/pr_penguin.glb",
+      "original_path": "app/src/main/assets/models/pr_penguin.glb",
+      "bytes": 1495868,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/puffle.glb",
+      "original_path": "app/src/main/assets/models/puffle.glb",
+      "bytes": 50212,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/puffle2.glb",
+      "original_path": "app/src/main/assets/models/puffle2.glb",
+      "bytes": 50220,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/puffle_copy.glb",
+      "original_path": "app/src/main/assets/models/puffle_copy.glb",
+      "bytes": 38244,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/models/puffle_new.glb",
+      "original_path": "app/src/main/assets/models/puffle_new.glb",
+      "bytes": 87668,
+      "extension": ".glb"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/blue_puffle2_base.png",
+      "original_path": "app/src/main/assets/textures/blue_puffle2_base.png",
+      "bytes": 100485,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/blue_puffle_pr.png",
+      "original_path": "app/src/main/assets/textures/blue_puffle_pr.png",
+      "bytes": 294276,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/bunny_base.png",
+      "original_path": "app/src/main/assets/textures/bunny_base.png",
+      "bytes": 7172,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/crystal_creature2_base.png",
+      "original_path": "app/src/main/assets/textures/crystal_creature2_base.png",
+      "bytes": 172254,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/cute_penguin_base.png",
+      "original_path": "app/src/main/assets/textures/cute_penguin_base.png",
+      "bytes": 80518,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/donut_sphere2_base.png",
+      "original_path": "app/src/main/assets/textures/donut_sphere2_base.png",
+      "bytes": 172769,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/fluffy_creature2_base.png",
+      "original_path": "app/src/main/assets/textures/fluffy_creature2_base.png",
+      "bytes": 96928,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/fluffy_creature3_base.png",
+      "original_path": "app/src/main/assets/textures/fluffy_creature3_base.png",
+      "bytes": 129657,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/fluffy_creature_pr.png",
+      "original_path": "app/src/main/assets/textures/fluffy_creature_pr.png",
+      "bytes": 298568,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/fluffy_face.png",
+      "original_path": "app/src/main/assets/textures/fluffy_face.png",
+      "bytes": 69982,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/galaxy_ram2_base.png",
+      "original_path": "app/src/main/assets/textures/galaxy_ram2_base.png",
+      "bytes": 149435,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/penguin2_base.png",
+      "original_path": "app/src/main/assets/textures/penguin2_base.png",
+      "bytes": 110764,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/penguin_base.png",
+      "original_path": "app/src/main/assets/textures/penguin_base.png",
+      "bytes": 8665,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/pr_crystal_creature.png",
+      "original_path": "app/src/main/assets/textures/pr_crystal_creature.png",
+      "bytes": 461216,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/pr_galaxy_ram.png",
+      "original_path": "app/src/main/assets/textures/pr_galaxy_ram.png",
+      "bytes": 523124,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/pr_penguin.png",
+      "original_path": "app/src/main/assets/textures/pr_penguin.png",
+      "bytes": 324095,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/puffle_face.png",
+      "original_path": "app/src/main/assets/textures/puffle_face.png",
+      "bytes": 64548,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/puffle_new_atlas.png",
+      "original_path": "app/src/main/assets/textures/puffle_new_atlas.png",
+      "bytes": 20065,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/assets/textures/sprinkles.jpg",
+      "original_path": "app/src/main/assets/textures/sprinkles.jpg",
+      "bytes": 82491,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_alien.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_alien.jpg",
+      "bytes": 156293,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_amethyst_caverns.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_amethyst_caverns.jpg",
+      "bytes": 185703,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_boba_lantern_lane.png",
+      "original_path": "app/src/main/res/drawable/level_design_boba_lantern_lane.png",
+      "bytes": 1554851,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_burger_boulevard.png",
+      "original_path": "app/src/main/res/drawable/level_design_burger_boulevard.png",
+      "bytes": 1566791,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_cafe.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_cafe.jpg",
+      "bytes": 160550,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_cake.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_cake.jpg",
+      "bytes": 159692,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_candy_cove_boardwalk.png",
+      "original_path": "app/src/main/res/drawable/level_design_candy_cove_boardwalk.png",
+      "bytes": 1911273,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_candy_critter_kingdom.png",
+      "original_path": "app/src/main/res/drawable/level_design_candy_critter_kingdom.png",
+      "bytes": 1374910,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_candy_rainbow_road.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_candy_rainbow_road.jpg",
+      "bytes": 215798,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_candy_runway.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_candy_runway.jpg",
+      "bytes": 1035539,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_carnival_pier.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_carnival_pier.jpg",
+      "bytes": 166726,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_celestial_temple.png",
+      "original_path": "app/src/main/res/drawable/level_design_celestial_temple.png",
+      "bytes": 1624550,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_chick.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_chick.jpg",
+      "bytes": 111960,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_chocolate_factory.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_chocolate_factory.jpg",
+      "bytes": 149363,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_churro_canyon.png",
+      "original_path": "app/src/main/res/drawable/level_design_churro_canyon.png",
+      "bytes": 865046,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_cloud_kingdom.png",
+      "original_path": "app/src/main/res/drawable/level_design_cloud_kingdom.png",
+      "bytes": 1323823,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_coral_reef.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_coral_reef.jpg",
+      "bytes": 214852,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_cotton_a.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_cotton_a.jpg",
+      "bytes": 149687,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_cotton_b.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_cotton_b.jpg",
+      "bytes": 150008,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_cotton_candy_carnival.png",
+      "original_path": "app/src/main/res/drawable/level_design_cotton_candy_carnival.png",
+      "bytes": 760152,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_crystal_cavern.png",
+      "original_path": "app/src/main/res/drawable/level_design_crystal_cavern.png",
+      "bytes": 1600146,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_crystal_kingdom.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_crystal_kingdom.jpg",
+      "bytes": 238900,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_crystal_nest.png",
+      "original_path": "app/src/main/res/drawable/level_design_crystal_nest.png",
+      "bytes": 1589097,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_cupcake_house.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_cupcake_house.jpg",
+      "bytes": 86625,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_donut_factory.png",
+      "original_path": "app/src/main/res/drawable/level_design_donut_factory.png",
+      "bytes": 2699367,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_dragon_palace.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_dragon_palace.jpg",
+      "bytes": 225658,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_dragonfire_lava_bridge.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_dragonfire_lava_bridge.jpg",
+      "bytes": 241362,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_dream.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_dream.jpg",
+      "bytes": 106316,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_frost_crystal_grotto.png",
+      "original_path": "app/src/main/res/drawable/level_design_frost_crystal_grotto.png",
+      "bytes": 1607301,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_frozen_aurora_bridge.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_frozen_aurora_bridge.jpg",
+      "bytes": 215537,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_garden.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_garden.jpg",
+      "bytes": 116672,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_gingerbread_aurora.png",
+      "original_path": "app/src/main/res/drawable/level_design_gingerbread_aurora.png",
+      "bytes": 2468236,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_gingerbread_galaxy.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_gingerbread_galaxy.jpg",
+      "bytes": 160898,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_glowing_mushroom_grove.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_glowing_mushroom_grove.jpg",
+      "bytes": 235606,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_golden_coop.png",
+      "original_path": "app/src/main/res/drawable/level_design_golden_coop.png",
+      "bytes": 1422989,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_golden_dragon_gate.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_golden_dragon_gate.jpg",
+      "bytes": 255998,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_golden_sky_temple.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_golden_sky_temple.jpg",
+      "bytes": 253637,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_gummy_egg.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_gummy_egg.jpg",
+      "bytes": 98858,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_gummy_jungle.png",
+      "original_path": "app/src/main/res/drawable/level_design_gummy_jungle.png",
+      "bytes": 1206515,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_gummy_parade.png",
+      "original_path": "app/src/main/res/drawable/level_design_gummy_parade.png",
+      "bytes": 1484446,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_gummy_rainbow.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_gummy_rainbow.jpg",
+      "bytes": 190332,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_ice_cream_cloudland.png",
+      "original_path": "app/src/main/res/drawable/level_design_ice_cream_cloudland.png",
+      "bytes": 1320812,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_ice_cream_sundae.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_ice_cream_sundae.jpg",
+      "bytes": 159216,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_jungle_temple.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_jungle_temple.jpg",
+      "bytes": 226024,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_jungle_waterfall_temple.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_jungle_waterfall_temple.jpg",
+      "bytes": 255866,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_lava_caverns.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_lava_caverns.jpg",
+      "bytes": 213257,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_marshmallow_meltdown.png",
+      "original_path": "app/src/main/res/drawable/level_design_marshmallow_meltdown.png",
+      "bytes": 1462003,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_moonlit_star_stairway.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_moonlit_star_stairway.jpg",
+      "bytes": 208075,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_mushroom_grove.png",
+      "original_path": "app/src/main/res/drawable/level_design_mushroom_grove.png",
+      "bytes": 1688409,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_neon_candy_arcade.png",
+      "original_path": "app/src/main/res/drawable/level_design_neon_candy_arcade.png",
+      "bytes": 2360762,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_neon_star_road.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_neon_star_road.jpg",
+      "bytes": 141650,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_new.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_new.jpg",
+      "bytes": 126181,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_pancake_hills.png",
+      "original_path": "app/src/main/res/drawable/level_design_pancake_hills.png",
+      "bytes": 802113,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_patisserie_city.png",
+      "original_path": "app/src/main/res/drawable/level_design_patisserie_city.png",
+      "bytes": 2131660,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_pink_crystal_castle.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_pink_crystal_castle.jpg",
+      "bytes": 270581,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_preview.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_preview.jpg",
+      "bytes": 119663,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_rainbow_arch_clouds.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_rainbow_arch_clouds.jpg",
+      "bytes": 203074,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_rainbow_crystal_falls.png",
+      "original_path": "app/src/main/res/drawable/level_design_rainbow_crystal_falls.png",
+      "bytes": 1530951,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_rainbow_crystal_falls_biome.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_rainbow_crystal_falls_biome.jpg",
+      "bytes": 255079,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_rainy.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_rainy.jpg",
+      "bytes": 120463,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_ringed_galaxy_planets.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_ringed_galaxy_planets.jpg",
+      "bytes": 256312,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_sakura_shrine_bridge.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_sakura_shrine_bridge.jpg",
+      "bytes": 256241,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_sky_islands.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_sky_islands.jpg",
+      "bytes": 226289,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_snack.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_snack.jpg",
+      "bytes": 103604,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_starlight_dreamland.png",
+      "original_path": "app/src/main/res/drawable/level_design_starlight_dreamland.png",
+      "bytes": 1378619,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_sugar_boulevard.png",
+      "original_path": "app/src/main/res/drawable/level_design_sugar_boulevard.png",
+      "bytes": 1251647,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_sugar_metropolis.png",
+      "original_path": "app/src/main/res/drawable/level_design_sugar_metropolis.png",
+      "bytes": 1419242,
+      "extension": ".png"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_sunken_pearl_palace.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_sunken_pearl_palace.jpg",
+      "bytes": 243235,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_sunrise.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_sunrise.jpg",
+      "bytes": 112410,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_sweets.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_sweets.jpg",
+      "bytes": 160726,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_twilight.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_twilight.jpg",
+      "bytes": 118895,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/drawable/level_design_violet_crystal_cavern.jpg",
+      "original_path": "app/src/main/res/drawable/level_design_violet_crystal_cavern.jpg",
+      "bytes": 210064,
+      "extension": ".jpg"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/font/baloo_2.ttf",
+      "original_path": "app/src/main/res/font/baloo_2.ttf",
+      "bytes": 44848,
+      "extension": ".ttf"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/font/fredoka.ttf",
+      "original_path": "app/src/main/res/font/fredoka.ttf",
+      "bytes": 35724,
+      "extension": ".ttf"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/font/jetbrains_mono.ttf",
+      "original_path": "app/src/main/res/font/jetbrains_mono.ttf",
+      "bytes": 57404,
+      "extension": ".ttf"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/font/plus_jakarta_sans.ttf",
+      "original_path": "app/src/main/res/font/plus_jakarta_sans.ttf",
+      "bytes": 29468,
+      "extension": ".ttf"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/font/titan_one.ttf",
+      "original_path": "app/src/main/res/font/titan_one.ttf",
+      "bytes": 25736,
+      "extension": ".ttf"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/raw/coin_chime.mp3",
+      "original_path": "app/src/main/res/raw/coin_chime.mp3",
+      "bytes": 10492,
+      "extension": ".mp3"
+    },
+    {
+      "source": "candy-rush",
+      "path": "assets/imported/candy-rush/app/src/main/res/raw/jump_boing.mp3",
+      "original_path": "app/src/main/res/raw/jump_boing.mp3",
+      "bytes": 10492,
+      "extension": ".mp3"
+    },
+    {
+      "source": "puffle-rush",
+      "path": "assets/imported/puffle-rush/app/src/main/res/drawable/ic_puffle_icon.jpg",
+      "original_path": "app/src/main/res/drawable/ic_puffle_icon.jpg",
+      "bytes": 537633,
+      "extension": ".jpg"
+    },
+    {
+      "source": "puffle-rush",
+      "path": "assets/imported/puffle-rush/app/src/main/res/drawable/img_hatchery_incubator.jpg",
+      "original_path": "app/src/main/res/drawable/img_hatchery_incubator.jpg",
+      "bytes": 790055,
+      "extension": ".jpg"
+    },
+    {
+      "source": "puffle-rush",
+      "path": "assets/imported/puffle-rush/app/src/main/res/drawable/img_sanctuary_backdrop.jpg",
+      "original_path": "app/src/main/res/drawable/img_sanctuary_backdrop.jpg",
+      "bytes": 999355,
+      "extension": ".jpg"
+    },
+    {
+      "source": "puffle-rush",
+      "path": "assets/imported/puffle-rush/app/src/main/res/font/fredoka.ttf",
+      "original_path": "app/src/main/res/font/fredoka.ttf",
+      "bytes": 35724,
+      "extension": ".ttf"
+    },
+    {
+      "source": "puffle-rush",
+      "path": "assets/imported/puffle-rush/app/src/main/res/font/jetbrains_mono.ttf",
+      "original_path": "app/src/main/res/font/jetbrains_mono.ttf",
+      "bytes": 57404,
+      "extension": ".ttf"
+    },
+    {
+      "source": "puffle-rush",
+      "path": "assets/imported/puffle-rush/app/src/main/res/font/plus_jakarta_sans.ttf",
+      "original_path": "app/src/main/res/font/plus_jakarta_sans.ttf",
+      "bytes": 29468,
+      "extension": ".ttf"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/brand/atlas-card-1200x630.png",
+      "original_path": "assets/brand/atlas-card-1200x630.png",
+      "bytes": 61679,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/brand/manifest.json",
+      "original_path": "assets/brand/manifest.json",
+      "bytes": 3099,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/brand/palette.json",
+      "original_path": "assets/brand/palette.json",
+      "bytes": 205,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/brand/puffle.png",
+      "original_path": "assets/brand/puffle.png",
+      "bytes": 107133,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/brand/release.json",
+      "original_path": "assets/brand/release.json",
+      "bytes": 231,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/brand/social-card-1200x630.png",
+      "original_path": "assets/brand/social-card-1200x630.png",
+      "bytes": 161979,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/animal-puffle-tier-contact-sheet.png",
+      "original_path": "assets/lumi/art/animal-puffle-tier-contact-sheet.png",
+      "bytes": 1050474,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/animal-puffle-tier-silhouettes.png",
+      "original_path": "assets/lumi/art/animal-puffle-tier-silhouettes.png",
+      "bytes": 779715,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/elemental-lineup.png",
+      "original_path": "assets/lumi/art/elemental-lineup.png",
+      "bytes": 115763,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/expressions.png",
+      "original_path": "assets/lumi/art/expressions.png",
+      "bytes": 53175,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/kit-contact-sheet-512.png",
+      "original_path": "assets/lumi/art/kit-contact-sheet-512.png",
+      "bytes": 1376360,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-elemental-atlas.png",
+      "original_path": "assets/lumi/art/puffle-elemental-atlas.png",
+      "bytes": 1817892,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-elemental-lineup.png",
+      "original_path": "assets/lumi/art/puffle-elemental-lineup.png",
+      "bytes": 307934,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-elemental-roster.png",
+      "original_path": "assets/lumi/art/puffle-elemental-roster.png",
+      "bytes": 920409,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-elemental-sheet.png",
+      "original_path": "assets/lumi/art/puffle-elemental-sheet.png",
+      "bytes": 1544124,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-elemental-variants-concept.png",
+      "original_path": "assets/lumi/art/puffle-elemental-variants-concept.png",
+      "bytes": 3057524,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-elemental-variants-reference.png",
+      "original_path": "assets/lumi/art/puffle-elemental-variants-reference.png",
+      "bytes": 3390482,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-glow-concept.png",
+      "original_path": "assets/lumi/art/puffle-glow-concept.png",
+      "bytes": 2534365,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-leaf-concept.png",
+      "original_path": "assets/lumi/art/puffle-leaf-concept.png",
+      "bytes": 2540758,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-master-sheet-64-preview.png",
+      "original_path": "assets/lumi/art/puffle-master-sheet-64-preview.png",
+      "bytes": 572933,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-master-sheet-64.png",
+      "original_path": "assets/lumi/art/puffle-master-sheet-64.png",
+      "bytes": 646680,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/puffle-master-sheet.png",
+      "original_path": "assets/lumi/art/puffle-master-sheet.png",
+      "bytes": 5210781,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/art/turnaround.png",
+      "original_path": "assets/lumi/art/turnaround.png",
+      "bytes": 49388,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/atlas.png",
+      "original_path": "assets/lumi/baby_lumi/atlas.png",
+      "bytes": 931739,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/attack.png",
+      "original_path": "assets/lumi/baby_lumi/attack.png",
+      "bytes": 88017,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/blink.png",
+      "original_path": "assets/lumi/baby_lumi/blink.png",
+      "bytes": 35494,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/celebrate.png",
+      "original_path": "assets/lumi/baby_lumi/celebrate.png",
+      "bytes": 62963,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/evolve.png",
+      "original_path": "assets/lumi/baby_lumi/evolve.png",
+      "bytes": 214184,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/float.png",
+      "original_path": "assets/lumi/baby_lumi/float.png",
+      "bytes": 94895,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/fly.png",
+      "original_path": "assets/lumi/baby_lumi/fly.png",
+      "bytes": 96914,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/hurt.png",
+      "original_path": "assets/lumi/baby_lumi/hurt.png",
+      "bytes": 46298,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/icon.png",
+      "original_path": "assets/lumi/baby_lumi/icon.png",
+      "bytes": 66646,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/idle.png",
+      "original_path": "assets/lumi/baby_lumi/idle.png",
+      "bytes": 94895,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/jump.png",
+      "original_path": "assets/lumi/baby_lumi/jump.png",
+      "bytes": 47375,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/magic_cast.png",
+      "original_path": "assets/lumi/baby_lumi/magic_cast.png",
+      "bytes": 136088,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/portrait.png",
+      "original_path": "assets/lumi/baby_lumi/portrait.png",
+      "bytes": 372563,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/run.png",
+      "original_path": "assets/lumi/baby_lumi/run.png",
+      "bytes": 114467,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/sheet-3x3.png",
+      "original_path": "assets/lumi/baby_lumi/sheet-3x3.png",
+      "bytes": 122188,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/sheet.png",
+      "original_path": "assets/lumi/baby_lumi/sheet.png",
+      "bytes": 1408696,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/sleep.png",
+      "original_path": "assets/lumi/baby_lumi/sleep.png",
+      "bytes": 38532,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/thumb.png",
+      "original_path": "assets/lumi/baby_lumi/thumb.png",
+      "bytes": 305324,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/baby_lumi/walk.png",
+      "original_path": "assets/lumi/baby_lumi/walk.png",
+      "bytes": 114215,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/atlas.png",
+      "original_path": "assets/lumi/crystal_lumi/atlas.png",
+      "bytes": 934302,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/attack.png",
+      "original_path": "assets/lumi/crystal_lumi/attack.png",
+      "bytes": 88379,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/blink.png",
+      "original_path": "assets/lumi/crystal_lumi/blink.png",
+      "bytes": 35609,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/celebrate.png",
+      "original_path": "assets/lumi/crystal_lumi/celebrate.png",
+      "bytes": 62786,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/evolve.png",
+      "original_path": "assets/lumi/crystal_lumi/evolve.png",
+      "bytes": 214273,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/float.png",
+      "original_path": "assets/lumi/crystal_lumi/float.png",
+      "bytes": 95469,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/fly.png",
+      "original_path": "assets/lumi/crystal_lumi/fly.png",
+      "bytes": 96793,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/hurt.png",
+      "original_path": "assets/lumi/crystal_lumi/hurt.png",
+      "bytes": 46487,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/icon.png",
+      "original_path": "assets/lumi/crystal_lumi/icon.png",
+      "bytes": 67218,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/idle.png",
+      "original_path": "assets/lumi/crystal_lumi/idle.png",
+      "bytes": 95469,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/jump.png",
+      "original_path": "assets/lumi/crystal_lumi/jump.png",
+      "bytes": 47591,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/magic_cast.png",
+      "original_path": "assets/lumi/crystal_lumi/magic_cast.png",
+      "bytes": 135774,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/portrait.png",
+      "original_path": "assets/lumi/crystal_lumi/portrait.png",
+      "bytes": 368345,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/run.png",
+      "original_path": "assets/lumi/crystal_lumi/run.png",
+      "bytes": 115334,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/sheet-3x3.png",
+      "original_path": "assets/lumi/crystal_lumi/sheet-3x3.png",
+      "bytes": 122290,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/sheet.png",
+      "original_path": "assets/lumi/crystal_lumi/sheet.png",
+      "bytes": 1408754,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/sleep.png",
+      "original_path": "assets/lumi/crystal_lumi/sleep.png",
+      "bytes": 38794,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/thumb.png",
+      "original_path": "assets/lumi/crystal_lumi/thumb.png",
+      "bytes": 304475,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/crystal_lumi/walk.png",
+      "original_path": "assets/lumi/crystal_lumi/walk.png",
+      "bytes": 114784,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/atlas.png",
+      "original_path": "assets/lumi/ember_lumi/atlas.png",
+      "bytes": 942485,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/attack.png",
+      "original_path": "assets/lumi/ember_lumi/attack.png",
+      "bytes": 90652,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/blink.png",
+      "original_path": "assets/lumi/ember_lumi/blink.png",
+      "bytes": 36587,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/celebrate.png",
+      "original_path": "assets/lumi/ember_lumi/celebrate.png",
+      "bytes": 63303,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/evolve.png",
+      "original_path": "assets/lumi/ember_lumi/evolve.png",
+      "bytes": 211408,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/float.png",
+      "original_path": "assets/lumi/ember_lumi/float.png",
+      "bytes": 97078,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/fly.png",
+      "original_path": "assets/lumi/ember_lumi/fly.png",
+      "bytes": 98128,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/hurt.png",
+      "original_path": "assets/lumi/ember_lumi/hurt.png",
+      "bytes": 47792,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/icon.png",
+      "original_path": "assets/lumi/ember_lumi/icon.png",
+      "bytes": 68400,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/idle.png",
+      "original_path": "assets/lumi/ember_lumi/idle.png",
+      "bytes": 97078,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/jump.png",
+      "original_path": "assets/lumi/ember_lumi/jump.png",
+      "bytes": 48416,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/magic_cast.png",
+      "original_path": "assets/lumi/ember_lumi/magic_cast.png",
+      "bytes": 134985,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/portrait.png",
+      "original_path": "assets/lumi/ember_lumi/portrait.png",
+      "bytes": 360103,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/run.png",
+      "original_path": "assets/lumi/ember_lumi/run.png",
+      "bytes": 117673,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/sheet-3x3.png",
+      "original_path": "assets/lumi/ember_lumi/sheet-3x3.png",
+      "bytes": 125271,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/sheet.png",
+      "original_path": "assets/lumi/ember_lumi/sheet.png",
+      "bytes": 1452541,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/sleep.png",
+      "original_path": "assets/lumi/ember_lumi/sleep.png",
+      "bytes": 40058,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/thumb.png",
+      "original_path": "assets/lumi/ember_lumi/thumb.png",
+      "bytes": 313374,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/ember_lumi/walk.png",
+      "original_path": "assets/lumi/ember_lumi/walk.png",
+      "bytes": 117855,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/atlas.png",
+      "original_path": "assets/lumi/frost_lumi/atlas.png",
+      "bytes": 905308,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/attack.png",
+      "original_path": "assets/lumi/frost_lumi/attack.png",
+      "bytes": 87157,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/blink.png",
+      "original_path": "assets/lumi/frost_lumi/blink.png",
+      "bytes": 34898,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/celebrate.png",
+      "original_path": "assets/lumi/frost_lumi/celebrate.png",
+      "bytes": 60432,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/evolve.png",
+      "original_path": "assets/lumi/frost_lumi/evolve.png",
+      "bytes": 204854,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/float.png",
+      "original_path": "assets/lumi/frost_lumi/float.png",
+      "bytes": 92485,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/fly.png",
+      "original_path": "assets/lumi/frost_lumi/fly.png",
+      "bytes": 93865,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/hurt.png",
+      "original_path": "assets/lumi/frost_lumi/hurt.png",
+      "bytes": 45473,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/icon.png",
+      "original_path": "assets/lumi/frost_lumi/icon.png",
+      "bytes": 64067,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/idle.png",
+      "original_path": "assets/lumi/frost_lumi/idle.png",
+      "bytes": 92485,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/jump.png",
+      "original_path": "assets/lumi/frost_lumi/jump.png",
+      "bytes": 46085,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/magic_cast.png",
+      "original_path": "assets/lumi/frost_lumi/magic_cast.png",
+      "bytes": 130415,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/portrait.png",
+      "original_path": "assets/lumi/frost_lumi/portrait.png",
+      "bytes": 364325,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/run.png",
+      "original_path": "assets/lumi/frost_lumi/run.png",
+      "bytes": 112445,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/sheet-3x3.png",
+      "original_path": "assets/lumi/frost_lumi/sheet-3x3.png",
+      "bytes": 120540,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/sheet.png",
+      "original_path": "assets/lumi/frost_lumi/sheet.png",
+      "bytes": 1391245,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/sleep.png",
+      "original_path": "assets/lumi/frost_lumi/sleep.png",
+      "bytes": 37752,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/thumb.png",
+      "original_path": "assets/lumi/frost_lumi/thumb.png",
+      "bytes": 301293,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/frost_lumi/walk.png",
+      "original_path": "assets/lumi/frost_lumi/walk.png",
+      "bytes": 111908,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/atlas.png",
+      "original_path": "assets/lumi/galaxy_lumi/atlas.png",
+      "bytes": 942456,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/attack.png",
+      "original_path": "assets/lumi/galaxy_lumi/attack.png",
+      "bytes": 90309,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/blink.png",
+      "original_path": "assets/lumi/galaxy_lumi/blink.png",
+      "bytes": 36461,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/celebrate.png",
+      "original_path": "assets/lumi/galaxy_lumi/celebrate.png",
+      "bytes": 63147,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/evolve.png",
+      "original_path": "assets/lumi/galaxy_lumi/evolve.png",
+      "bytes": 212470,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/float.png",
+      "original_path": "assets/lumi/galaxy_lumi/float.png",
+      "bytes": 96383,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/fly.png",
+      "original_path": "assets/lumi/galaxy_lumi/fly.png",
+      "bytes": 98396,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/hurt.png",
+      "original_path": "assets/lumi/galaxy_lumi/hurt.png",
+      "bytes": 47660,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/icon.png",
+      "original_path": "assets/lumi/galaxy_lumi/icon.png",
+      "bytes": 67652,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/idle.png",
+      "original_path": "assets/lumi/galaxy_lumi/idle.png",
+      "bytes": 96383,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/jump.png",
+      "original_path": "assets/lumi/galaxy_lumi/jump.png",
+      "bytes": 48576,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/magic_cast.png",
+      "original_path": "assets/lumi/galaxy_lumi/magic_cast.png",
+      "bytes": 135306,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/portrait.png",
+      "original_path": "assets/lumi/galaxy_lumi/portrait.png",
+      "bytes": 359182,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/run.png",
+      "original_path": "assets/lumi/galaxy_lumi/run.png",
+      "bytes": 117428,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/sheet-3x3.png",
+      "original_path": "assets/lumi/galaxy_lumi/sheet-3x3.png",
+      "bytes": 126244,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/sheet.png",
+      "original_path": "assets/lumi/galaxy_lumi/sheet.png",
+      "bytes": 1462838,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/sleep.png",
+      "original_path": "assets/lumi/galaxy_lumi/sleep.png",
+      "bytes": 39856,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/thumb.png",
+      "original_path": "assets/lumi/galaxy_lumi/thumb.png",
+      "bytes": 302275,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/galaxy_lumi/walk.png",
+      "original_path": "assets/lumi/galaxy_lumi/walk.png",
+      "bytes": 117583,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-0/sheet.png",
+      "original_path": "assets/lumi/kits/crystal-0/sheet.png",
+      "bytes": 1200517,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/crystal-0/sheet@32.png",
+      "bytes": 125264,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/crystal-0/sheet@64.png",
+      "bytes": 423874,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-0/thumb.png",
+      "original_path": "assets/lumi/kits/crystal-0/thumb.png",
+      "bytes": 261750,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-1/sheet.png",
+      "original_path": "assets/lumi/kits/crystal-1/sheet.png",
+      "bytes": 1243507,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/crystal-1/sheet@32.png",
+      "bytes": 126337,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/crystal-1/sheet@64.png",
+      "bytes": 429776,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-1/thumb.png",
+      "original_path": "assets/lumi/kits/crystal-1/thumb.png",
+      "bytes": 264157,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-2/sheet.png",
+      "original_path": "assets/lumi/kits/crystal-2/sheet.png",
+      "bytes": 1202879,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/crystal-2/sheet@32.png",
+      "bytes": 125271,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/crystal-2/sheet@64.png",
+      "bytes": 424057,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-2/thumb.png",
+      "original_path": "assets/lumi/kits/crystal-2/thumb.png",
+      "bytes": 261800,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-3/sheet.png",
+      "original_path": "assets/lumi/kits/crystal-3/sheet.png",
+      "bytes": 1240050,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/crystal-3/sheet@32.png",
+      "bytes": 125766,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/crystal-3/sheet@64.png",
+      "bytes": 430252,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-3/thumb.png",
+      "original_path": "assets/lumi/kits/crystal-3/thumb.png",
+      "bytes": 264540,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-4/sheet.png",
+      "original_path": "assets/lumi/kits/crystal-4/sheet.png",
+      "bytes": 1218527,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/crystal-4/sheet@32.png",
+      "bytes": 125212,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/crystal-4/sheet@64.png",
+      "bytes": 426224,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-4/thumb.png",
+      "original_path": "assets/lumi/kits/crystal-4/thumb.png",
+      "bytes": 262518,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-5/sheet.png",
+      "original_path": "assets/lumi/kits/crystal-5/sheet.png",
+      "bytes": 1246270,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/crystal-5/sheet@32.png",
+      "bytes": 125914,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/crystal-5/sheet@64.png",
+      "bytes": 430746,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/crystal-5/thumb.png",
+      "original_path": "assets/lumi/kits/crystal-5/thumb.png",
+      "bytes": 264505,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-0/sheet.png",
+      "original_path": "assets/lumi/kits/dragon-0/sheet.png",
+      "bytes": 1206759,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/dragon-0/sheet@32.png",
+      "bytes": 126133,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/dragon-0/sheet@64.png",
+      "bytes": 426895,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-0/thumb.png",
+      "original_path": "assets/lumi/kits/dragon-0/thumb.png",
+      "bytes": 258936,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-1/sheet.png",
+      "original_path": "assets/lumi/kits/dragon-1/sheet.png",
+      "bytes": 1168617,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/dragon-1/sheet@32.png",
+      "bytes": 125049,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/dragon-1/sheet@64.png",
+      "bytes": 421188,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-1/thumb.png",
+      "original_path": "assets/lumi/kits/dragon-1/thumb.png",
+      "bytes": 256487,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-2/sheet.png",
+      "original_path": "assets/lumi/kits/dragon-2/sheet.png",
+      "bytes": 1204165,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/dragon-2/sheet@32.png",
+      "bytes": 125564,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/dragon-2/sheet@64.png",
+      "bytes": 427318,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-2/thumb.png",
+      "original_path": "assets/lumi/kits/dragon-2/thumb.png",
+      "bytes": 259287,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-3/sheet.png",
+      "original_path": "assets/lumi/kits/dragon-3/sheet.png",
+      "bytes": 1184065,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/dragon-3/sheet@32.png",
+      "bytes": 124994,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/dragon-3/sheet@64.png",
+      "bytes": 423269,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-3/thumb.png",
+      "original_path": "assets/lumi/kits/dragon-3/thumb.png",
+      "bytes": 257274,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-4/sheet.png",
+      "original_path": "assets/lumi/kits/dragon-4/sheet.png",
+      "bytes": 1209474,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/dragon-4/sheet@32.png",
+      "bytes": 125698,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/dragon-4/sheet@64.png",
+      "bytes": 427865,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-4/thumb.png",
+      "original_path": "assets/lumi/kits/dragon-4/thumb.png",
+      "bytes": 259216,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-5/sheet.png",
+      "original_path": "assets/lumi/kits/dragon-5/sheet.png",
+      "bytes": 1165383,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/dragon-5/sheet@32.png",
+      "bytes": 125031,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/dragon-5/sheet@64.png",
+      "bytes": 421002,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/dragon-5/thumb.png",
+      "original_path": "assets/lumi/kits/dragon-5/thumb.png",
+      "bytes": 256473,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-0/sheet.png",
+      "original_path": "assets/lumi/kits/feather-0/sheet.png",
+      "bytes": 1281296,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/feather-0/sheet@32.png",
+      "bytes": 126527,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/feather-0/sheet@64.png",
+      "bytes": 429657,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-0/thumb.png",
+      "original_path": "assets/lumi/kits/feather-0/thumb.png",
+      "bytes": 276527,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-1/sheet.png",
+      "original_path": "assets/lumi/kits/feather-1/sheet.png",
+      "bytes": 1243955,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/feather-1/sheet@32.png",
+      "bytes": 125504,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/feather-1/sheet@64.png",
+      "bytes": 423929,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-1/thumb.png",
+      "original_path": "assets/lumi/kits/feather-1/thumb.png",
+      "bytes": 274494,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-2/sheet.png",
+      "original_path": "assets/lumi/kits/feather-2/sheet.png",
+      "bytes": 1281823,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/feather-2/sheet@32.png",
+      "bytes": 126002,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/feather-2/sheet@64.png",
+      "bytes": 430113,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-2/thumb.png",
+      "original_path": "assets/lumi/kits/feather-2/thumb.png",
+      "bytes": 277042,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-3/sheet.png",
+      "original_path": "assets/lumi/kits/feather-3/sheet.png",
+      "bytes": 1261952,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/feather-3/sheet@32.png",
+      "bytes": 125457,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/feather-3/sheet@64.png",
+      "bytes": 426102,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-3/thumb.png",
+      "original_path": "assets/lumi/kits/feather-3/thumb.png",
+      "bytes": 275188,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-4/sheet.png",
+      "original_path": "assets/lumi/kits/feather-4/sheet.png",
+      "bytes": 1285022,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/feather-4/sheet@32.png",
+      "bytes": 126153,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/feather-4/sheet@64.png",
+      "bytes": 430622,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-4/thumb.png",
+      "original_path": "assets/lumi/kits/feather-4/thumb.png",
+      "bytes": 276996,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-5/sheet.png",
+      "original_path": "assets/lumi/kits/feather-5/sheet.png",
+      "bytes": 1241652,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/feather-5/sheet@32.png",
+      "bytes": 125502,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/feather-5/sheet@64.png",
+      "bytes": 423751,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/feather-5/thumb.png",
+      "original_path": "assets/lumi/kits/feather-5/thumb.png",
+      "bytes": 274224,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-0/sheet.png",
+      "original_path": "assets/lumi/kits/fin-0/sheet.png",
+      "bytes": 1265878,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/fin-0/sheet@32.png",
+      "bytes": 125827,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/fin-0/sheet@64.png",
+      "bytes": 425847,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-0/thumb.png",
+      "original_path": "assets/lumi/kits/fin-0/thumb.png",
+      "bytes": 275686,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-1/sheet.png",
+      "original_path": "assets/lumi/kits/fin-1/sheet.png",
+      "bytes": 1228478,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/fin-1/sheet@32.png",
+      "bytes": 124832,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/fin-1/sheet@64.png",
+      "bytes": 420115,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-1/thumb.png",
+      "original_path": "assets/lumi/kits/fin-1/thumb.png",
+      "bytes": 273588,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-2/sheet.png",
+      "original_path": "assets/lumi/kits/fin-2/sheet.png",
+      "bytes": 1266336,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/fin-2/sheet@32.png",
+      "bytes": 125329,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/fin-2/sheet@64.png",
+      "bytes": 426250,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-2/thumb.png",
+      "original_path": "assets/lumi/kits/fin-2/thumb.png",
+      "bytes": 276205,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-3/sheet.png",
+      "original_path": "assets/lumi/kits/fin-3/sheet.png",
+      "bytes": 1246384,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/fin-3/sheet@32.png",
+      "bytes": 124775,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/fin-3/sheet@64.png",
+      "bytes": 422217,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-3/thumb.png",
+      "original_path": "assets/lumi/kits/fin-3/thumb.png",
+      "bytes": 274349,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-4/sheet.png",
+      "original_path": "assets/lumi/kits/fin-4/sheet.png",
+      "bytes": 1269531,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/fin-4/sheet@32.png",
+      "bytes": 125471,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/fin-4/sheet@64.png",
+      "bytes": 426809,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-4/thumb.png",
+      "original_path": "assets/lumi/kits/fin-4/thumb.png",
+      "bytes": 276190,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-5/sheet.png",
+      "original_path": "assets/lumi/kits/fin-5/sheet.png",
+      "bytes": 1226191,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/fin-5/sheet@32.png",
+      "bytes": 124820,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/fin-5/sheet@64.png",
+      "bytes": 419932,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fin-5/thumb.png",
+      "original_path": "assets/lumi/kits/fin-5/thumb.png",
+      "bytes": 273342,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-0/sheet.png",
+      "original_path": "assets/lumi/kits/flower-0/sheet.png",
+      "bytes": 1240025,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/flower-0/sheet@32.png",
+      "bytes": 125698,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/flower-0/sheet@64.png",
+      "bytes": 427865,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-0/thumb.png",
+      "original_path": "assets/lumi/kits/flower-0/thumb.png",
+      "bytes": 266038,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-1/sheet.png",
+      "original_path": "assets/lumi/kits/flower-1/sheet.png",
+      "bytes": 1194542,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/flower-1/sheet@32.png",
+      "bytes": 125031,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/flower-1/sheet@64.png",
+      "bytes": 421002,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-1/thumb.png",
+      "original_path": "assets/lumi/kits/flower-1/thumb.png",
+      "bytes": 263218,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-2/sheet.png",
+      "original_path": "assets/lumi/kits/flower-2/sheet.png",
+      "bytes": 1233272,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/flower-2/sheet@32.png",
+      "bytes": 126133,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/flower-2/sheet@64.png",
+      "bytes": 426895,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-2/thumb.png",
+      "original_path": "assets/lumi/kits/flower-2/thumb.png",
+      "bytes": 265687,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-3/sheet.png",
+      "original_path": "assets/lumi/kits/flower-3/sheet.png",
+      "bytes": 1193867,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/flower-3/sheet@32.png",
+      "bytes": 125049,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/flower-3/sheet@64.png",
+      "bytes": 421188,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-3/thumb.png",
+      "original_path": "assets/lumi/kits/flower-3/thumb.png",
+      "bytes": 263437,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-4/sheet.png",
+      "original_path": "assets/lumi/kits/flower-4/sheet.png",
+      "bytes": 1232357,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/flower-4/sheet@32.png",
+      "bytes": 125564,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/flower-4/sheet@64.png",
+      "bytes": 427318,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-4/thumb.png",
+      "original_path": "assets/lumi/kits/flower-4/thumb.png",
+      "bytes": 265962,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-5/sheet.png",
+      "original_path": "assets/lumi/kits/flower-5/sheet.png",
+      "bytes": 1214706,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/flower-5/sheet@32.png",
+      "bytes": 124994,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/flower-5/sheet@64.png",
+      "bytes": 423269,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/flower-5/thumb.png",
+      "original_path": "assets/lumi/kits/flower-5/thumb.png",
+      "bytes": 264292,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-0/sheet.png",
+      "original_path": "assets/lumi/kits/fur-0/sheet.png",
+      "bytes": 1211164,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/fur-0/sheet@32.png",
+      "bytes": 125708,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/fur-0/sheet@64.png",
+      "bytes": 428004,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-0/thumb.png",
+      "original_path": "assets/lumi/kits/fur-0/thumb.png",
+      "bytes": 259337,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-1/sheet.png",
+      "original_path": "assets/lumi/kits/fur-1/sheet.png",
+      "bytes": 1167312,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/fur-1/sheet@32.png",
+      "bytes": 125014,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/fur-1/sheet@64.png",
+      "bytes": 421166,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-1/thumb.png",
+      "original_path": "assets/lumi/kits/fur-1/thumb.png",
+      "bytes": 256725,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-2/sheet.png",
+      "original_path": "assets/lumi/kits/fur-2/sheet.png",
+      "bytes": 1204388,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/fur-2/sheet@32.png",
+      "bytes": 125855,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/fur-2/sheet@64.png",
+      "bytes": 427070,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-2/thumb.png",
+      "original_path": "assets/lumi/kits/fur-2/thumb.png",
+      "bytes": 258895,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-3/sheet.png",
+      "original_path": "assets/lumi/kits/fur-3/sheet.png",
+      "bytes": 1166731,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/fur-3/sheet@32.png",
+      "bytes": 125001,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/fur-3/sheet@64.png",
+      "bytes": 421318,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-3/thumb.png",
+      "original_path": "assets/lumi/kits/fur-3/thumb.png",
+      "bytes": 256854,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-4/sheet.png",
+      "original_path": "assets/lumi/kits/fur-4/sheet.png",
+      "bytes": 1203361,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/fur-4/sheet@32.png",
+      "bytes": 125540,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/fur-4/sheet@64.png",
+      "bytes": 427451,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-4/thumb.png",
+      "original_path": "assets/lumi/kits/fur-4/thumb.png",
+      "bytes": 259091,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-5/sheet.png",
+      "original_path": "assets/lumi/kits/fur-5/sheet.png",
+      "bytes": 1186692,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/fur-5/sheet@32.png",
+      "bytes": 124936,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/fur-5/sheet@64.png",
+      "bytes": 423466,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/fur-5/thumb.png",
+      "original_path": "assets/lumi/kits/fur-5/thumb.png",
+      "bytes": 257670,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-0/sheet.png",
+      "original_path": "assets/lumi/kits/glow-0/sheet.png",
+      "bytes": 1305027,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/glow-0/sheet@32.png",
+      "bytes": 126071,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/glow-0/sheet@64.png",
+      "bytes": 426757,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-0/thumb.png",
+      "original_path": "assets/lumi/kits/glow-0/thumb.png",
+      "bytes": 276033,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-1/sheet.png",
+      "original_path": "assets/lumi/kits/glow-1/sheet.png",
+      "bytes": 1266881,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/glow-1/sheet@32.png",
+      "bytes": 125036,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/glow-1/sheet@64.png",
+      "bytes": 421030,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-1/thumb.png",
+      "original_path": "assets/lumi/kits/glow-1/thumb.png",
+      "bytes": 273863,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-2/sheet.png",
+      "original_path": "assets/lumi/kits/glow-2/sheet.png",
+      "bytes": 1305973,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/glow-2/sheet@32.png",
+      "bytes": 125570,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/glow-2/sheet@64.png",
+      "bytes": 427172,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-2/thumb.png",
+      "original_path": "assets/lumi/kits/glow-2/thumb.png",
+      "bytes": 276368,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-3/sheet.png",
+      "original_path": "assets/lumi/kits/glow-3/sheet.png",
+      "bytes": 1287234,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/glow-3/sheet@32.png",
+      "bytes": 125000,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/glow-3/sheet@64.png",
+      "bytes": 423131,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-3/thumb.png",
+      "original_path": "assets/lumi/kits/glow-3/thumb.png",
+      "bytes": 274576,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-4/sheet.png",
+      "original_path": "assets/lumi/kits/glow-4/sheet.png",
+      "bytes": 1312152,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/glow-4/sheet@32.png",
+      "bytes": 125690,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/glow-4/sheet@64.png",
+      "bytes": 427719,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-4/thumb.png",
+      "original_path": "assets/lumi/kits/glow-4/thumb.png",
+      "bytes": 276460,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-5/sheet.png",
+      "original_path": "assets/lumi/kits/glow-5/sheet.png",
+      "bytes": 1267314,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/glow-5/sheet@32.png",
+      "bytes": 125031,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/glow-5/sheet@64.png",
+      "bytes": 420839,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/glow-5/thumb.png",
+      "original_path": "assets/lumi/kits/glow-5/thumb.png",
+      "bytes": 273824,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-0/sheet.png",
+      "original_path": "assets/lumi/kits/horn-0/sheet.png",
+      "bytes": 1174668,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/horn-0/sheet@32.png",
+      "bytes": 125036,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/horn-0/sheet@64.png",
+      "bytes": 421030,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-0/thumb.png",
+      "original_path": "assets/lumi/kits/horn-0/thumb.png",
+      "bytes": 258148,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-1/sheet.png",
+      "original_path": "assets/lumi/kits/horn-1/sheet.png",
+      "bytes": 1210306,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/horn-1/sheet@32.png",
+      "bytes": 125570,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/horn-1/sheet@64.png",
+      "bytes": 427172,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-1/thumb.png",
+      "original_path": "assets/lumi/kits/horn-1/thumb.png",
+      "bytes": 260930,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-2/sheet.png",
+      "original_path": "assets/lumi/kits/horn-2/sheet.png",
+      "bytes": 1190045,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/horn-2/sheet@32.png",
+      "bytes": 125000,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/horn-2/sheet@64.png",
+      "bytes": 423131,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-2/thumb.png",
+      "original_path": "assets/lumi/kits/horn-2/thumb.png",
+      "bytes": 258931,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-3/sheet.png",
+      "original_path": "assets/lumi/kits/horn-3/sheet.png",
+      "bytes": 1215616,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/horn-3/sheet@32.png",
+      "bytes": 125690,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/horn-3/sheet@64.png",
+      "bytes": 427719,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-3/thumb.png",
+      "original_path": "assets/lumi/kits/horn-3/thumb.png",
+      "bytes": 260878,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-4/sheet.png",
+      "original_path": "assets/lumi/kits/horn-4/sheet.png",
+      "bytes": 1171429,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/horn-4/sheet@32.png",
+      "bytes": 125031,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/horn-4/sheet@64.png",
+      "bytes": 420839,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-4/thumb.png",
+      "original_path": "assets/lumi/kits/horn-4/thumb.png",
+      "bytes": 258129,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-5/sheet.png",
+      "original_path": "assets/lumi/kits/horn-5/sheet.png",
+      "bytes": 1212837,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/horn-5/sheet@32.png",
+      "bytes": 126071,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/horn-5/sheet@64.png",
+      "bytes": 426757,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/horn-5/thumb.png",
+      "original_path": "assets/lumi/kits/horn-5/thumb.png",
+      "bytes": 260591,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-0/sheet.png",
+      "original_path": "assets/lumi/kits/leaf-0/sheet.png",
+      "bytes": 1180797,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/leaf-0/sheet@32.png",
+      "bytes": 125014,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/leaf-0/sheet@64.png",
+      "bytes": 421166,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-0/thumb.png",
+      "original_path": "assets/lumi/kits/leaf-0/thumb.png",
+      "bytes": 261086,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-1/sheet.png",
+      "original_path": "assets/lumi/kits/leaf-1/sheet.png",
+      "bytes": 1222368,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/leaf-1/sheet@32.png",
+      "bytes": 125855,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/leaf-1/sheet@64.png",
+      "bytes": 427070,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-1/thumb.png",
+      "original_path": "assets/lumi/kits/leaf-1/thumb.png",
+      "bytes": 263518,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-2/sheet.png",
+      "original_path": "assets/lumi/kits/leaf-2/sheet.png",
+      "bytes": 1184028,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/leaf-2/sheet@32.png",
+      "bytes": 125001,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/leaf-2/sheet@64.png",
+      "bytes": 421318,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-2/thumb.png",
+      "original_path": "assets/lumi/kits/leaf-2/thumb.png",
+      "bytes": 261076,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-3/sheet.png",
+      "original_path": "assets/lumi/kits/leaf-3/sheet.png",
+      "bytes": 1219683,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/leaf-3/sheet@32.png",
+      "bytes": 125540,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/leaf-3/sheet@64.png",
+      "bytes": 427451,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-3/thumb.png",
+      "original_path": "assets/lumi/kits/leaf-3/thumb.png",
+      "bytes": 263864,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-4/sheet.png",
+      "original_path": "assets/lumi/kits/leaf-4/sheet.png",
+      "bytes": 1199813,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/leaf-4/sheet@32.png",
+      "bytes": 124936,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/leaf-4/sheet@64.png",
+      "bytes": 423466,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-4/thumb.png",
+      "original_path": "assets/lumi/kits/leaf-4/thumb.png",
+      "bytes": 261852,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-5/sheet.png",
+      "original_path": "assets/lumi/kits/leaf-5/sheet.png",
+      "bytes": 1225022,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/leaf-5/sheet@32.png",
+      "bytes": 125708,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/leaf-5/sheet@64.png",
+      "bytes": 428004,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/leaf-5/thumb.png",
+      "original_path": "assets/lumi/kits/leaf-5/thumb.png",
+      "bytes": 263771,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-0/sheet.png",
+      "original_path": "assets/lumi/kits/robot-0/sheet.png",
+      "bytes": 1223878,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/robot-0/sheet@32.png",
+      "bytes": 125471,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/robot-0/sheet@64.png",
+      "bytes": 426809,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-0/thumb.png",
+      "original_path": "assets/lumi/kits/robot-0/thumb.png",
+      "bytes": 262753,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-1/sheet.png",
+      "original_path": "assets/lumi/kits/robot-1/sheet.png",
+      "bytes": 1177997,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/robot-1/sheet@32.png",
+      "bytes": 124820,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/robot-1/sheet@64.png",
+      "bytes": 419932,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-1/thumb.png",
+      "original_path": "assets/lumi/kits/robot-1/thumb.png",
+      "bytes": 260005,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-2/sheet.png",
+      "original_path": "assets/lumi/kits/robot-2/sheet.png",
+      "bytes": 1220911,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/robot-2/sheet@32.png",
+      "bytes": 125827,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/robot-2/sheet@64.png",
+      "bytes": 425847,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-2/thumb.png",
+      "original_path": "assets/lumi/kits/robot-2/thumb.png",
+      "bytes": 262390,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-3/sheet.png",
+      "original_path": "assets/lumi/kits/robot-3/sheet.png",
+      "bytes": 1180392,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/robot-3/sheet@32.png",
+      "bytes": 124832,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/robot-3/sheet@64.png",
+      "bytes": 420115,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-3/thumb.png",
+      "original_path": "assets/lumi/kits/robot-3/thumb.png",
+      "bytes": 260027,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-4/sheet.png",
+      "original_path": "assets/lumi/kits/robot-4/sheet.png",
+      "bytes": 1217500,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/robot-4/sheet@32.png",
+      "bytes": 125329,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/robot-4/sheet@64.png",
+      "bytes": 426250,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-4/thumb.png",
+      "original_path": "assets/lumi/kits/robot-4/thumb.png",
+      "bytes": 262774,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-5/sheet.png",
+      "original_path": "assets/lumi/kits/robot-5/sheet.png",
+      "bytes": 1196134,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/robot-5/sheet@32.png",
+      "bytes": 124775,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/robot-5/sheet@64.png",
+      "bytes": 422217,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/robot-5/thumb.png",
+      "original_path": "assets/lumi/kits/robot-5/thumb.png",
+      "bytes": 260744,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-0/sheet.png",
+      "original_path": "assets/lumi/kits/round-0/sheet.png",
+      "bytes": 1253004,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/round-0/sheet@32.png",
+      "bytes": 126153,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/round-0/sheet@64.png",
+      "bytes": 430622,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-0/thumb.png",
+      "original_path": "assets/lumi/kits/round-0/thumb.png",
+      "bytes": 267551,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-1/sheet.png",
+      "original_path": "assets/lumi/kits/round-1/sheet.png",
+      "bytes": 1207469,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/round-1/sheet@32.png",
+      "bytes": 125502,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/round-1/sheet@64.png",
+      "bytes": 423751,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-1/thumb.png",
+      "original_path": "assets/lumi/kits/round-1/thumb.png",
+      "bytes": 264717,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-2/sheet.png",
+      "original_path": "assets/lumi/kits/round-2/sheet.png",
+      "bytes": 1246403,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/round-2/sheet@32.png",
+      "bytes": 126527,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/round-2/sheet@64.png",
+      "bytes": 429657,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-2/thumb.png",
+      "original_path": "assets/lumi/kits/round-2/thumb.png",
+      "bytes": 267173,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-3/sheet.png",
+      "original_path": "assets/lumi/kits/round-3/sheet.png",
+      "bytes": 1206803,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/round-3/sheet@32.png",
+      "bytes": 125504,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/round-3/sheet@64.png",
+      "bytes": 423929,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-3/thumb.png",
+      "original_path": "assets/lumi/kits/round-3/thumb.png",
+      "bytes": 264926,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-4/sheet.png",
+      "original_path": "assets/lumi/kits/round-4/sheet.png",
+      "bytes": 1245396,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/round-4/sheet@32.png",
+      "bytes": 126002,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/round-4/sheet@64.png",
+      "bytes": 430113,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-4/thumb.png",
+      "original_path": "assets/lumi/kits/round-4/thumb.png",
+      "bytes": 267488,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-5/sheet.png",
+      "original_path": "assets/lumi/kits/round-5/sheet.png",
+      "bytes": 1227816,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/round-5/sheet@32.png",
+      "bytes": 125457,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/round-5/sheet@64.png",
+      "bytes": 426102,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/round-5/thumb.png",
+      "original_path": "assets/lumi/kits/round-5/thumb.png",
+      "bytes": 265804,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-0/sheet.png",
+      "original_path": "assets/lumi/kits/shell-0/sheet.png",
+      "bytes": 1198406,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/shell-0/sheet@32.png",
+      "bytes": 125014,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/shell-0/sheet@64.png",
+      "bytes": 421166,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-0/thumb.png",
+      "original_path": "assets/lumi/kits/shell-0/thumb.png",
+      "bytes": 264132,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-1/sheet.png",
+      "original_path": "assets/lumi/kits/shell-1/sheet.png",
+      "bytes": 1229680,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/shell-1/sheet@32.png",
+      "bytes": 125855,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/shell-1/sheet@64.png",
+      "bytes": 427070,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-1/thumb.png",
+      "original_path": "assets/lumi/kits/shell-1/thumb.png",
+      "bytes": 265945,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-2/sheet.png",
+      "original_path": "assets/lumi/kits/shell-2/sheet.png",
+      "bytes": 1199033,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/shell-2/sheet@32.png",
+      "bytes": 125001,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/shell-2/sheet@64.png",
+      "bytes": 421318,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-2/thumb.png",
+      "original_path": "assets/lumi/kits/shell-2/thumb.png",
+      "bytes": 264296,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-3/sheet.png",
+      "original_path": "assets/lumi/kits/shell-3/sheet.png",
+      "bytes": 1231748,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/shell-3/sheet@32.png",
+      "bytes": 125540,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/shell-3/sheet@64.png",
+      "bytes": 427451,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-3/thumb.png",
+      "original_path": "assets/lumi/kits/shell-3/thumb.png",
+      "bytes": 266244,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-4/sheet.png",
+      "original_path": "assets/lumi/kits/shell-4/sheet.png",
+      "bytes": 1218012,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/shell-4/sheet@32.png",
+      "bytes": 124936,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/shell-4/sheet@64.png",
+      "bytes": 423466,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-4/thumb.png",
+      "original_path": "assets/lumi/kits/shell-4/thumb.png",
+      "bytes": 264889,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-5/sheet.png",
+      "original_path": "assets/lumi/kits/shell-5/sheet.png",
+      "bytes": 1239359,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/shell-5/sheet@32.png",
+      "bytes": 125708,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/shell-5/sheet@64.png",
+      "bytes": 428004,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/shell-5/thumb.png",
+      "original_path": "assets/lumi/kits/shell-5/thumb.png",
+      "bytes": 266432,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-0/sheet.png",
+      "original_path": "assets/lumi/kits/snow-0/sheet.png",
+      "bytes": 1186085,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/snow-0/sheet@32.png",
+      "bytes": 125504,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/snow-0/sheet@64.png",
+      "bytes": 423929,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-0/thumb.png",
+      "original_path": "assets/lumi/kits/snow-0/thumb.png",
+      "bytes": 259224,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-1/sheet.png",
+      "original_path": "assets/lumi/kits/snow-1/sheet.png",
+      "bytes": 1222626,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/snow-1/sheet@32.png",
+      "bytes": 126002,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/snow-1/sheet@64.png",
+      "bytes": 430113,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-1/thumb.png",
+      "original_path": "assets/lumi/kits/snow-1/thumb.png",
+      "bytes": 261464,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-2/sheet.png",
+      "original_path": "assets/lumi/kits/snow-2/sheet.png",
+      "bytes": 1205975,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/snow-2/sheet@32.png",
+      "bytes": 125457,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/snow-2/sheet@64.png",
+      "bytes": 426102,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-2/thumb.png",
+      "original_path": "assets/lumi/kits/snow-2/thumb.png",
+      "bytes": 260043,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-3/sheet.png",
+      "original_path": "assets/lumi/kits/snow-3/sheet.png",
+      "bytes": 1230444,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/snow-3/sheet@32.png",
+      "bytes": 126153,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/snow-3/sheet@64.png",
+      "bytes": 430622,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-3/thumb.png",
+      "original_path": "assets/lumi/kits/snow-3/thumb.png",
+      "bytes": 261714,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-4/sheet.png",
+      "original_path": "assets/lumi/kits/snow-4/sheet.png",
+      "bytes": 1186672,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/snow-4/sheet@32.png",
+      "bytes": 125502,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/snow-4/sheet@64.png",
+      "bytes": 423751,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-4/thumb.png",
+      "original_path": "assets/lumi/kits/snow-4/thumb.png",
+      "bytes": 259133,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-5/sheet.png",
+      "original_path": "assets/lumi/kits/snow-5/sheet.png",
+      "bytes": 1223797,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/snow-5/sheet@32.png",
+      "bytes": 126527,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/snow-5/sheet@64.png",
+      "bytes": 429657,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/snow-5/thumb.png",
+      "original_path": "assets/lumi/kits/snow-5/thumb.png",
+      "bytes": 261271,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-0/sheet.png",
+      "original_path": "assets/lumi/kits/spike-0/sheet.png",
+      "bytes": 1161470,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-0/sheet@32.png",
+      "original_path": "assets/lumi/kits/spike-0/sheet@32.png",
+      "bytes": 124832,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-0/sheet@64.png",
+      "original_path": "assets/lumi/kits/spike-0/sheet@64.png",
+      "bytes": 420115,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-0/thumb.png",
+      "original_path": "assets/lumi/kits/spike-0/thumb.png",
+      "bytes": 256170,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-1/sheet.png",
+      "original_path": "assets/lumi/kits/spike-1/sheet.png",
+      "bytes": 1198442,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-1/sheet@32.png",
+      "original_path": "assets/lumi/kits/spike-1/sheet@32.png",
+      "bytes": 125329,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-1/sheet@64.png",
+      "original_path": "assets/lumi/kits/spike-1/sheet@64.png",
+      "bytes": 426250,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-1/thumb.png",
+      "original_path": "assets/lumi/kits/spike-1/thumb.png",
+      "bytes": 258875,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-2/sheet.png",
+      "original_path": "assets/lumi/kits/spike-2/sheet.png",
+      "bytes": 1177063,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-2/sheet@32.png",
+      "original_path": "assets/lumi/kits/spike-2/sheet@32.png",
+      "bytes": 124775,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-2/sheet@64.png",
+      "original_path": "assets/lumi/kits/spike-2/sheet@64.png",
+      "bytes": 422217,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-2/thumb.png",
+      "original_path": "assets/lumi/kits/spike-2/thumb.png",
+      "bytes": 256893,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-3/sheet.png",
+      "original_path": "assets/lumi/kits/spike-3/sheet.png",
+      "bytes": 1204870,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-3/sheet@32.png",
+      "original_path": "assets/lumi/kits/spike-3/sheet@32.png",
+      "bytes": 125471,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-3/sheet@64.png",
+      "original_path": "assets/lumi/kits/spike-3/sheet@64.png",
+      "bytes": 426809,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-3/thumb.png",
+      "original_path": "assets/lumi/kits/spike-3/thumb.png",
+      "bytes": 258849,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-4/sheet.png",
+      "original_path": "assets/lumi/kits/spike-4/sheet.png",
+      "bytes": 1159175,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-4/sheet@32.png",
+      "original_path": "assets/lumi/kits/spike-4/sheet@32.png",
+      "bytes": 124820,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-4/sheet@64.png",
+      "original_path": "assets/lumi/kits/spike-4/sheet@64.png",
+      "bytes": 419932,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-4/thumb.png",
+      "original_path": "assets/lumi/kits/spike-4/thumb.png",
+      "bytes": 256143,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-5/sheet.png",
+      "original_path": "assets/lumi/kits/spike-5/sheet.png",
+      "bytes": 1201897,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-5/sheet@32.png",
+      "original_path": "assets/lumi/kits/spike-5/sheet@32.png",
+      "bytes": 125827,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-5/sheet@64.png",
+      "original_path": "assets/lumi/kits/spike-5/sheet@64.png",
+      "bytes": 425847,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/kits/spike-5/thumb.png",
+      "original_path": "assets/lumi/kits/spike-5/thumb.png",
+      "bytes": 258486,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/atlas.png",
+      "original_path": "assets/lumi/lumi_sprite/atlas.png",
+      "bytes": 954827,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/attack.png",
+      "original_path": "assets/lumi/lumi_sprite/attack.png",
+      "bytes": 90629,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/blink.png",
+      "original_path": "assets/lumi/lumi_sprite/blink.png",
+      "bytes": 36368,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/celebrate.png",
+      "original_path": "assets/lumi/lumi_sprite/celebrate.png",
+      "bytes": 64242,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/evolve.png",
+      "original_path": "assets/lumi/lumi_sprite/evolve.png",
+      "bytes": 217093,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/float.png",
+      "original_path": "assets/lumi/lumi_sprite/float.png",
+      "bytes": 97505,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/fly.png",
+      "original_path": "assets/lumi/lumi_sprite/fly.png",
+      "bytes": 100110,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/hurt.png",
+      "original_path": "assets/lumi/lumi_sprite/hurt.png",
+      "bytes": 47759,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/icon.png",
+      "original_path": "assets/lumi/lumi_sprite/icon.png",
+      "bytes": 69600,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/idle.png",
+      "original_path": "assets/lumi/lumi_sprite/idle.png",
+      "bytes": 97505,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/jump.png",
+      "original_path": "assets/lumi/lumi_sprite/jump.png",
+      "bytes": 48391,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/magic_cast.png",
+      "original_path": "assets/lumi/lumi_sprite/magic_cast.png",
+      "bytes": 138664,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/portrait.png",
+      "original_path": "assets/lumi/lumi_sprite/portrait.png",
+      "bytes": 368248,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/run.png",
+      "original_path": "assets/lumi/lumi_sprite/run.png",
+      "bytes": 118298,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/sheet-3x3.png",
+      "original_path": "assets/lumi/lumi_sprite/sheet-3x3.png",
+      "bytes": 123818,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/sheet.png",
+      "original_path": "assets/lumi/lumi_sprite/sheet.png",
+      "bytes": 1435175,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/sleep.png",
+      "original_path": "assets/lumi/lumi_sprite/sleep.png",
+      "bytes": 40000,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/thumb.png",
+      "original_path": "assets/lumi/lumi_sprite/thumb.png",
+      "bytes": 310148,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/lumi_sprite/walk.png",
+      "original_path": "assets/lumi/lumi_sprite/walk.png",
+      "bytes": 118325,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/manifest.json",
+      "original_path": "assets/lumi/manifest.json",
+      "bytes": 49670,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/atlas.png",
+      "original_path": "assets/lumi/nature_lumi/atlas.png",
+      "bytes": 951223,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/attack.png",
+      "original_path": "assets/lumi/nature_lumi/attack.png",
+      "bytes": 91256,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/blink.png",
+      "original_path": "assets/lumi/nature_lumi/blink.png",
+      "bytes": 36660,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/celebrate.png",
+      "original_path": "assets/lumi/nature_lumi/celebrate.png",
+      "bytes": 64633,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/evolve.png",
+      "original_path": "assets/lumi/nature_lumi/evolve.png",
+      "bytes": 214697,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/float.png",
+      "original_path": "assets/lumi/nature_lumi/float.png",
+      "bytes": 97150,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/fly.png",
+      "original_path": "assets/lumi/nature_lumi/fly.png",
+      "bytes": 99892,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/hurt.png",
+      "original_path": "assets/lumi/nature_lumi/hurt.png",
+      "bytes": 47942,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/icon.png",
+      "original_path": "assets/lumi/nature_lumi/icon.png",
+      "bytes": 69129,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/idle.png",
+      "original_path": "assets/lumi/nature_lumi/idle.png",
+      "bytes": 97150,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/jump.png",
+      "original_path": "assets/lumi/nature_lumi/jump.png",
+      "bytes": 49109,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/magic_cast.png",
+      "original_path": "assets/lumi/nature_lumi/magic_cast.png",
+      "bytes": 136211,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/portrait.png",
+      "original_path": "assets/lumi/nature_lumi/portrait.png",
+      "bytes": 334893,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/run.png",
+      "original_path": "assets/lumi/nature_lumi/run.png",
+      "bytes": 118411,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/sheet-3x3.png",
+      "original_path": "assets/lumi/nature_lumi/sheet-3x3.png",
+      "bytes": 126190,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/sheet.png",
+      "original_path": "assets/lumi/nature_lumi/sheet.png",
+      "bytes": 1464503,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/sleep.png",
+      "original_path": "assets/lumi/nature_lumi/sleep.png",
+      "bytes": 40110,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/thumb.png",
+      "original_path": "assets/lumi/nature_lumi/thumb.png",
+      "bytes": 317901,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/nature_lumi/walk.png",
+      "original_path": "assets/lumi/nature_lumi/walk.png",
+      "bytes": 118017,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/preview.png",
+      "original_path": "assets/lumi/preview.png",
+      "bytes": 148288,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/puffle-master-palettes.json",
+      "original_path": "assets/lumi/puffle-master-palettes.json",
+      "bytes": 3807,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/puffle-master-sheet.json",
+      "original_path": "assets/lumi/puffle-master-sheet.json",
+      "bytes": 25879,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/atlas.png",
+      "original_path": "assets/lumi/royal_lumi/atlas.png",
+      "bytes": 951149,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/attack.png",
+      "original_path": "assets/lumi/royal_lumi/attack.png",
+      "bytes": 90883,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/blink.png",
+      "original_path": "assets/lumi/royal_lumi/blink.png",
+      "bytes": 36400,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/celebrate.png",
+      "original_path": "assets/lumi/royal_lumi/celebrate.png",
+      "bytes": 64692,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/evolve.png",
+      "original_path": "assets/lumi/royal_lumi/evolve.png",
+      "bytes": 215405,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/float.png",
+      "original_path": "assets/lumi/royal_lumi/float.png",
+      "bytes": 97484,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/fly.png",
+      "original_path": "assets/lumi/royal_lumi/fly.png",
+      "bytes": 100363,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/hurt.png",
+      "original_path": "assets/lumi/royal_lumi/hurt.png",
+      "bytes": 47813,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/icon.png",
+      "original_path": "assets/lumi/royal_lumi/icon.png",
+      "bytes": 69740,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/idle.png",
+      "original_path": "assets/lumi/royal_lumi/idle.png",
+      "bytes": 97484,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/jump.png",
+      "original_path": "assets/lumi/royal_lumi/jump.png",
+      "bytes": 48929,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/magic_cast.png",
+      "original_path": "assets/lumi/royal_lumi/magic_cast.png",
+      "bytes": 136644,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/portrait.png",
+      "original_path": "assets/lumi/royal_lumi/portrait.png",
+      "bytes": 366426,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/run.png",
+      "original_path": "assets/lumi/royal_lumi/run.png",
+      "bytes": 117984,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/sheet-3x3.png",
+      "original_path": "assets/lumi/royal_lumi/sheet-3x3.png",
+      "bytes": 126389,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/sheet.png",
+      "original_path": "assets/lumi/royal_lumi/sheet.png",
+      "bytes": 1468319,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/sleep.png",
+      "original_path": "assets/lumi/royal_lumi/sleep.png",
+      "bytes": 40140,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/thumb.png",
+      "original_path": "assets/lumi/royal_lumi/thumb.png",
+      "bytes": 316389,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/royal_lumi/walk.png",
+      "original_path": "assets/lumi/royal_lumi/walk.png",
+      "bytes": 117846,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/atlas.png",
+      "original_path": "assets/lumi/shadow_lumi/atlas.png",
+      "bytes": 937728,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/attack.png",
+      "original_path": "assets/lumi/shadow_lumi/attack.png",
+      "bytes": 88316,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/blink.png",
+      "original_path": "assets/lumi/shadow_lumi/blink.png",
+      "bytes": 35886,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/celebrate.png",
+      "original_path": "assets/lumi/shadow_lumi/celebrate.png",
+      "bytes": 62595,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/evolve.png",
+      "original_path": "assets/lumi/shadow_lumi/evolve.png",
+      "bytes": 214121,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/float.png",
+      "original_path": "assets/lumi/shadow_lumi/float.png",
+      "bytes": 96040,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/fly.png",
+      "original_path": "assets/lumi/shadow_lumi/fly.png",
+      "bytes": 97532,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/hurt.png",
+      "original_path": "assets/lumi/shadow_lumi/hurt.png",
+      "bytes": 46561,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/icon.png",
+      "original_path": "assets/lumi/shadow_lumi/icon.png",
+      "bytes": 65362,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/idle.png",
+      "original_path": "assets/lumi/shadow_lumi/idle.png",
+      "bytes": 96040,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/jump.png",
+      "original_path": "assets/lumi/shadow_lumi/jump.png",
+      "bytes": 47850,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/magic_cast.png",
+      "original_path": "assets/lumi/shadow_lumi/magic_cast.png",
+      "bytes": 136112,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/portrait.png",
+      "original_path": "assets/lumi/shadow_lumi/portrait.png",
+      "bytes": 304270,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/run.png",
+      "original_path": "assets/lumi/shadow_lumi/run.png",
+      "bytes": 113849,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/sheet-3x3.png",
+      "original_path": "assets/lumi/shadow_lumi/sheet-3x3.png",
+      "bytes": 125660,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/sheet.png",
+      "original_path": "assets/lumi/shadow_lumi/sheet.png",
+      "bytes": 1453461,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/sleep.png",
+      "original_path": "assets/lumi/shadow_lumi/sleep.png",
+      "bytes": 39632,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/thumb.png",
+      "original_path": "assets/lumi/shadow_lumi/thumb.png",
+      "bytes": 323342,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/shadow_lumi/walk.png",
+      "original_path": "assets/lumi/shadow_lumi/walk.png",
+      "bytes": 113862,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/sheet-contact.png",
+      "original_path": "assets/lumi/sheet-contact.png",
+      "bytes": 1136117,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/sheets.json",
+      "original_path": "assets/lumi/sheets.json",
+      "bytes": 53895,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/atlas.png",
+      "original_path": "assets/lumi/storm_lumi/atlas.png",
+      "bytes": 953778,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/attack.png",
+      "original_path": "assets/lumi/storm_lumi/attack.png",
+      "bytes": 91212,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/blink.png",
+      "original_path": "assets/lumi/storm_lumi/blink.png",
+      "bytes": 36587,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/celebrate.png",
+      "original_path": "assets/lumi/storm_lumi/celebrate.png",
+      "bytes": 64525,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/evolve.png",
+      "original_path": "assets/lumi/storm_lumi/evolve.png",
+      "bytes": 215764,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/float.png",
+      "original_path": "assets/lumi/storm_lumi/float.png",
+      "bytes": 96889,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/fly.png",
+      "original_path": "assets/lumi/storm_lumi/fly.png",
+      "bytes": 100616,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/hurt.png",
+      "original_path": "assets/lumi/storm_lumi/hurt.png",
+      "bytes": 48069,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/icon.png",
+      "original_path": "assets/lumi/storm_lumi/icon.png",
+      "bytes": 69919,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/idle.png",
+      "original_path": "assets/lumi/storm_lumi/idle.png",
+      "bytes": 96889,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/jump.png",
+      "original_path": "assets/lumi/storm_lumi/jump.png",
+      "bytes": 49197,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/magic_cast.png",
+      "original_path": "assets/lumi/storm_lumi/magic_cast.png",
+      "bytes": 136865,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/portrait.png",
+      "original_path": "assets/lumi/storm_lumi/portrait.png",
+      "bytes": 363342,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/run.png",
+      "original_path": "assets/lumi/storm_lumi/run.png",
+      "bytes": 118355,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/sheet-3x3.png",
+      "original_path": "assets/lumi/storm_lumi/sheet-3x3.png",
+      "bytes": 126840,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/sheet.png",
+      "original_path": "assets/lumi/storm_lumi/sheet.png",
+      "bytes": 1470867,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/sleep.png",
+      "original_path": "assets/lumi/storm_lumi/sleep.png",
+      "bytes": 40253,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/thumb.png",
+      "original_path": "assets/lumi/storm_lumi/thumb.png",
+      "bytes": 319239,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/storm_lumi/walk.png",
+      "original_path": "assets/lumi/storm_lumi/walk.png",
+      "bytes": 118285,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/atlas.png",
+      "original_path": "assets/lumi/void_lumi/atlas.png",
+      "bytes": 973184,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/attack.png",
+      "original_path": "assets/lumi/void_lumi/attack.png",
+      "bytes": 93837,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/blink.png",
+      "original_path": "assets/lumi/void_lumi/blink.png",
+      "bytes": 37406,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/celebrate.png",
+      "original_path": "assets/lumi/void_lumi/celebrate.png",
+      "bytes": 65118,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/evolve.png",
+      "original_path": "assets/lumi/void_lumi/evolve.png",
+      "bytes": 218680,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/float.png",
+      "original_path": "assets/lumi/void_lumi/float.png",
+      "bytes": 99694,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/fly.png",
+      "original_path": "assets/lumi/void_lumi/fly.png",
+      "bytes": 101740,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/hurt.png",
+      "original_path": "assets/lumi/void_lumi/hurt.png",
+      "bytes": 49497,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/icon.png",
+      "original_path": "assets/lumi/void_lumi/icon.png",
+      "bytes": 71713,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/idle.png",
+      "original_path": "assets/lumi/void_lumi/idle.png",
+      "bytes": 99694,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/jump.png",
+      "original_path": "assets/lumi/void_lumi/jump.png",
+      "bytes": 49986,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/magic_cast.png",
+      "original_path": "assets/lumi/void_lumi/magic_cast.png",
+      "bytes": 138888,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/portrait.png",
+      "original_path": "assets/lumi/void_lumi/portrait.png",
+      "bytes": 348198,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/run.png",
+      "original_path": "assets/lumi/void_lumi/run.png",
+      "bytes": 121316,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/sheet-3x3.png",
+      "original_path": "assets/lumi/void_lumi/sheet-3x3.png",
+      "bytes": 128805,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/sheet.png",
+      "original_path": "assets/lumi/void_lumi/sheet.png",
+      "bytes": 1496073,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/sleep.png",
+      "original_path": "assets/lumi/void_lumi/sleep.png",
+      "bytes": 41901,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/thumb.png",
+      "original_path": "assets/lumi/void_lumi/thumb.png",
+      "bytes": 313122,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/void_lumi/walk.png",
+      "original_path": "assets/lumi/void_lumi/walk.png",
+      "bytes": 121432,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/lumi/wardrobe.json",
+      "original_path": "assets/lumi/wardrobe.json",
+      "bytes": 9366,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/photos/eggs-field-guide.jpg",
+      "original_path": "assets/photos/eggs-field-guide.jpg",
+      "bytes": 31392,
+      "extension": ".jpg"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/photos/puffles-field-guide.jpg",
+      "original_path": "assets/photos/puffles-field-guide.jpg",
+      "bytes": 42585,
+      "extension": ".jpg"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/skins/aurora-fur.jpg",
+      "original_path": "assets/skins/aurora-fur.jpg",
+      "bytes": 137290,
+      "extension": ".jpg"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/skins/nebula-cloud.jpg",
+      "original_path": "assets/skins/nebula-cloud.jpg",
+      "bytes": 65145,
+      "extension": ".jpg"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/skins/pastel-fur.jpg",
+      "original_path": "assets/skins/pastel-fur.jpg",
+      "bytes": 70952,
+      "extension": ".jpg"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/skins/silk-mist.jpg",
+      "original_path": "assets/skins/silk-mist.jpg",
+      "bytes": 43273,
+      "extension": ".jpg"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_animations.json",
+      "original_path": "assets/sprite_hollow_animations.json",
+      "bytes": 2404,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_baby_dragon.json",
+      "original_path": "assets/sprite_hollow_baby_dragon.json",
+      "bytes": 109,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_baby_sprite.json",
+      "original_path": "assets/sprite_hollow_baby_sprite.json",
+      "bytes": 121,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_basic_sprite.json",
+      "original_path": "assets/sprite_hollow_basic_sprite.json",
+      "bytes": 136,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_broken_sprite.json",
+      "original_path": "assets/sprite_hollow_broken_sprite.json",
+      "bytes": 126,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_christmas_sprite.json",
+      "original_path": "assets/sprite_hollow_christmas_sprite.json",
+      "bytes": 131,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_cloud_bunny.json",
+      "original_path": "assets/sprite_hollow_cloud_bunny.json",
+      "bytes": 104,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_cosmic_cat.json",
+      "original_path": "assets/sprite_hollow_cosmic_cat.json",
+      "bytes": 102,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_creature_sprites.json",
+      "original_path": "assets/sprite_hollow_creature_sprites.json",
+      "bytes": 138,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_crystal_sprite.json",
+      "original_path": "assets/sprite_hollow_crystal_sprite.json",
+      "bytes": 127,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_cyber_sprite.json",
+      "original_path": "assets/sprite_hollow_cyber_sprite.json",
+      "bytes": 123,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_diamond_sprite.json",
+      "original_path": "assets/sprite_hollow_diamond_sprite.json",
+      "bytes": 125,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_effects.json",
+      "original_path": "assets/sprite_hollow_effects.json",
+      "bytes": 211,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_ember_sprite.json",
+      "original_path": "assets/sprite_hollow_ember_sprite.json",
+      "bytes": 124,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_frost_sprite.json",
+      "original_path": "assets/sprite_hollow_frost_sprite.json",
+      "bytes": 120,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_galaxy_sprite.json",
+      "original_path": "assets/sprite_hollow_galaxy_sprite.json",
+      "bytes": 123,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_ghost_sprite.json",
+      "original_path": "assets/sprite_hollow_ghost_sprite.json",
+      "bytes": 123,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_gold_sprite.json",
+      "original_path": "assets/sprite_hollow_gold_sprite.json",
+      "bytes": 126,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_halloween_sprite.json",
+      "original_path": "assets/sprite_hollow_halloween_sprite.json",
+      "bytes": 132,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_index.json",
+      "original_path": "assets/sprite_hollow_index.json",
+      "bytes": 1780,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_lightning_chick.json",
+      "original_path": "assets/sprite_hollow_lightning_chick.json",
+      "bytes": 113,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_mini_crystal.json",
+      "original_path": "assets/sprite_hollow_mini_crystal.json",
+      "bytes": 107,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_moon_owl.json",
+      "original_path": "assets/sprite_hollow_moon_owl.json",
+      "bytes": 99,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_nature_sprite.json",
+      "original_path": "assets/sprite_hollow_nature_sprite.json",
+      "bytes": 122,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_neon_sprite.json",
+      "original_path": "assets/sprite_hollow_neon_sprite.json",
+      "bytes": 119,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_rainbow_sprite.json",
+      "original_path": "assets/sprite_hollow_rainbow_sprite.json",
+      "bytes": 128,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_royal_sprite.json",
+      "original_path": "assets/sprite_hollow_royal_sprite.json",
+      "bytes": 123,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_seasonal_sprites.json",
+      "original_path": "assets/sprite_hollow_seasonal_sprites.json",
+      "bytes": 107,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_shadow_sprite.json",
+      "original_path": "assets/sprite_hollow_shadow_sprite.json",
+      "bytes": 129,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_sheet_layout.json",
+      "original_path": "assets/sprite_hollow_sheet_layout.json",
+      "bytes": 3245,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_spring_sprite.json",
+      "original_path": "assets/sprite_hollow_spring_sprite.json",
+      "bytes": 127,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_star_fox.json",
+      "original_path": "assets/sprite_hollow_star_fox.json",
+      "bytes": 100,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_storm_sprite.json",
+      "original_path": "assets/sprite_hollow_storm_sprite.json",
+      "bytes": 128,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_summer_sprite.json",
+      "original_path": "assets/sprite_hollow_summer_sprite.json",
+      "bytes": 118,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_valentine_sprite.json",
+      "original_path": "assets/sprite_hollow_valentine_sprite.json",
+      "bytes": 126,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/sprite_hollow_variant_sprites.json",
+      "original_path": "assets/sprite_hollow_variant_sprites.json",
+      "bytes": 95,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/title-screen/key-art.manifest.json",
+      "original_path": "assets/title-screen/key-art.manifest.json",
+      "bytes": 34,
+      "extension": ".json"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/title-screen/puffle-mascot.png",
+      "original_path": "assets/title-screen/puffle-mascot.png",
+      "bytes": 98885,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/void-crystal/void-crystal-icons.svg",
+      "original_path": "assets/void-crystal/void-crystal-icons.svg",
+      "bytes": 29407,
+      "extension": ".svg"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/void-crystal/void-crystal-sheet-1024.png",
+      "original_path": "assets/void-crystal/void-crystal-sheet-1024.png",
+      "bytes": 276738,
+      "extension": ".png"
+    },
+    {
+      "source": "spritehollow",
+      "path": "assets/imported/spritehollow/assets/void-crystal/void-crystal-sheet-2048.png",
+      "original_path": "assets/void-crystal/void-crystal-sheet-2048.png",
+      "bytes": 667982,
+      "extension": ".png"
+    }
+  ]
+}

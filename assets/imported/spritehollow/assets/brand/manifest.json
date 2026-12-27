@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "files": {
+    "android/res/drawable/ic_launcher_foreground.png": {
+      "sha256": "4a19f2d630ca9d18d4648baff7eb0fa8c22cd94c99e1c95bc14db6aac52087cb",
+      "bytes": 107133,
+      "size": "512x512",
+      "mode": "RGBA"
+    },
+    "android/res/drawable/ic_launcher_monochrome.png": {
+      "sha256": "39c5c41faf2bf8e69baaf864e856e12e481ff4de2db6577f90ddf37a360b4adb",
+      "bytes": 8728,
+      "size": "512x512",
+      "mode": "RGBA"
+    },
+    "android/res/drawable/ic_launcher_background.png": {
+      "sha256": "88ad3180f1752e747f3574a2693fcadbee494254111d50b5553952c75d0479a7",
+      "bytes": 32504,
+      "size": "512x512",
+      "mode": "RGBA"
+    },
+    "android/res/mipmap-anydpi/ic_launcher.png": {
+      "sha256": "2198eced34e37b49f7c7e845c8097f77ce857823c6c4906d33a27a288de17023",
+      "bytes": 190641,
+      "size": "512x512",
+      "mode": "RGBA"
+    },
+    "android/res/drawable-nodpi/ic_notification.png": {
+      "sha256": "77906f6b28085c8600302f0ca2db21e142ae6f5cc721e66b372feed5b953146f",
+      "bytes": 3139,
+      "size": "96x96",
+      "mode": "RGBA"
+    },
+    "android/res/drawable-nodpi/splash_puffle.png": {
+      "sha256": "18879f3e7ace2f3a6dd92e9e70fa5b5f0612dc331ee0c59895f2bd335b2e3898",
+      "bytes": 98885,
+      "size": "384x384",
+      "mode": "RGBA"
+    },
+    "android/res/drawable-nodpi/splash_icon.png": {
+      "sha256": "31786c275f9daba7a18c8163a93136da8c5992ca7a671c10c713eb95d9f9e7c8",
+      "bytes": 181846,
+      "size": "1152x1152",
+      "mode": "RGBA"
+    },
+    "assets/title-screen/puffle-mascot.png": {
+      "sha256": "18879f3e7ace2f3a6dd92e9e70fa5b5f0612dc331ee0c59895f2bd335b2e3898",
+      "bytes": 98885,
+      "size": "384x384",
+      "mode": "RGBA"
+    },
+    "icon.png": {
+      "sha256": "6f08312aaa480a29a5e859e6da88d1220d04c3b35002e036f0f037a3560a4bb4",
+      "bytes": 141996,
+      "size": "512x512",
+      "mode": "RGB"
+    },
+    "store/play-icon-512.png": {
+      "sha256": "881fb1fd0ada2ac1e3c4930f0af00b1efed27354652580f4b88c9657d4d6eb1f",
+      "bytes": 74822,
+      "size": "512x512",
+      "mode": "RGBA"
+    },
+    "store/feature-graphic-1024x500.png": {
+      "sha256": "4500157921946bed37779f46ac4bbd4c0097048aeafb361bbbf9e900df01023e",
+      "bytes": 70845,
+      "size": "1024x500",
+      "mode": "RGB"
+    },
+    "assets/brand/social-card-1200x630.png": {
+      "sha256": "bfeac5010a84e1415eb2e41ecdbc190a6ab6c19c4f2f388ae7246ec8b872ecd4",
+      "bytes": 161979,
+      "size": "1200x630",
+      "mode": "RGB"
+    },
+    "assets/brand/atlas-card-1200x630.png": {
+      "sha256": "0422398d8f948baab218461c30bb22f5864941994c014b4f53f1ea2482f54fe4",
+      "bytes": 61679,
+      "size": "1200x630",
+      "mode": "P"
+    },
+    "assets/brand/puffle.png": {
+      "sha256": "4a19f2d630ca9d18d4648baff7eb0fa8c22cd94c99e1c95bc14db6aac52087cb",
+      "bytes": 107133,
+      "size": "512x512",
+      "mode": "RGBA"
+    },
+    "favicon.ico": {
+      "sha256": "a56677f97e6f89921602f38045036d21e7cc69aff409534283389121f08173f5",
+      "bytes": 69042,
+      "size": "multi 16-256",
+      "mode": "RGBA"
+    }
+  }
+}
