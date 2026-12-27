@@ -48,12 +48,24 @@ Growth/mega size; fire; ice; tail glide; cape/glide; frog-like swimming; hammer;
 
 The complete mapping and IDs are in the JSON catalogue. Some abilities require new collision tags, traversal geometry, enemies, projectile logic, VFX and animations before they can be considered playable.
 
+
+## Mario research index
+
+The structured catalogue now includes an **86-entry official franchise reference index** derived from the Super Mario Wiki's cross-game power-up list, which covers 2D platformers, 3D platformers, Maker styles and related franchise titles. It includes special forms and equipment used by Mario, Luigi, Wario, Toadette and Yoshi, plus crossover content in Maker; not every entry is a standard Mario transformation. Examples include the classic Mushroom and Fire Flower, Raccoon/Tanooki and Cape flight, Frog/Penguin swimming, Bee and Cloud traversal, Boo/Vanish phasing, Shell/Drill/Rock forms, Cat climbing, Elephant heavy form, Wonder-era flower effects, and Maker-only equipment such as Cannon Box, Light Box, Red POW Box and Super Hammer.
+
+The official index is a reference, not an instruction to copy Nintendo's protected expression. Every adaptation must have original Super Bear Rush names, bear models, icons, animation, sound, effects and course design. Source index: [Super Mario Wiki — List of power-ups](https://www.mariowiki.com/List_of_power-ups).
+
+The catalogue also includes **48 attributed fan-concept/mod references**. Examples include the Tyrus Ward custom-power-up series (Biddybud, Blooper, Bob-Omb, Bowser, Brush, Bulb, Burning, Cheep-Cheep, Chicken, Earth, Frosty, Gravity, Magic, Vine, Volt, Clawshotter, Cosmic, Laser, Liquid, Mole, Octoboo, Paper, Poison, Shark, Speed and Stopwatch concepts), Manx Ninja Pig's custom Odyssey concepts (Blooper Mushroom, Shadow Mushroom, Koopa Clown Car, Super Rock, Grass Flower, FLUDD, Chicken Suit and Super Flame), and community mod ideas such as Time Suit, Pocket Mushroom, Pickaxe and Anti-Goomba Flower.
+
+Fan concepts have no single canonical exhaustive index. They are tagged as fan-made, not official Mario content. Reference sources: [Tyrus Ward's Custom Mario Power Ups part 3](https://www.youtube.com/watch?v=NQBgfl-OB10), [Manx Ninja Pig's custom power-up video](https://www.youtube.com/watch?v=KIXsfMs0heM), [community power-up concept discussion](https://www.reddit.com/r/MarioMaker/comments/1gjn912/), and [custom power-up mod repository discussion](https://forum.stabyourself.net/viewtopic.php?p=135100).
+
 ## Implementation order
 
 1. Validate the expanded movement code in the Godot headless smoke workflow.
 2. Add a reusable power definition/activation layer and make each pickup display a unique readable silhouette.
 3. Add pickup placements and save/equip behavior; test every power on a dedicated obstacle course.
 4. Implement projectile powers (boomerang, bubble, ricochet, hammer/cannon), traversal powers (climb, drill, phase, cloud platforms), and temporary world modifiers.
+5. Translate the 86 official reference entries and 48 fan-concept references into original bear abilities, prioritizing mechanics that fit the course; treat crossover-only, character-specific and unrelated Wario forms as optional inspiration rather than mandatory direct ports.
 5. Audit Candy Rush's source repository for the exact fourteen power-up definitions and Puffle Rush assets/abilities; preserve source provenance and do not infer missing names.
 6. Add mobile controls, HUD timers, accessibility settings, effects and balance tests.
 
