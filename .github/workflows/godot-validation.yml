@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 20
     steps:
       - name: Check out project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install Godot 4.4.1
         run: |
@@ -30,6 +30,11 @@ jobs:
           chmod +x /tmp/godot/Godot_v4.4.1-stable_linux.x86_64
           echo "GODOT=/tmp/godot/Godot_v4.4.1-stable_linux.x86_64" >> "$GITHUB_ENV"
 
+      - name: Verify all 13 bundled Companion Puffle models
+        run: |
+          python3 -m pip install --quiet numpy pillow
+          python3 tools/verify_models.py
+
       - name: Import project and parse scripts
         run: |
           "$GODOT" --headless --editor --path . --quit
@@ -41,7 +46,7 @@ jobs:
 
       - name: Upload smoke log
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: godot-smoke-log
           path: godot-smoke.log
