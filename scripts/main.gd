@@ -1397,8 +1397,11 @@ func _quit_game() -> void:
 
 func _on_pickup(kind: String) -> void:
 	if kind == "coin" or kind == "stomp":
-		coins += 1
-		_grant_xp(5, "coin collected")
+		var active_power := String(player.get("power"))
+		var coin_multiplier := 3 if active_power == "berry_bonus" else (2 if active_power in ["double_coins", "double_score"] else 1)
+		coins += coin_multiplier
+		var xp_multiplier := 3 if active_power == "triple_sprinkle" else (2 if active_power == "double_score" else 1)
+		_grant_xp(5 * xp_multiplier, "coin collected")
 		# raising: gathering coins with a companion buddy alongside
 		# slowly raises that companion's bond (see BOND note above)
 		if is_companion(buddy_type):
