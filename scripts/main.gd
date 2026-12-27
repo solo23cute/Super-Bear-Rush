@@ -781,8 +781,8 @@ func _pause_game() -> void:
 	root.add_child(shade)
 	var panel := PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-300, -285)
-	panel.size = Vector2(600, 570)
+	panel.position = Vector2(-300, -325)
+	panel.size = Vector2(600, 650)
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color(0.12, 0.17, 0.12, 0.98)
 	panel_style.border_color = Color(0.88, 0.67, 0.34)
@@ -795,7 +795,7 @@ func _pause_game() -> void:
 	root.add_child(panel)
 	var stack := VBoxContainer.new()
 	stack.alignment = BoxContainer.ALIGNMENT_CENTER
-	stack.add_theme_constant_override("separation", 16)
+	stack.add_theme_constant_override("separation", 10)
 	panel.add_child(stack)
 	var eyebrow := Label.new()
 	eyebrow.text = "TAKE A BREATHER, LITTLE BEAR"
@@ -1005,7 +1005,7 @@ func _open_lucky_drop() -> void:
 		capsule.custom_minimum_size = Vector2(170, 110)
 		capsule.add_theme_font_size_override("font_size", 18)
 		capsule.disabled = _daily_lucky_day == today
-		capsule.pressed.connect(func(): _claim_lucky_drop(i, status, choices))
+		capsule.pressed.connect(_claim_lucky_drop.bind(i, status, choices))
 		row.add_child(capsule)
 		choices.append(capsule)
 	var close := _make_menu_button("BACK TO PAUSE MENU")
