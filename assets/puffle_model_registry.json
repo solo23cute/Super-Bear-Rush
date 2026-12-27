@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "description": "Unified runtime registry for SpriteHollow's 300 families / 9,000 deterministic species. Twenty imported Candy Rush GLB model variants are assigned across all families by theme/habitat; Puffle Rush mirrors twelve of these source GLBs and contributes its independent procedural Sprite Puffle design reference. Every family has one local GLB archetype and deterministic palette/rarity variation.",
+  "description": "Unified visual model registry for SpriteHollow's 300 families and 9,000 deterministic species. It includes every Candy Rush / Puffle Rush companion GLB currently imported into Super Bear Rush. Families reuse and tint optimized archetypes; species are generated on demand.",
   "source_projects": [
     {
       "repository": "solo23cute/Candy-Rush-mobile-game-",
@@ -21,11 +21,17 @@
       "size_bytes": 2477828,
       "target_path": "res://assets/puffles/models/blue_puffle.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/blue_puffle.glb",
-      "puffle_rush_shared_copy": true,
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/original-candy-rush/models/blue_puffle.glb"
-      ],
-      "imported_into_super_bear_rush": true
+      "puffle_rush_shared_copy": true
+    },
+    {
+      "id": "blue_puffle2",
+      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
+      "source_path": "app/src/main/assets/models/blue_puffle2.glb",
+      "source_blob_sha": "7988adc5eb3aa4cadc118f18f16e9ad0c1e0ee5c",
+      "size_bytes": 2477828,
+      "target_path": "res://assets/puffles/models/blue_puffle2.glb",
+      "also_in_puffle_rush_path": null,
+      "puffle_rush_shared_copy": false
     },
     {
       "id": "blue_puffle_pr",
@@ -35,11 +41,27 @@
       "size_bytes": 1470076,
       "target_path": "res://assets/puffles/models/blue_puffle_pr.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/blue_puffle_pr.glb",
-      "puffle_rush_shared_copy": true,
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/original-candy-rush/models/blue_puffle_pr.glb"
-      ],
-      "imported_into_super_bear_rush": true
+      "puffle_rush_shared_copy": true
+    },
+    {
+      "id": "bunny",
+      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
+      "source_path": "app/src/main/assets/models/bunny.glb",
+      "source_blob_sha": "dd6d4bcb319a1158ce5941fe7adc87dcca4c38a9",
+      "size_bytes": 496476,
+      "target_path": "res://assets/puffles/models/bunny.glb",
+      "also_in_puffle_rush_path": null,
+      "puffle_rush_shared_copy": false
+    },
+    {
+      "id": "crystal_creature",
+      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
+      "source_path": "app/src/main/assets/models/crystal_creature.glb",
+      "source_blob_sha": "41150118f2454e151e9b94b22b0ffad8e166d0aa",
+      "size_bytes": 2850528,
+      "target_path": "res://assets/puffles/models/crystal_creature.glb",
+      "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/crystal_creature.glb",
+      "puffle_rush_shared_copy": true
     },
     {
       "id": "crystal_creature2",
@@ -49,11 +71,7 @@
       "size_bytes": 2850476,
       "target_path": "res://assets/puffles/models/crystal_creature2.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/crystal_creature2.glb",
-      "puffle_rush_shared_copy": true,
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/original-candy-rush/models/crystal_creature2.glb"
-      ],
-      "imported_into_super_bear_rush": true
+      "puffle_rush_shared_copy": true
     },
     {
       "id": "cute_penguin",
@@ -63,11 +81,7 @@
       "size_bytes": 2276372,
       "target_path": "res://assets/puffles/models/cute_penguin.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/cute_penguin.glb",
-      "puffle_rush_shared_copy": true,
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/original-candy-rush/models/cute_penguin.glb"
-      ],
-      "imported_into_super_bear_rush": true
+      "puffle_rush_shared_copy": true
     },
     {
       "id": "donut_sphere",
@@ -77,11 +91,27 @@
       "size_bytes": 1080784,
       "target_path": "res://assets/puffles/models/donut_sphere.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/donut_sphere.glb",
-      "puffle_rush_shared_copy": true,
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/original-candy-rush/models/donut_sphere.glb"
-      ],
-      "imported_into_super_bear_rush": true
+      "puffle_rush_shared_copy": true
+    },
+    {
+      "id": "donut_sphere2",
+      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
+      "source_path": "app/src/main/assets/models/donut_sphere2.glb",
+      "source_blob_sha": "acfd5b9e6bef37fd35d62b8dd0ad60bc1353114c",
+      "size_bytes": 2749604,
+      "target_path": "res://assets/puffles/models/donut_sphere2.glb",
+      "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/donut_sphere2.glb",
+      "puffle_rush_shared_copy": true
+    },
+    {
+      "id": "fluffy_creature",
+      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
+      "source_path": "app/src/main/assets/models/fluffy_creature.glb",
+      "source_blob_sha": "8ffa4dd40ce5cb3949aa6b366efab40fc30c61a7",
+      "size_bytes": 1080688,
+      "target_path": "res://assets/puffles/models/fluffy_creature.glb",
+      "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/fluffy_creature.glb",
+      "puffle_rush_shared_copy": true
     },
     {
       "id": "fluffy_creature2",
@@ -91,11 +121,17 @@
       "size_bytes": 2792612,
       "target_path": "res://assets/puffles/models/fluffy_creature2.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/fluffy_creature2.glb",
-      "puffle_rush_shared_copy": true,
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/original-candy-rush/models/fluffy_creature2.glb"
-      ],
-      "imported_into_super_bear_rush": true
+      "puffle_rush_shared_copy": true
+    },
+    {
+      "id": "fluffy_creature_pr",
+      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
+      "source_path": "app/src/main/assets/models/fluffy_creature_pr.glb",
+      "source_blob_sha": "03ed3e265c0c06725b04c4c4bd1490368d063a43",
+      "size_bytes": 1683356,
+      "target_path": "res://assets/puffles/models/fluffy_creature_pr.glb",
+      "also_in_puffle_rush_path": null,
+      "puffle_rush_shared_copy": false
     },
     {
       "id": "galaxy_ram",
@@ -105,9 +141,37 @@
       "size_bytes": 2879108,
       "target_path": "res://assets/puffles/models/galaxy_ram.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false,
-      "also_in_puffle_rush_paths": [],
-      "imported_into_super_bear_rush": true
+      "puffle_rush_shared_copy": false
+    },
+    {
+      "id": "galaxy_ram2",
+      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
+      "source_path": "app/src/main/assets/models/galaxy_ram2.glb",
+      "source_blob_sha": "353f994e3c623977c0e43fbf25756b1e85ef5ffb",
+      "size_bytes": 2879108,
+      "target_path": "res://assets/puffles/models/galaxy_ram2.glb",
+      "also_in_puffle_rush_path": null,
+      "puffle_rush_shared_copy": false
+    },
+    {
+      "id": "penguin",
+      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
+      "source_path": "app/src/main/assets/models/penguin.glb",
+      "source_blob_sha": "d4c367cc7b9975b99c0adbd0680849c5009d1148",
+      "size_bytes": 2276372,
+      "target_path": "res://assets/puffles/models/penguin.glb",
+      "also_in_puffle_rush_path": null,
+      "puffle_rush_shared_copy": false
+    },
+    {
+      "id": "pr_penguin",
+      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
+      "source_path": "app/src/main/assets/models/pr_penguin.glb",
+      "source_blob_sha": "2294629edc902b8ca86909cae64725bff24f43fa",
+      "size_bytes": 1495868,
+      "target_path": "res://assets/puffles/models/pr_penguin.glb",
+      "also_in_puffle_rush_path": null,
+      "puffle_rush_shared_copy": false
     },
     {
       "id": "puffle",
@@ -117,12 +181,7 @@
       "size_bytes": 50212,
       "target_path": "res://assets/puffles/models/puffle.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/puffle.glb",
-      "puffle_rush_shared_copy": true,
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/candy-rush-puffle.glb",
-        "public/assets/puffles/original-candy-rush/models/puffle.glb"
-      ],
-      "imported_into_super_bear_rush": true
+      "puffle_rush_shared_copy": true
     },
     {
       "id": "puffle2",
@@ -132,12 +191,17 @@
       "size_bytes": 50220,
       "target_path": "res://assets/puffles/models/puffle2.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/puffle2.glb",
-      "puffle_rush_shared_copy": true,
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/candy-rush-puffle-variant-2.glb",
-        "public/assets/puffles/original-candy-rush/models/puffle2.glb"
-      ],
-      "imported_into_super_bear_rush": true
+      "puffle_rush_shared_copy": true
+    },
+    {
+      "id": "puffle_copy",
+      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
+      "source_path": "app/src/main/assets/models/puffle_copy.glb",
+      "source_blob_sha": "b8b173bb3b33b23efdf5df4911de3b12abb5837e",
+      "size_bytes": 38244,
+      "target_path": "res://assets/puffles/models/puffle_copy.glb",
+      "also_in_puffle_rush_path": null,
+      "puffle_rush_shared_copy": false
     },
     {
       "id": "puffle_new",
@@ -147,128 +211,7 @@
       "size_bytes": 87668,
       "target_path": "res://assets/puffles/models/puffle_new.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/puffle_new.glb",
-      "puffle_rush_shared_copy": true,
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/candy-rush-puffle-new.glb",
-        "public/assets/puffles/original-candy-rush/models/puffle_new.glb"
-      ],
-      "imported_into_super_bear_rush": true
-    },
-    {
-      "id": "blue_puffle2",
-      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
-      "source_path": "app/src/main/assets/models/blue_puffle2.glb",
-      "source_blob_sha": "7988adc5eb3aa4cadc118f18f16e9ad0c1e0ee5c",
-      "size_bytes": 2477828,
-      "target_path": "res://assets/puffles/models/blue_puffle2.glb",
-      "also_in_puffle_rush_paths": [],
-      "puffle_rush_shared_copy": false,
-      "imported_into_super_bear_rush": true
-    },
-    {
-      "id": "bunny",
-      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
-      "source_path": "app/src/main/assets/models/bunny.glb",
-      "source_blob_sha": "dd6d4bcb319a1158ce5941fe7adc87dcca4c38a9",
-      "size_bytes": 496476,
-      "target_path": "res://assets/puffles/models/bunny.glb",
-      "also_in_puffle_rush_paths": [],
-      "puffle_rush_shared_copy": false,
-      "imported_into_super_bear_rush": true
-    },
-    {
-      "id": "crystal_creature",
-      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
-      "source_path": "app/src/main/assets/models/crystal_creature.glb",
-      "source_blob_sha": "41150118f2454e151e9b94b22b0ffad8e166d0aa",
-      "size_bytes": 2850528,
-      "target_path": "res://assets/puffles/models/crystal_creature.glb",
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/original-candy-rush/models/crystal_creature.glb"
-      ],
-      "puffle_rush_shared_copy": true,
-      "imported_into_super_bear_rush": true
-    },
-    {
-      "id": "donut_sphere2",
-      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
-      "source_path": "app/src/main/assets/models/donut_sphere2.glb",
-      "source_blob_sha": "acfd5b9e6bef37fd35d62b8dd0ad60bc1353114c",
-      "size_bytes": 2749604,
-      "target_path": "res://assets/puffles/models/donut_sphere2.glb",
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/original-candy-rush/models/donut_sphere2.glb"
-      ],
-      "puffle_rush_shared_copy": true,
-      "imported_into_super_bear_rush": true
-    },
-    {
-      "id": "fluffy_creature",
-      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
-      "source_path": "app/src/main/assets/models/fluffy_creature.glb",
-      "source_blob_sha": "8ffa4dd40ce5cb3949aa6b366efab40fc30c61a7",
-      "size_bytes": 1080688,
-      "target_path": "res://assets/puffles/models/fluffy_creature.glb",
-      "also_in_puffle_rush_paths": [
-        "public/assets/puffles/original-candy-rush/models/fluffy_creature.glb"
-      ],
-      "puffle_rush_shared_copy": true,
-      "imported_into_super_bear_rush": true
-    },
-    {
-      "id": "fluffy_creature_pr",
-      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
-      "source_path": "app/src/main/assets/models/fluffy_creature_pr.glb",
-      "source_blob_sha": "03ed3e265c0c06725b04c4c4bd1490368d063a43",
-      "size_bytes": 1683356,
-      "target_path": "res://assets/puffles/models/fluffy_creature_pr.glb",
-      "also_in_puffle_rush_paths": [],
-      "puffle_rush_shared_copy": false,
-      "imported_into_super_bear_rush": true
-    },
-    {
-      "id": "galaxy_ram2",
-      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
-      "source_path": "app/src/main/assets/models/galaxy_ram2.glb",
-      "source_blob_sha": "353f994e3c623977c0e43fbf25756b1e85ef5ffb",
-      "size_bytes": 2879108,
-      "target_path": "res://assets/puffles/models/galaxy_ram2.glb",
-      "also_in_puffle_rush_paths": [],
-      "puffle_rush_shared_copy": false,
-      "imported_into_super_bear_rush": true
-    },
-    {
-      "id": "penguin",
-      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
-      "source_path": "app/src/main/assets/models/penguin.glb",
-      "source_blob_sha": "d4c367cc7b9975b99c0adbd0680849c5009d1148",
-      "size_bytes": 2276372,
-      "target_path": "res://assets/puffles/models/penguin.glb",
-      "also_in_puffle_rush_paths": [],
-      "puffle_rush_shared_copy": false,
-      "imported_into_super_bear_rush": true
-    },
-    {
-      "id": "puffle_copy",
-      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
-      "source_path": "app/src/main/assets/models/puffle_copy.glb",
-      "source_blob_sha": "b8b173bb3b33b23efdf5df4911de3b12abb5837e",
-      "size_bytes": 38244,
-      "target_path": "res://assets/puffles/models/puffle_copy.glb",
-      "also_in_puffle_rush_paths": [],
-      "puffle_rush_shared_copy": false,
-      "imported_into_super_bear_rush": true
-    },
-    {
-      "id": "pr_penguin",
-      "source_repository": "solo23cute/Candy-Rush-mobile-game-",
-      "source_path": "app/src/main/assets/models/pr_penguin.glb",
-      "source_blob_sha": "2294629edc902b8ca86909cae64725bff24f43fa",
-      "size_bytes": 1495868,
-      "target_path": "res://assets/puffles/models/pr_penguin.glb",
-      "also_in_puffle_rush_paths": [],
-      "puffle_rush_shared_copy": false,
-      "imported_into_super_bear_rush": true
+      "puffle_rush_shared_copy": true
     }
   ],
   "procedural_archetype": {
@@ -288,7 +231,7 @@
       "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#c9a7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 2,
@@ -297,10 +240,10 @@
       "root": "Star",
       "element": "light",
       "habitat": "Tundra",
-      "model_id": "galaxy_ram2",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#c9a7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 3,
@@ -309,10 +252,10 @@
       "root": "Star",
       "element": "light",
       "habitat": "Cavern",
-      "model_id": "blue_puffle_pr",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#c9a7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 4,
@@ -324,7 +267,7 @@
       "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#c9a7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 5,
@@ -333,10 +276,10 @@
       "root": "Star",
       "element": "light",
       "habitat": "Reef",
-      "model_id": "galaxy_ram2",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#c9a7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 6,
@@ -345,10 +288,10 @@
       "root": "Star",
       "element": "light",
       "habitat": "Grove",
-      "model_id": "blue_puffle_pr",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#c9a7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 7,
@@ -360,7 +303,7 @@
       "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#c9a7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 8,
@@ -369,10 +312,10 @@
       "root": "Star",
       "element": "light",
       "habitat": "Temple",
-      "model_id": "galaxy_ram2",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#c9a7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 9,
@@ -381,10 +324,10 @@
       "root": "Star",
       "element": "light",
       "habitat": "Isles",
-      "model_id": "blue_puffle_pr",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#c9a7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 10,
@@ -393,10 +336,10 @@
       "root": "Star",
       "element": "light",
       "habitat": "Void",
-      "model_id": "galaxy_ram",
+      "model_id": "puffle_new",
       "body_tint": "#ffe9a3",
       "accent_tint": "#c9a7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 11,
@@ -405,10 +348,10 @@
       "root": "Crystal",
       "element": "crystal",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram2",
+      "model_id": "crystal_creature",
       "body_tint": "#8fe4f0",
       "accent_tint": "#e6d7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 12,
@@ -417,10 +360,10 @@
       "root": "Crystal",
       "element": "crystal",
       "habitat": "Tundra",
-      "model_id": "crystal_creature2",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#8fe4f0",
       "accent_tint": "#e6d7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 13,
@@ -429,10 +372,10 @@
       "root": "Crystal",
       "element": "crystal",
       "habitat": "Cavern",
-      "model_id": "crystal_creature",
+      "model_id": "crystal_creature2",
       "body_tint": "#8fe4f0",
       "accent_tint": "#e6d7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 14,
@@ -441,10 +384,10 @@
       "root": "Crystal",
       "element": "crystal",
       "habitat": "Citadel",
-      "model_id": "crystal_creature2",
+      "model_id": "crystal_creature",
       "body_tint": "#8fe4f0",
       "accent_tint": "#e6d7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 15,
@@ -453,10 +396,10 @@
       "root": "Crystal",
       "element": "crystal",
       "habitat": "Reef",
-      "model_id": "crystal_creature",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#8fe4f0",
       "accent_tint": "#e6d7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 16,
@@ -468,7 +411,7 @@
       "model_id": "crystal_creature2",
       "body_tint": "#8fe4f0",
       "accent_tint": "#e6d7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 17,
@@ -480,7 +423,7 @@
       "model_id": "crystal_creature",
       "body_tint": "#8fe4f0",
       "accent_tint": "#e6d7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 18,
@@ -489,10 +432,10 @@
       "root": "Crystal",
       "element": "crystal",
       "habitat": "Temple",
-      "model_id": "crystal_creature2",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#8fe4f0",
       "accent_tint": "#e6d7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 19,
@@ -501,10 +444,10 @@
       "root": "Crystal",
       "element": "crystal",
       "habitat": "Isles",
-      "model_id": "crystal_creature",
+      "model_id": "crystal_creature2",
       "body_tint": "#8fe4f0",
       "accent_tint": "#e6d7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 20,
@@ -513,10 +456,10 @@
       "root": "Crystal",
       "element": "crystal",
       "habitat": "Void",
-      "model_id": "galaxy_ram2",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#8fe4f0",
       "accent_tint": "#e6d7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 21,
@@ -525,10 +468,10 @@
       "root": "Shadow",
       "element": "shadow",
       "habitat": "Nebula",
-      "model_id": "blue_puffle_pr",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#8b7bd8",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 22,
@@ -537,10 +480,10 @@
       "root": "Shadow",
       "element": "shadow",
       "habitat": "Tundra",
-      "model_id": "cute_penguin",
+      "model_id": "galaxy_ram2",
       "body_tint": "#8b7bd8",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 23,
@@ -552,7 +495,7 @@
       "model_id": "puffle_copy",
       "body_tint": "#8b7bd8",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 24,
@@ -561,10 +504,10 @@
       "root": "Shadow",
       "element": "shadow",
       "habitat": "Citadel",
-      "model_id": "puffle_new",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#8b7bd8",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 25,
@@ -573,10 +516,10 @@
       "root": "Shadow",
       "element": "shadow",
       "habitat": "Reef",
-      "model_id": "cute_penguin",
+      "model_id": "galaxy_ram2",
       "body_tint": "#8b7bd8",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 26,
@@ -585,10 +528,10 @@
       "root": "Shadow",
       "element": "shadow",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "puffle_copy",
       "body_tint": "#8b7bd8",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 27,
@@ -597,10 +540,10 @@
       "root": "Shadow",
       "element": "shadow",
       "habitat": "Volcano",
-      "model_id": "puffle",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#8b7bd8",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 28,
@@ -609,10 +552,10 @@
       "root": "Shadow",
       "element": "shadow",
       "habitat": "Temple",
-      "model_id": "puffle2",
+      "model_id": "galaxy_ram2",
       "body_tint": "#8b7bd8",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 29,
@@ -624,7 +567,7 @@
       "model_id": "puffle_copy",
       "body_tint": "#8b7bd8",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 30,
@@ -633,10 +576,10 @@
       "root": "Shadow",
       "element": "shadow",
       "habitat": "Void",
-      "model_id": "blue_puffle_pr",
+      "model_id": "galaxy_ram2",
       "body_tint": "#8b7bd8",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 31,
@@ -645,10 +588,10 @@
       "root": "Solar",
       "element": "ember",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram",
+      "model_id": "bunny",
       "body_tint": "#ffd166",
       "accent_tint": "#ff8a5c",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 32,
@@ -657,10 +600,10 @@
       "root": "Solar",
       "element": "ember",
       "habitat": "Tundra",
-      "model_id": "penguin",
+      "model_id": "bunny",
       "body_tint": "#ffd166",
       "accent_tint": "#ff8a5c",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 33,
@@ -669,10 +612,10 @@
       "root": "Solar",
       "element": "ember",
       "habitat": "Cavern",
-      "model_id": "puffle",
+      "model_id": "bunny",
       "body_tint": "#ffd166",
       "accent_tint": "#ff8a5c",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 34,
@@ -681,10 +624,10 @@
       "root": "Solar",
       "element": "ember",
       "habitat": "Citadel",
-      "model_id": "puffle2",
+      "model_id": "bunny",
       "body_tint": "#ffd166",
       "accent_tint": "#ff8a5c",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 35,
@@ -693,10 +636,10 @@
       "root": "Solar",
       "element": "ember",
       "habitat": "Reef",
-      "model_id": "penguin",
+      "model_id": "bunny",
       "body_tint": "#ffd166",
       "accent_tint": "#ff8a5c",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 36,
@@ -705,10 +648,10 @@
       "root": "Solar",
       "element": "ember",
       "habitat": "Grove",
-      "model_id": "fluffy_creature_pr",
+      "model_id": "bunny",
       "body_tint": "#ffd166",
       "accent_tint": "#ff8a5c",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 37,
@@ -717,10 +660,10 @@
       "root": "Solar",
       "element": "ember",
       "habitat": "Volcano",
-      "model_id": "blue_puffle",
+      "model_id": "bunny",
       "body_tint": "#ffd166",
       "accent_tint": "#ff8a5c",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 38,
@@ -729,10 +672,10 @@
       "root": "Solar",
       "element": "ember",
       "habitat": "Temple",
-      "model_id": "blue_puffle2",
+      "model_id": "bunny",
       "body_tint": "#ffd166",
       "accent_tint": "#ff8a5c",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 39,
@@ -741,10 +684,10 @@
       "root": "Solar",
       "element": "ember",
       "habitat": "Isles",
-      "model_id": "puffle",
+      "model_id": "bunny",
       "body_tint": "#ffd166",
       "accent_tint": "#ff8a5c",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 40,
@@ -756,7 +699,7 @@
       "model_id": "galaxy_ram",
       "body_tint": "#ffd166",
       "accent_tint": "#ff8a5c",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 41,
@@ -768,7 +711,7 @@
       "model_id": "galaxy_ram2",
       "body_tint": "#c9b8ff",
       "accent_tint": "#ffe6a7",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 42,
@@ -777,10 +720,10 @@
       "root": "Lunar",
       "element": "dream",
       "habitat": "Tundra",
-      "model_id": "pr_penguin",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#c9b8ff",
       "accent_tint": "#ffe6a7",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 43,
@@ -789,10 +732,10 @@
       "root": "Lunar",
       "element": "dream",
       "habitat": "Cavern",
-      "model_id": "blue_puffle",
+      "model_id": "fluffy_creature2",
       "body_tint": "#c9b8ff",
       "accent_tint": "#ffe6a7",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 44,
@@ -801,10 +744,10 @@
       "root": "Lunar",
       "element": "dream",
       "habitat": "Citadel",
-      "model_id": "blue_puffle2",
+      "model_id": "galaxy_ram2",
       "body_tint": "#c9b8ff",
       "accent_tint": "#ffe6a7",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 45,
@@ -813,10 +756,10 @@
       "root": "Lunar",
       "element": "dream",
       "habitat": "Reef",
-      "model_id": "pr_penguin",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#c9b8ff",
       "accent_tint": "#ffe6a7",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 46,
@@ -825,10 +768,10 @@
       "root": "Lunar",
       "element": "dream",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "fluffy_creature2",
       "body_tint": "#c9b8ff",
       "accent_tint": "#ffe6a7",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 47,
@@ -837,10 +780,10 @@
       "root": "Lunar",
       "element": "dream",
       "habitat": "Volcano",
-      "model_id": "puffle_copy",
+      "model_id": "galaxy_ram2",
       "body_tint": "#c9b8ff",
       "accent_tint": "#ffe6a7",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 48,
@@ -849,10 +792,10 @@
       "root": "Lunar",
       "element": "dream",
       "habitat": "Temple",
-      "model_id": "puffle_new",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#c9b8ff",
       "accent_tint": "#ffe6a7",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 49,
@@ -861,10 +804,10 @@
       "root": "Lunar",
       "element": "dream",
       "habitat": "Isles",
-      "model_id": "blue_puffle",
+      "model_id": "fluffy_creature2",
       "body_tint": "#c9b8ff",
       "accent_tint": "#ffe6a7",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 50,
@@ -873,10 +816,10 @@
       "root": "Lunar",
       "element": "dream",
       "habitat": "Void",
-      "model_id": "galaxy_ram2",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#c9b8ff",
       "accent_tint": "#ffe6a7",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 51,
@@ -885,10 +828,10 @@
       "root": "Frost",
       "element": "frost",
       "habitat": "Nebula",
-      "model_id": "blue_puffle_pr",
+      "model_id": "penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 52,
@@ -900,7 +843,7 @@
       "model_id": "cute_penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 53,
@@ -909,10 +852,10 @@
       "root": "Frost",
       "element": "frost",
       "habitat": "Cavern",
-      "model_id": "penguin",
+      "model_id": "pr_penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 54,
@@ -921,10 +864,10 @@
       "root": "Frost",
       "element": "frost",
       "habitat": "Citadel",
-      "model_id": "pr_penguin",
+      "model_id": "penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 55,
@@ -936,7 +879,7 @@
       "model_id": "cute_penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 56,
@@ -945,10 +888,10 @@
       "root": "Frost",
       "element": "frost",
       "habitat": "Grove",
-      "model_id": "penguin",
+      "model_id": "pr_penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 57,
@@ -957,10 +900,10 @@
       "root": "Frost",
       "element": "frost",
       "habitat": "Volcano",
-      "model_id": "pr_penguin",
+      "model_id": "penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 58,
@@ -972,7 +915,7 @@
       "model_id": "cute_penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 59,
@@ -981,10 +924,10 @@
       "root": "Frost",
       "element": "frost",
       "habitat": "Isles",
-      "model_id": "penguin",
+      "model_id": "pr_penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 60,
@@ -993,10 +936,10 @@
       "root": "Frost",
       "element": "frost",
       "habitat": "Void",
-      "model_id": "blue_puffle_pr",
+      "model_id": "cute_penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 61,
@@ -1008,7 +951,7 @@
       "model_id": "galaxy_ram",
       "body_tint": "#ff8a5c",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 62,
@@ -1017,10 +960,10 @@
       "root": "Ember",
       "element": "ember",
       "habitat": "Tundra",
-      "model_id": "penguin",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff8a5c",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 63,
@@ -1029,10 +972,10 @@
       "root": "Ember",
       "element": "ember",
       "habitat": "Cavern",
-      "model_id": "puffle",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff8a5c",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 64,
@@ -1041,10 +984,10 @@
       "root": "Ember",
       "element": "ember",
       "habitat": "Citadel",
-      "model_id": "puffle2",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff8a5c",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 65,
@@ -1053,10 +996,10 @@
       "root": "Ember",
       "element": "ember",
       "habitat": "Reef",
-      "model_id": "penguin",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff8a5c",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 66,
@@ -1065,10 +1008,10 @@
       "root": "Ember",
       "element": "ember",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff8a5c",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 67,
@@ -1077,10 +1020,10 @@
       "root": "Ember",
       "element": "ember",
       "habitat": "Volcano",
-      "model_id": "blue_puffle",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff8a5c",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 68,
@@ -1089,10 +1032,10 @@
       "root": "Ember",
       "element": "ember",
       "habitat": "Temple",
-      "model_id": "blue_puffle2",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff8a5c",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 69,
@@ -1101,10 +1044,10 @@
       "root": "Ember",
       "element": "ember",
       "habitat": "Isles",
-      "model_id": "puffle",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff8a5c",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 70,
@@ -1113,10 +1056,10 @@
       "root": "Ember",
       "element": "ember",
       "habitat": "Void",
-      "model_id": "galaxy_ram",
+      "model_id": "bunny",
       "body_tint": "#ff8a5c",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 71,
@@ -1125,10 +1068,10 @@
       "root": "Thunder",
       "element": "volt",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram2",
+      "model_id": "blue_puffle2",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff3a8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 72,
@@ -1137,10 +1080,10 @@
       "root": "Thunder",
       "element": "volt",
       "habitat": "Tundra",
-      "model_id": "pr_penguin",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff3a8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 73,
@@ -1152,7 +1095,7 @@
       "model_id": "blue_puffle",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff3a8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 74,
@@ -1164,7 +1107,7 @@
       "model_id": "blue_puffle2",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff3a8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 75,
@@ -1173,10 +1116,10 @@
       "root": "Thunder",
       "element": "volt",
       "habitat": "Reef",
-      "model_id": "pr_penguin",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff3a8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 76,
@@ -1185,10 +1128,10 @@
       "root": "Thunder",
       "element": "volt",
       "habitat": "Grove",
-      "model_id": "fluffy_creature_pr",
+      "model_id": "blue_puffle",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff3a8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 77,
@@ -1197,10 +1140,10 @@
       "root": "Thunder",
       "element": "volt",
       "habitat": "Volcano",
-      "model_id": "puffle_copy",
+      "model_id": "blue_puffle2",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff3a8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 78,
@@ -1209,10 +1152,10 @@
       "root": "Thunder",
       "element": "volt",
       "habitat": "Temple",
-      "model_id": "puffle_new",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff3a8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 79,
@@ -1224,7 +1167,7 @@
       "model_id": "blue_puffle",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff3a8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 80,
@@ -1233,10 +1176,10 @@
       "root": "Thunder",
       "element": "volt",
       "habitat": "Void",
-      "model_id": "galaxy_ram2",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff3a8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 81,
@@ -1245,10 +1188,10 @@
       "root": "Mist",
       "element": "cloud",
       "habitat": "Nebula",
-      "model_id": "blue_puffle_pr",
+      "model_id": "fluffy_creature2",
       "body_tint": "#dfe9ff",
       "accent_tint": "#b8c7e8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 82,
@@ -1257,10 +1200,10 @@
       "root": "Mist",
       "element": "cloud",
       "habitat": "Tundra",
-      "model_id": "cute_penguin",
+      "model_id": "fluffy_creature",
       "body_tint": "#dfe9ff",
       "accent_tint": "#b8c7e8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 83,
@@ -1269,10 +1212,10 @@
       "root": "Mist",
       "element": "cloud",
       "habitat": "Cavern",
-      "model_id": "puffle_copy",
+      "model_id": "penguin",
       "body_tint": "#dfe9ff",
       "accent_tint": "#b8c7e8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 84,
@@ -1281,10 +1224,10 @@
       "root": "Mist",
       "element": "cloud",
       "habitat": "Citadel",
-      "model_id": "puffle_new",
+      "model_id": "fluffy_creature2",
       "body_tint": "#dfe9ff",
       "accent_tint": "#b8c7e8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 85,
@@ -1293,10 +1236,10 @@
       "root": "Mist",
       "element": "cloud",
       "habitat": "Reef",
-      "model_id": "cute_penguin",
+      "model_id": "fluffy_creature",
       "body_tint": "#dfe9ff",
       "accent_tint": "#b8c7e8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 86,
@@ -1305,10 +1248,10 @@
       "root": "Mist",
       "element": "cloud",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "penguin",
       "body_tint": "#dfe9ff",
       "accent_tint": "#b8c7e8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 87,
@@ -1317,10 +1260,10 @@
       "root": "Mist",
       "element": "cloud",
       "habitat": "Volcano",
-      "model_id": "puffle",
+      "model_id": "fluffy_creature2",
       "body_tint": "#dfe9ff",
       "accent_tint": "#b8c7e8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 88,
@@ -1329,10 +1272,10 @@
       "root": "Mist",
       "element": "cloud",
       "habitat": "Temple",
-      "model_id": "puffle2",
+      "model_id": "fluffy_creature",
       "body_tint": "#dfe9ff",
       "accent_tint": "#b8c7e8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 89,
@@ -1341,10 +1284,10 @@
       "root": "Mist",
       "element": "cloud",
       "habitat": "Isles",
-      "model_id": "puffle_copy",
+      "model_id": "penguin",
       "body_tint": "#dfe9ff",
       "accent_tint": "#b8c7e8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 90,
@@ -1353,10 +1296,10 @@
       "root": "Mist",
       "element": "cloud",
       "habitat": "Void",
-      "model_id": "blue_puffle_pr",
+      "model_id": "fluffy_creature",
       "body_tint": "#dfe9ff",
       "accent_tint": "#b8c7e8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 91,
@@ -1365,10 +1308,10 @@
       "root": "Ocean",
       "element": "tide",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram",
+      "model_id": "donut_sphere2",
       "body_tint": "#5aa9e6",
       "accent_tint": "#a8e6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 92,
@@ -1377,10 +1320,10 @@
       "root": "Ocean",
       "element": "tide",
       "habitat": "Tundra",
-      "model_id": "penguin",
+      "model_id": "blue_puffle2",
       "body_tint": "#5aa9e6",
       "accent_tint": "#a8e6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 93,
@@ -1389,10 +1332,10 @@
       "root": "Ocean",
       "element": "tide",
       "habitat": "Cavern",
-      "model_id": "pr_penguin",
+      "model_id": "blue_puffle",
       "body_tint": "#5aa9e6",
       "accent_tint": "#a8e6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 94,
@@ -1401,10 +1344,10 @@
       "root": "Ocean",
       "element": "tide",
       "habitat": "Citadel",
-      "model_id": "cute_penguin",
+      "model_id": "donut_sphere2",
       "body_tint": "#5aa9e6",
       "accent_tint": "#a8e6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 95,
@@ -1413,10 +1356,10 @@
       "root": "Ocean",
       "element": "tide",
       "habitat": "Reef",
-      "model_id": "penguin",
+      "model_id": "blue_puffle2",
       "body_tint": "#5aa9e6",
       "accent_tint": "#a8e6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 96,
@@ -1425,10 +1368,10 @@
       "root": "Ocean",
       "element": "tide",
       "habitat": "Grove",
-      "model_id": "pr_penguin",
+      "model_id": "blue_puffle",
       "body_tint": "#5aa9e6",
       "accent_tint": "#a8e6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 97,
@@ -1437,10 +1380,10 @@
       "root": "Ocean",
       "element": "tide",
       "habitat": "Volcano",
-      "model_id": "cute_penguin",
+      "model_id": "donut_sphere2",
       "body_tint": "#5aa9e6",
       "accent_tint": "#a8e6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 98,
@@ -1449,10 +1392,10 @@
       "root": "Ocean",
       "element": "tide",
       "habitat": "Temple",
-      "model_id": "penguin",
+      "model_id": "blue_puffle2",
       "body_tint": "#5aa9e6",
       "accent_tint": "#a8e6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 99,
@@ -1461,10 +1404,10 @@
       "root": "Ocean",
       "element": "tide",
       "habitat": "Isles",
-      "model_id": "pr_penguin",
+      "model_id": "blue_puffle",
       "body_tint": "#5aa9e6",
       "accent_tint": "#a8e6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 100,
@@ -1473,10 +1416,10 @@
       "root": "Ocean",
       "element": "tide",
       "habitat": "Void",
-      "model_id": "galaxy_ram",
+      "model_id": "blue_puffle2",
       "body_tint": "#5aa9e6",
       "accent_tint": "#a8e6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 101,
@@ -1485,10 +1428,10 @@
       "root": "Forest",
       "element": "bloom",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram2",
+      "model_id": "fluffy_creature",
       "body_tint": "#8fd98f",
       "accent_tint": "#f4a6c8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 102,
@@ -1497,10 +1440,10 @@
       "root": "Forest",
       "element": "bloom",
       "habitat": "Tundra",
-      "model_id": "pr_penguin",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#8fd98f",
       "accent_tint": "#f4a6c8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 103,
@@ -1512,7 +1455,7 @@
       "model_id": "fluffy_creature2",
       "body_tint": "#8fd98f",
       "accent_tint": "#f4a6c8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 104,
@@ -1521,10 +1464,10 @@
       "root": "Forest",
       "element": "bloom",
       "habitat": "Citadel",
-      "model_id": "fluffy_creature_pr",
+      "model_id": "fluffy_creature",
       "body_tint": "#8fd98f",
       "accent_tint": "#f4a6c8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 105,
@@ -1533,10 +1476,10 @@
       "root": "Forest",
       "element": "bloom",
       "habitat": "Reef",
-      "model_id": "pr_penguin",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#8fd98f",
       "accent_tint": "#f4a6c8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 106,
@@ -1545,10 +1488,10 @@
       "root": "Forest",
       "element": "bloom",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "fluffy_creature2",
       "body_tint": "#8fd98f",
       "accent_tint": "#f4a6c8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 107,
@@ -1557,10 +1500,10 @@
       "root": "Forest",
       "element": "bloom",
       "habitat": "Volcano",
-      "model_id": "fluffy_creature2",
+      "model_id": "fluffy_creature",
       "body_tint": "#8fd98f",
       "accent_tint": "#f4a6c8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 108,
@@ -1572,7 +1515,7 @@
       "model_id": "fluffy_creature_pr",
       "body_tint": "#8fd98f",
       "accent_tint": "#f4a6c8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 109,
@@ -1581,10 +1524,10 @@
       "root": "Forest",
       "element": "bloom",
       "habitat": "Isles",
-      "model_id": "bunny",
+      "model_id": "fluffy_creature2",
       "body_tint": "#8fd98f",
       "accent_tint": "#f4a6c8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 110,
@@ -1593,10 +1536,10 @@
       "root": "Forest",
       "element": "bloom",
       "habitat": "Void",
-      "model_id": "galaxy_ram2",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#8fd98f",
       "accent_tint": "#f4a6c8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 111,
@@ -1605,10 +1548,10 @@
       "root": "Wind",
       "element": "gale",
       "habitat": "Nebula",
-      "model_id": "blue_puffle_pr",
+      "model_id": "cute_penguin",
       "body_tint": "#b8f0e8",
       "accent_tint": "#e8fbff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 112,
@@ -1617,10 +1560,10 @@
       "root": "Wind",
       "element": "gale",
       "habitat": "Tundra",
-      "model_id": "cute_penguin",
+      "model_id": "fluffy_creature2",
       "body_tint": "#b8f0e8",
       "accent_tint": "#e8fbff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 113,
@@ -1629,10 +1572,10 @@
       "root": "Wind",
       "element": "gale",
       "habitat": "Cavern",
-      "model_id": "puffle_copy",
+      "model_id": "penguin",
       "body_tint": "#b8f0e8",
       "accent_tint": "#e8fbff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 114,
@@ -1641,10 +1584,10 @@
       "root": "Wind",
       "element": "gale",
       "habitat": "Citadel",
-      "model_id": "puffle_new",
+      "model_id": "cute_penguin",
       "body_tint": "#b8f0e8",
       "accent_tint": "#e8fbff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 115,
@@ -1653,10 +1596,10 @@
       "root": "Wind",
       "element": "gale",
       "habitat": "Reef",
-      "model_id": "cute_penguin",
+      "model_id": "fluffy_creature2",
       "body_tint": "#b8f0e8",
       "accent_tint": "#e8fbff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 116,
@@ -1665,10 +1608,10 @@
       "root": "Wind",
       "element": "gale",
       "habitat": "Grove",
-      "model_id": "fluffy_creature_pr",
+      "model_id": "penguin",
       "body_tint": "#b8f0e8",
       "accent_tint": "#e8fbff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 117,
@@ -1677,10 +1620,10 @@
       "root": "Wind",
       "element": "gale",
       "habitat": "Volcano",
-      "model_id": "puffle",
+      "model_id": "cute_penguin",
       "body_tint": "#b8f0e8",
       "accent_tint": "#e8fbff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 118,
@@ -1689,10 +1632,10 @@
       "root": "Wind",
       "element": "gale",
       "habitat": "Temple",
-      "model_id": "puffle2",
+      "model_id": "fluffy_creature2",
       "body_tint": "#b8f0e8",
       "accent_tint": "#e8fbff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 119,
@@ -1701,10 +1644,10 @@
       "root": "Wind",
       "element": "gale",
       "habitat": "Isles",
-      "model_id": "puffle_copy",
+      "model_id": "penguin",
       "body_tint": "#b8f0e8",
       "accent_tint": "#e8fbff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 120,
@@ -1713,10 +1656,10 @@
       "root": "Wind",
       "element": "gale",
       "habitat": "Void",
-      "model_id": "blue_puffle_pr",
+      "model_id": "fluffy_creature2",
       "body_tint": "#b8f0e8",
       "accent_tint": "#e8fbff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 121,
@@ -1725,10 +1668,10 @@
       "root": "Dragon",
       "element": "dragon",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram",
+      "model_id": "bunny",
       "body_tint": "#ff7a59",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 122,
@@ -1737,10 +1680,10 @@
       "root": "Dragon",
       "element": "dragon",
       "habitat": "Tundra",
-      "model_id": "penguin",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ff7a59",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 123,
@@ -1749,10 +1692,10 @@
       "root": "Dragon",
       "element": "dragon",
       "habitat": "Cavern",
-      "model_id": "puffle",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff7a59",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 124,
@@ -1761,10 +1704,10 @@
       "root": "Dragon",
       "element": "dragon",
       "habitat": "Citadel",
-      "model_id": "puffle2",
+      "model_id": "bunny",
       "body_tint": "#ff7a59",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 125,
@@ -1773,10 +1716,10 @@
       "root": "Dragon",
       "element": "dragon",
       "habitat": "Reef",
-      "model_id": "penguin",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ff7a59",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 126,
@@ -1785,10 +1728,10 @@
       "root": "Dragon",
       "element": "dragon",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff7a59",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 127,
@@ -1797,10 +1740,10 @@
       "root": "Dragon",
       "element": "dragon",
       "habitat": "Volcano",
-      "model_id": "blue_puffle",
+      "model_id": "bunny",
       "body_tint": "#ff7a59",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 128,
@@ -1809,10 +1752,10 @@
       "root": "Dragon",
       "element": "dragon",
       "habitat": "Temple",
-      "model_id": "blue_puffle2",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ff7a59",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 129,
@@ -1821,10 +1764,10 @@
       "root": "Dragon",
       "element": "dragon",
       "habitat": "Isles",
-      "model_id": "puffle",
+      "model_id": "galaxy_ram",
       "body_tint": "#ff7a59",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 130,
@@ -1833,10 +1776,10 @@
       "root": "Dragon",
       "element": "dragon",
       "habitat": "Void",
-      "model_id": "galaxy_ram",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ff7a59",
       "accent_tint": "#ffd166",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 131,
@@ -1845,10 +1788,10 @@
       "root": "Spirit",
       "element": "ghost",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram2",
+      "model_id": "puffle",
       "body_tint": "#c9b8ff",
       "accent_tint": "#f0e8ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 132,
@@ -1857,10 +1800,10 @@
       "root": "Spirit",
       "element": "ghost",
       "habitat": "Tundra",
-      "model_id": "pr_penguin",
+      "model_id": "puffle_new",
       "body_tint": "#c9b8ff",
       "accent_tint": "#f0e8ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 133,
@@ -1869,10 +1812,10 @@
       "root": "Spirit",
       "element": "ghost",
       "habitat": "Cavern",
-      "model_id": "blue_puffle",
+      "model_id": "puffle2",
       "body_tint": "#c9b8ff",
       "accent_tint": "#f0e8ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 134,
@@ -1881,10 +1824,10 @@
       "root": "Spirit",
       "element": "ghost",
       "habitat": "Citadel",
-      "model_id": "blue_puffle2",
+      "model_id": "puffle",
       "body_tint": "#c9b8ff",
       "accent_tint": "#f0e8ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 135,
@@ -1893,10 +1836,10 @@
       "root": "Spirit",
       "element": "ghost",
       "habitat": "Reef",
-      "model_id": "pr_penguin",
+      "model_id": "puffle_new",
       "body_tint": "#c9b8ff",
       "accent_tint": "#f0e8ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 136,
@@ -1905,10 +1848,10 @@
       "root": "Spirit",
       "element": "ghost",
       "habitat": "Grove",
-      "model_id": "fluffy_creature_pr",
+      "model_id": "puffle2",
       "body_tint": "#c9b8ff",
       "accent_tint": "#f0e8ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 137,
@@ -1917,10 +1860,10 @@
       "root": "Spirit",
       "element": "ghost",
       "habitat": "Volcano",
-      "model_id": "puffle_copy",
+      "model_id": "puffle",
       "body_tint": "#c9b8ff",
       "accent_tint": "#f0e8ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 138,
@@ -1932,7 +1875,7 @@
       "model_id": "puffle_new",
       "body_tint": "#c9b8ff",
       "accent_tint": "#f0e8ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 139,
@@ -1941,10 +1884,10 @@
       "root": "Spirit",
       "element": "ghost",
       "habitat": "Isles",
-      "model_id": "blue_puffle",
+      "model_id": "puffle2",
       "body_tint": "#c9b8ff",
       "accent_tint": "#f0e8ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 140,
@@ -1953,10 +1896,10 @@
       "root": "Spirit",
       "element": "ghost",
       "habitat": "Void",
-      "model_id": "galaxy_ram2",
+      "model_id": "puffle_new",
       "body_tint": "#c9b8ff",
       "accent_tint": "#f0e8ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 141,
@@ -1965,10 +1908,10 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Nebula",
-      "model_id": "blue_puffle_pr",
+      "model_id": "donut_sphere2",
       "body_tint": "#ff9ec4",
       "accent_tint": "#fff0b8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 142,
@@ -1977,10 +1920,10 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Tundra",
-      "model_id": "cute_penguin",
+      "model_id": "donut_sphere",
       "body_tint": "#ff9ec4",
       "accent_tint": "#fff0b8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 143,
@@ -1989,10 +1932,10 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Cavern",
-      "model_id": "donut_sphere",
+      "model_id": "puffle_new",
       "body_tint": "#ff9ec4",
       "accent_tint": "#fff0b8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 144,
@@ -2004,7 +1947,7 @@
       "model_id": "donut_sphere2",
       "body_tint": "#ff9ec4",
       "accent_tint": "#fff0b8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 145,
@@ -2013,10 +1956,10 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Reef",
-      "model_id": "cute_penguin",
+      "model_id": "donut_sphere",
       "body_tint": "#ff9ec4",
       "accent_tint": "#fff0b8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 146,
@@ -2025,10 +1968,10 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Grove",
-      "model_id": "donut_sphere2",
+      "model_id": "puffle_new",
       "body_tint": "#ff9ec4",
       "accent_tint": "#fff0b8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 147,
@@ -2037,10 +1980,10 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Volcano",
-      "model_id": "donut_sphere",
+      "model_id": "donut_sphere2",
       "body_tint": "#ff9ec4",
       "accent_tint": "#fff0b8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 148,
@@ -2049,10 +1992,10 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Temple",
-      "model_id": "donut_sphere2",
+      "model_id": "donut_sphere",
       "body_tint": "#ff9ec4",
       "accent_tint": "#fff0b8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 149,
@@ -2061,10 +2004,10 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Isles",
-      "model_id": "donut_sphere",
+      "model_id": "puffle_new",
       "body_tint": "#ff9ec4",
       "accent_tint": "#fff0b8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 150,
@@ -2073,10 +2016,10 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Void",
-      "model_id": "blue_puffle_pr",
+      "model_id": "donut_sphere",
       "body_tint": "#ff9ec4",
       "accent_tint": "#fff0b8",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 151,
@@ -2085,10 +2028,10 @@
       "root": "Aurora",
       "element": "aura",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#7ef0c8",
       "accent_tint": "#c7a6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 152,
@@ -2097,10 +2040,10 @@
       "root": "Aurora",
       "element": "aura",
       "habitat": "Tundra",
-      "model_id": "penguin",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#7ef0c8",
       "accent_tint": "#c7a6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 153,
@@ -2109,10 +2052,10 @@
       "root": "Aurora",
       "element": "aura",
       "habitat": "Cavern",
-      "model_id": "puffle",
+      "model_id": "galaxy_ram",
       "body_tint": "#7ef0c8",
       "accent_tint": "#c7a6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 154,
@@ -2121,10 +2064,10 @@
       "root": "Aurora",
       "element": "aura",
       "habitat": "Citadel",
-      "model_id": "puffle2",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#7ef0c8",
       "accent_tint": "#c7a6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 155,
@@ -2133,10 +2076,10 @@
       "root": "Aurora",
       "element": "aura",
       "habitat": "Reef",
-      "model_id": "penguin",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#7ef0c8",
       "accent_tint": "#c7a6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 156,
@@ -2145,10 +2088,10 @@
       "root": "Aurora",
       "element": "aura",
       "habitat": "Grove",
-      "model_id": "fluffy_creature_pr",
+      "model_id": "galaxy_ram",
       "body_tint": "#7ef0c8",
       "accent_tint": "#c7a6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 157,
@@ -2157,10 +2100,10 @@
       "root": "Aurora",
       "element": "aura",
       "habitat": "Volcano",
-      "model_id": "blue_puffle",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#7ef0c8",
       "accent_tint": "#c7a6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 158,
@@ -2169,10 +2112,10 @@
       "root": "Aurora",
       "element": "aura",
       "habitat": "Temple",
-      "model_id": "blue_puffle2",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#7ef0c8",
       "accent_tint": "#c7a6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 159,
@@ -2181,10 +2124,10 @@
       "root": "Aurora",
       "element": "aura",
       "habitat": "Isles",
-      "model_id": "puffle",
+      "model_id": "galaxy_ram",
       "body_tint": "#7ef0c8",
       "accent_tint": "#c7a6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 160,
@@ -2193,10 +2136,10 @@
       "root": "Aurora",
       "element": "aura",
       "habitat": "Void",
-      "model_id": "galaxy_ram",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#7ef0c8",
       "accent_tint": "#c7a6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 161,
@@ -2205,10 +2148,10 @@
       "root": "Time",
       "element": "zeropoint",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram2",
+      "model_id": "puffle_copy",
       "body_tint": "#c9a7ff",
       "accent_tint": "#8fe4f0",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 162,
@@ -2217,10 +2160,10 @@
       "root": "Time",
       "element": "zeropoint",
       "habitat": "Tundra",
-      "model_id": "pr_penguin",
+      "model_id": "crystal_creature",
       "body_tint": "#c9a7ff",
       "accent_tint": "#8fe4f0",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 163,
@@ -2229,10 +2172,10 @@
       "root": "Time",
       "element": "zeropoint",
       "habitat": "Cavern",
-      "model_id": "blue_puffle",
+      "model_id": "galaxy_ram2",
       "body_tint": "#c9a7ff",
       "accent_tint": "#8fe4f0",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 164,
@@ -2241,10 +2184,10 @@
       "root": "Time",
       "element": "zeropoint",
       "habitat": "Citadel",
-      "model_id": "blue_puffle2",
+      "model_id": "puffle_copy",
       "body_tint": "#c9a7ff",
       "accent_tint": "#8fe4f0",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 165,
@@ -2253,10 +2196,10 @@
       "root": "Time",
       "element": "zeropoint",
       "habitat": "Reef",
-      "model_id": "pr_penguin",
+      "model_id": "crystal_creature",
       "body_tint": "#c9a7ff",
       "accent_tint": "#8fe4f0",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 166,
@@ -2265,10 +2208,10 @@
       "root": "Time",
       "element": "zeropoint",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "galaxy_ram2",
       "body_tint": "#c9a7ff",
       "accent_tint": "#8fe4f0",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 167,
@@ -2280,7 +2223,7 @@
       "model_id": "puffle_copy",
       "body_tint": "#c9a7ff",
       "accent_tint": "#8fe4f0",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 168,
@@ -2289,10 +2232,10 @@
       "root": "Time",
       "element": "zeropoint",
       "habitat": "Temple",
-      "model_id": "puffle_new",
+      "model_id": "crystal_creature",
       "body_tint": "#c9a7ff",
       "accent_tint": "#8fe4f0",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 169,
@@ -2301,10 +2244,10 @@
       "root": "Time",
       "element": "zeropoint",
       "habitat": "Isles",
-      "model_id": "blue_puffle",
+      "model_id": "galaxy_ram2",
       "body_tint": "#c9a7ff",
       "accent_tint": "#8fe4f0",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 170,
@@ -2313,10 +2256,10 @@
       "root": "Time",
       "element": "zeropoint",
       "habitat": "Void",
-      "model_id": "galaxy_ram2",
+      "model_id": "crystal_creature",
       "body_tint": "#c9a7ff",
       "accent_tint": "#8fe4f0",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 171,
@@ -2325,10 +2268,10 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Nebula",
-      "model_id": "blue_puffle_pr",
+      "model_id": "puffle2",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 172,
@@ -2337,10 +2280,10 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Tundra",
-      "model_id": "galaxy_ram",
+      "model_id": "puffle",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 173,
@@ -2349,10 +2292,10 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Cavern",
-      "model_id": "galaxy_ram2",
+      "model_id": "puffle_new",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 174,
@@ -2361,10 +2304,10 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Citadel",
-      "model_id": "blue_puffle_pr",
+      "model_id": "puffle2",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 175,
@@ -2373,10 +2316,10 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Reef",
-      "model_id": "galaxy_ram",
+      "model_id": "puffle",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 176,
@@ -2385,10 +2328,10 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Grove",
-      "model_id": "galaxy_ram2",
+      "model_id": "puffle_new",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 177,
@@ -2397,10 +2340,10 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Volcano",
-      "model_id": "blue_puffle_pr",
+      "model_id": "puffle2",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 178,
@@ -2409,10 +2352,10 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Temple",
-      "model_id": "galaxy_ram",
+      "model_id": "puffle",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 179,
@@ -2421,10 +2364,10 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Isles",
-      "model_id": "galaxy_ram2",
+      "model_id": "puffle_new",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 180,
@@ -2433,10 +2376,10 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Void",
-      "model_id": "blue_puffle_pr",
+      "model_id": "puffle",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 181,
@@ -2448,7 +2391,7 @@
       "model_id": "galaxy_ram",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff6c9",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 182,
@@ -2457,10 +2400,10 @@
       "root": "Royal",
       "element": "crown",
       "habitat": "Tundra",
-      "model_id": "penguin",
+      "model_id": "crystal_creature2",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff6c9",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 183,
@@ -2469,10 +2412,10 @@
       "root": "Royal",
       "element": "crown",
       "habitat": "Cavern",
-      "model_id": "puffle",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff6c9",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 184,
@@ -2481,10 +2424,10 @@
       "root": "Royal",
       "element": "crown",
       "habitat": "Citadel",
-      "model_id": "puffle2",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff6c9",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 185,
@@ -2493,10 +2436,10 @@
       "root": "Royal",
       "element": "crown",
       "habitat": "Reef",
-      "model_id": "penguin",
+      "model_id": "crystal_creature2",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff6c9",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 186,
@@ -2505,10 +2448,10 @@
       "root": "Royal",
       "element": "crown",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff6c9",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 187,
@@ -2517,10 +2460,10 @@
       "root": "Royal",
       "element": "crown",
       "habitat": "Volcano",
-      "model_id": "blue_puffle",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff6c9",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 188,
@@ -2529,10 +2472,10 @@
       "root": "Royal",
       "element": "crown",
       "habitat": "Temple",
-      "model_id": "blue_puffle2",
+      "model_id": "crystal_creature2",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff6c9",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 189,
@@ -2541,10 +2484,10 @@
       "root": "Royal",
       "element": "crown",
       "habitat": "Isles",
-      "model_id": "puffle",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff6c9",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 190,
@@ -2553,10 +2496,10 @@
       "root": "Royal",
       "element": "crown",
       "habitat": "Void",
-      "model_id": "galaxy_ram",
+      "model_id": "crystal_creature2",
       "body_tint": "#ffd75e",
       "accent_tint": "#fff6c9",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 191,
@@ -2568,7 +2511,7 @@
       "model_id": "galaxy_ram2",
       "body_tint": "#ff7ad9",
       "accent_tint": "#7fffe1",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 192,
@@ -2577,10 +2520,10 @@
       "root": "Chaos",
       "element": "punk",
       "habitat": "Tundra",
-      "model_id": "pr_penguin",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ff7ad9",
       "accent_tint": "#7fffe1",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 193,
@@ -2589,10 +2532,10 @@
       "root": "Chaos",
       "element": "punk",
       "habitat": "Cavern",
-      "model_id": "blue_puffle",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#ff7ad9",
       "accent_tint": "#7fffe1",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 194,
@@ -2601,10 +2544,10 @@
       "root": "Chaos",
       "element": "punk",
       "habitat": "Citadel",
-      "model_id": "blue_puffle2",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ff7ad9",
       "accent_tint": "#7fffe1",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 195,
@@ -2613,10 +2556,10 @@
       "root": "Chaos",
       "element": "punk",
       "habitat": "Reef",
-      "model_id": "pr_penguin",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ff7ad9",
       "accent_tint": "#7fffe1",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 196,
@@ -2628,7 +2571,7 @@
       "model_id": "fluffy_creature_pr",
       "body_tint": "#ff7ad9",
       "accent_tint": "#7fffe1",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 197,
@@ -2637,10 +2580,10 @@
       "root": "Chaos",
       "element": "punk",
       "habitat": "Volcano",
-      "model_id": "puffle_copy",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ff7ad9",
       "accent_tint": "#7fffe1",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 198,
@@ -2649,10 +2592,10 @@
       "root": "Chaos",
       "element": "punk",
       "habitat": "Temple",
-      "model_id": "puffle_new",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ff7ad9",
       "accent_tint": "#7fffe1",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 199,
@@ -2661,10 +2604,10 @@
       "root": "Chaos",
       "element": "punk",
       "habitat": "Isles",
-      "model_id": "blue_puffle",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#ff7ad9",
       "accent_tint": "#7fffe1",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 200,
@@ -2673,10 +2616,10 @@
       "root": "Chaos",
       "element": "punk",
       "habitat": "Void",
-      "model_id": "galaxy_ram2",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ff7ad9",
       "accent_tint": "#7fffe1",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 201,
@@ -2685,10 +2628,10 @@
       "root": "Infinity",
       "element": "radiant",
       "habitat": "Nebula",
-      "model_id": "blue_puffle_pr",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ffffff",
       "accent_tint": "#8ab4ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 202,
@@ -2697,10 +2640,10 @@
       "root": "Infinity",
       "element": "radiant",
       "habitat": "Tundra",
-      "model_id": "cute_penguin",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffffff",
       "accent_tint": "#8ab4ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 203,
@@ -2709,10 +2652,10 @@
       "root": "Infinity",
       "element": "radiant",
       "habitat": "Cavern",
-      "model_id": "puffle_copy",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffffff",
       "accent_tint": "#8ab4ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 204,
@@ -2721,10 +2664,10 @@
       "root": "Infinity",
       "element": "radiant",
       "habitat": "Citadel",
-      "model_id": "puffle_new",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ffffff",
       "accent_tint": "#8ab4ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 205,
@@ -2733,10 +2676,10 @@
       "root": "Infinity",
       "element": "radiant",
       "habitat": "Reef",
-      "model_id": "cute_penguin",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffffff",
       "accent_tint": "#8ab4ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 206,
@@ -2745,10 +2688,10 @@
       "root": "Infinity",
       "element": "radiant",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffffff",
       "accent_tint": "#8ab4ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 207,
@@ -2757,10 +2700,10 @@
       "root": "Infinity",
       "element": "radiant",
       "habitat": "Volcano",
-      "model_id": "puffle",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ffffff",
       "accent_tint": "#8ab4ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 208,
@@ -2769,10 +2712,10 @@
       "root": "Infinity",
       "element": "radiant",
       "habitat": "Temple",
-      "model_id": "puffle2",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffffff",
       "accent_tint": "#8ab4ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 209,
@@ -2781,10 +2724,10 @@
       "root": "Infinity",
       "element": "radiant",
       "habitat": "Isles",
-      "model_id": "puffle_copy",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffffff",
       "accent_tint": "#8ab4ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 210,
@@ -2793,10 +2736,10 @@
       "root": "Infinity",
       "element": "radiant",
       "habitat": "Void",
-      "model_id": "blue_puffle_pr",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffffff",
       "accent_tint": "#8ab4ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 211,
@@ -2805,10 +2748,10 @@
       "root": "Prism",
       "element": "crystal",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#a8e6ff",
       "accent_tint": "#ffb3e6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 212,
@@ -2820,7 +2763,7 @@
       "model_id": "crystal_creature2",
       "body_tint": "#a8e6ff",
       "accent_tint": "#ffb3e6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 213,
@@ -2832,7 +2775,7 @@
       "model_id": "crystal_creature",
       "body_tint": "#a8e6ff",
       "accent_tint": "#ffb3e6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 214,
@@ -2841,10 +2784,10 @@
       "root": "Prism",
       "element": "crystal",
       "habitat": "Citadel",
-      "model_id": "crystal_creature2",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#a8e6ff",
       "accent_tint": "#ffb3e6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 215,
@@ -2853,10 +2796,10 @@
       "root": "Prism",
       "element": "crystal",
       "habitat": "Reef",
-      "model_id": "crystal_creature",
+      "model_id": "crystal_creature2",
       "body_tint": "#a8e6ff",
       "accent_tint": "#ffb3e6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 216,
@@ -2865,10 +2808,10 @@
       "root": "Prism",
       "element": "crystal",
       "habitat": "Grove",
-      "model_id": "crystal_creature2",
+      "model_id": "crystal_creature",
       "body_tint": "#a8e6ff",
       "accent_tint": "#ffb3e6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 217,
@@ -2877,10 +2820,10 @@
       "root": "Prism",
       "element": "crystal",
       "habitat": "Volcano",
-      "model_id": "crystal_creature",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#a8e6ff",
       "accent_tint": "#ffb3e6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 218,
@@ -2892,7 +2835,7 @@
       "model_id": "crystal_creature2",
       "body_tint": "#a8e6ff",
       "accent_tint": "#ffb3e6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 219,
@@ -2904,7 +2847,7 @@
       "model_id": "crystal_creature",
       "body_tint": "#a8e6ff",
       "accent_tint": "#ffb3e6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 220,
@@ -2913,10 +2856,10 @@
       "root": "Prism",
       "element": "crystal",
       "habitat": "Void",
-      "model_id": "galaxy_ram",
+      "model_id": "crystal_creature2",
       "body_tint": "#a8e6ff",
       "accent_tint": "#ffb3e6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 221,
@@ -2925,10 +2868,10 @@
       "root": "Ash",
       "element": "ember",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram2",
+      "model_id": "galaxy_ram",
       "body_tint": "#c48a7a",
       "accent_tint": "#ffe0c2",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 222,
@@ -2937,10 +2880,10 @@
       "root": "Ash",
       "element": "ember",
       "habitat": "Tundra",
-      "model_id": "pr_penguin",
+      "model_id": "galaxy_ram",
       "body_tint": "#c48a7a",
       "accent_tint": "#ffe0c2",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 223,
@@ -2949,10 +2892,10 @@
       "root": "Ash",
       "element": "ember",
       "habitat": "Cavern",
-      "model_id": "blue_puffle",
+      "model_id": "galaxy_ram",
       "body_tint": "#c48a7a",
       "accent_tint": "#ffe0c2",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 224,
@@ -2961,10 +2904,10 @@
       "root": "Ash",
       "element": "ember",
       "habitat": "Citadel",
-      "model_id": "blue_puffle2",
+      "model_id": "galaxy_ram",
       "body_tint": "#c48a7a",
       "accent_tint": "#ffe0c2",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 225,
@@ -2973,10 +2916,10 @@
       "root": "Ash",
       "element": "ember",
       "habitat": "Reef",
-      "model_id": "pr_penguin",
+      "model_id": "galaxy_ram",
       "body_tint": "#c48a7a",
       "accent_tint": "#ffe0c2",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 226,
@@ -2985,10 +2928,10 @@
       "root": "Ash",
       "element": "ember",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "galaxy_ram",
       "body_tint": "#c48a7a",
       "accent_tint": "#ffe0c2",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 227,
@@ -2997,10 +2940,10 @@
       "root": "Ash",
       "element": "ember",
       "habitat": "Volcano",
-      "model_id": "puffle_copy",
+      "model_id": "galaxy_ram",
       "body_tint": "#c48a7a",
       "accent_tint": "#ffe0c2",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 228,
@@ -3009,10 +2952,10 @@
       "root": "Ash",
       "element": "ember",
       "habitat": "Temple",
-      "model_id": "puffle_new",
+      "model_id": "galaxy_ram",
       "body_tint": "#c48a7a",
       "accent_tint": "#ffe0c2",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 229,
@@ -3021,10 +2964,10 @@
       "root": "Ash",
       "element": "ember",
       "habitat": "Isles",
-      "model_id": "blue_puffle",
+      "model_id": "galaxy_ram",
       "body_tint": "#c48a7a",
       "accent_tint": "#ffe0c2",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 230,
@@ -3033,10 +2976,10 @@
       "root": "Ash",
       "element": "ember",
       "habitat": "Void",
-      "model_id": "galaxy_ram2",
+      "model_id": "bunny",
       "body_tint": "#c48a7a",
       "accent_tint": "#ffe0c2",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 231,
@@ -3045,10 +2988,10 @@
       "root": "Glacier",
       "element": "frost",
       "habitat": "Nebula",
-      "model_id": "blue_puffle_pr",
+      "model_id": "penguin",
       "body_tint": "#bfe8ff",
       "accent_tint": "#ffffff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 232,
@@ -3060,7 +3003,7 @@
       "model_id": "cute_penguin",
       "body_tint": "#bfe8ff",
       "accent_tint": "#ffffff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 233,
@@ -3069,10 +3012,10 @@
       "root": "Glacier",
       "element": "frost",
       "habitat": "Cavern",
-      "model_id": "penguin",
+      "model_id": "pr_penguin",
       "body_tint": "#bfe8ff",
       "accent_tint": "#ffffff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 234,
@@ -3081,10 +3024,10 @@
       "root": "Glacier",
       "element": "frost",
       "habitat": "Citadel",
-      "model_id": "pr_penguin",
+      "model_id": "penguin",
       "body_tint": "#bfe8ff",
       "accent_tint": "#ffffff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 235,
@@ -3096,7 +3039,7 @@
       "model_id": "cute_penguin",
       "body_tint": "#bfe8ff",
       "accent_tint": "#ffffff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 236,
@@ -3105,10 +3048,10 @@
       "root": "Glacier",
       "element": "frost",
       "habitat": "Grove",
-      "model_id": "penguin",
+      "model_id": "pr_penguin",
       "body_tint": "#bfe8ff",
       "accent_tint": "#ffffff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 237,
@@ -3117,10 +3060,10 @@
       "root": "Glacier",
       "element": "frost",
       "habitat": "Volcano",
-      "model_id": "pr_penguin",
+      "model_id": "penguin",
       "body_tint": "#bfe8ff",
       "accent_tint": "#ffffff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 238,
@@ -3132,7 +3075,7 @@
       "model_id": "cute_penguin",
       "body_tint": "#bfe8ff",
       "accent_tint": "#ffffff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 239,
@@ -3141,10 +3084,10 @@
       "root": "Glacier",
       "element": "frost",
       "habitat": "Isles",
-      "model_id": "penguin",
+      "model_id": "pr_penguin",
       "body_tint": "#bfe8ff",
       "accent_tint": "#ffffff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 240,
@@ -3153,10 +3096,10 @@
       "root": "Glacier",
       "element": "frost",
       "habitat": "Void",
-      "model_id": "blue_puffle_pr",
+      "model_id": "cute_penguin",
       "body_tint": "#bfe8ff",
       "accent_tint": "#ffffff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 241,
@@ -3165,10 +3108,10 @@
       "root": "Tide",
       "element": "tide",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram",
+      "model_id": "donut_sphere2",
       "body_tint": "#7fd0ff",
       "accent_tint": "#c2f2ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 242,
@@ -3177,10 +3120,10 @@
       "root": "Tide",
       "element": "tide",
       "habitat": "Tundra",
-      "model_id": "penguin",
+      "model_id": "blue_puffle2",
       "body_tint": "#7fd0ff",
       "accent_tint": "#c2f2ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 243,
@@ -3189,10 +3132,10 @@
       "root": "Tide",
       "element": "tide",
       "habitat": "Cavern",
-      "model_id": "puffle",
+      "model_id": "blue_puffle",
       "body_tint": "#7fd0ff",
       "accent_tint": "#c2f2ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 244,
@@ -3201,10 +3144,10 @@
       "root": "Tide",
       "element": "tide",
       "habitat": "Citadel",
-      "model_id": "puffle2",
+      "model_id": "donut_sphere2",
       "body_tint": "#7fd0ff",
       "accent_tint": "#c2f2ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 245,
@@ -3213,10 +3156,10 @@
       "root": "Tide",
       "element": "tide",
       "habitat": "Reef",
-      "model_id": "penguin",
+      "model_id": "blue_puffle2",
       "body_tint": "#7fd0ff",
       "accent_tint": "#c2f2ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 246,
@@ -3225,10 +3168,10 @@
       "root": "Tide",
       "element": "tide",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "blue_puffle",
       "body_tint": "#7fd0ff",
       "accent_tint": "#c2f2ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 247,
@@ -3237,10 +3180,10 @@
       "root": "Tide",
       "element": "tide",
       "habitat": "Volcano",
-      "model_id": "blue_puffle",
+      "model_id": "donut_sphere2",
       "body_tint": "#7fd0ff",
       "accent_tint": "#c2f2ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 248,
@@ -3252,7 +3195,7 @@
       "model_id": "blue_puffle2",
       "body_tint": "#7fd0ff",
       "accent_tint": "#c2f2ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 249,
@@ -3261,10 +3204,10 @@
       "root": "Tide",
       "element": "tide",
       "habitat": "Isles",
-      "model_id": "puffle",
+      "model_id": "blue_puffle",
       "body_tint": "#7fd0ff",
       "accent_tint": "#c2f2ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 250,
@@ -3273,10 +3216,10 @@
       "root": "Tide",
       "element": "tide",
       "habitat": "Void",
-      "model_id": "galaxy_ram",
+      "model_id": "blue_puffle2",
       "body_tint": "#7fd0ff",
       "accent_tint": "#c2f2ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 251,
@@ -3285,10 +3228,10 @@
       "root": "Bloom",
       "element": "bloom",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram2",
+      "model_id": "fluffy_creature",
       "body_tint": "#ffb3d1",
       "accent_tint": "#c6f7c6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 252,
@@ -3297,10 +3240,10 @@
       "root": "Bloom",
       "element": "bloom",
       "habitat": "Tundra",
-      "model_id": "pr_penguin",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#ffb3d1",
       "accent_tint": "#c6f7c6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 253,
@@ -3309,10 +3252,10 @@
       "root": "Bloom",
       "element": "bloom",
       "habitat": "Cavern",
-      "model_id": "blue_puffle",
+      "model_id": "fluffy_creature2",
       "body_tint": "#ffb3d1",
       "accent_tint": "#c6f7c6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 254,
@@ -3321,10 +3264,10 @@
       "root": "Bloom",
       "element": "bloom",
       "habitat": "Citadel",
-      "model_id": "blue_puffle2",
+      "model_id": "fluffy_creature",
       "body_tint": "#ffb3d1",
       "accent_tint": "#c6f7c6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 255,
@@ -3333,10 +3276,10 @@
       "root": "Bloom",
       "element": "bloom",
       "habitat": "Reef",
-      "model_id": "pr_penguin",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#ffb3d1",
       "accent_tint": "#c6f7c6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 256,
@@ -3345,10 +3288,10 @@
       "root": "Bloom",
       "element": "bloom",
       "habitat": "Grove",
-      "model_id": "fluffy_creature_pr",
+      "model_id": "fluffy_creature2",
       "body_tint": "#ffb3d1",
       "accent_tint": "#c6f7c6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 257,
@@ -3357,10 +3300,10 @@
       "root": "Bloom",
       "element": "bloom",
       "habitat": "Volcano",
-      "model_id": "puffle_copy",
+      "model_id": "fluffy_creature",
       "body_tint": "#ffb3d1",
       "accent_tint": "#c6f7c6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 258,
@@ -3369,10 +3312,10 @@
       "root": "Bloom",
       "element": "bloom",
       "habitat": "Temple",
-      "model_id": "puffle_new",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#ffb3d1",
       "accent_tint": "#c6f7c6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 259,
@@ -3381,10 +3324,10 @@
       "root": "Bloom",
       "element": "bloom",
       "habitat": "Isles",
-      "model_id": "blue_puffle",
+      "model_id": "fluffy_creature2",
       "body_tint": "#ffb3d1",
       "accent_tint": "#c6f7c6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 260,
@@ -3393,10 +3336,10 @@
       "root": "Bloom",
       "element": "bloom",
       "habitat": "Void",
-      "model_id": "galaxy_ram2",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#ffb3d1",
       "accent_tint": "#c6f7c6",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 261,
@@ -3405,10 +3348,10 @@
       "root": "Comet",
       "element": "radiant",
       "habitat": "Nebula",
-      "model_id": "blue_puffle_pr",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ffd9a0",
       "accent_tint": "#9fd6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 262,
@@ -3417,10 +3360,10 @@
       "root": "Comet",
       "element": "radiant",
       "habitat": "Tundra",
-      "model_id": "cute_penguin",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffd9a0",
       "accent_tint": "#9fd6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 263,
@@ -3429,10 +3372,10 @@
       "root": "Comet",
       "element": "radiant",
       "habitat": "Cavern",
-      "model_id": "puffle_copy",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffd9a0",
       "accent_tint": "#9fd6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 264,
@@ -3441,10 +3384,10 @@
       "root": "Comet",
       "element": "radiant",
       "habitat": "Citadel",
-      "model_id": "puffle_new",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ffd9a0",
       "accent_tint": "#9fd6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 265,
@@ -3453,10 +3396,10 @@
       "root": "Comet",
       "element": "radiant",
       "habitat": "Reef",
-      "model_id": "cute_penguin",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffd9a0",
       "accent_tint": "#9fd6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 266,
@@ -3465,10 +3408,10 @@
       "root": "Comet",
       "element": "radiant",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffd9a0",
       "accent_tint": "#9fd6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 267,
@@ -3477,10 +3420,10 @@
       "root": "Comet",
       "element": "radiant",
       "habitat": "Volcano",
-      "model_id": "puffle",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ffd9a0",
       "accent_tint": "#9fd6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 268,
@@ -3489,10 +3432,10 @@
       "root": "Comet",
       "element": "radiant",
       "habitat": "Temple",
-      "model_id": "puffle2",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffd9a0",
       "accent_tint": "#9fd6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 269,
@@ -3501,10 +3444,10 @@
       "root": "Comet",
       "element": "radiant",
       "habitat": "Isles",
-      "model_id": "puffle_copy",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffd9a0",
       "accent_tint": "#9fd6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 270,
@@ -3513,10 +3456,10 @@
       "root": "Comet",
       "element": "radiant",
       "habitat": "Void",
-      "model_id": "blue_puffle_pr",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffd9a0",
       "accent_tint": "#9fd6ff",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 271,
@@ -3525,10 +3468,10 @@
       "root": "Static",
       "element": "volt",
       "habitat": "Nebula",
-      "model_id": "galaxy_ram",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#c3f0ff",
       "accent_tint": "#ffe066",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 272,
@@ -3537,10 +3480,10 @@
       "root": "Static",
       "element": "volt",
       "habitat": "Tundra",
-      "model_id": "penguin",
+      "model_id": "blue_puffle",
       "body_tint": "#c3f0ff",
       "accent_tint": "#ffe066",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 273,
@@ -3549,10 +3492,10 @@
       "root": "Static",
       "element": "volt",
       "habitat": "Cavern",
-      "model_id": "puffle",
+      "model_id": "blue_puffle2",
       "body_tint": "#c3f0ff",
       "accent_tint": "#ffe066",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 274,
@@ -3561,10 +3504,10 @@
       "root": "Static",
       "element": "volt",
       "habitat": "Citadel",
-      "model_id": "puffle2",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#c3f0ff",
       "accent_tint": "#ffe066",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 275,
@@ -3573,10 +3516,10 @@
       "root": "Static",
       "element": "volt",
       "habitat": "Reef",
-      "model_id": "penguin",
+      "model_id": "blue_puffle",
       "body_tint": "#c3f0ff",
       "accent_tint": "#ffe066",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 276,
@@ -3585,10 +3528,10 @@
       "root": "Static",
       "element": "volt",
       "habitat": "Grove",
-      "model_id": "fluffy_creature_pr",
+      "model_id": "blue_puffle2",
       "body_tint": "#c3f0ff",
       "accent_tint": "#ffe066",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 277,
@@ -3597,10 +3540,10 @@
       "root": "Static",
       "element": "volt",
       "habitat": "Volcano",
-      "model_id": "blue_puffle",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#c3f0ff",
       "accent_tint": "#ffe066",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 278,
@@ -3609,10 +3552,10 @@
       "root": "Static",
       "element": "volt",
       "habitat": "Temple",
-      "model_id": "blue_puffle2",
+      "model_id": "blue_puffle",
       "body_tint": "#c3f0ff",
       "accent_tint": "#ffe066",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 279,
@@ -3621,10 +3564,10 @@
       "root": "Static",
       "element": "volt",
       "habitat": "Isles",
-      "model_id": "puffle",
+      "model_id": "blue_puffle2",
       "body_tint": "#c3f0ff",
       "accent_tint": "#ffe066",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 280,
@@ -3633,10 +3576,10 @@
       "root": "Static",
       "element": "volt",
       "habitat": "Void",
-      "model_id": "galaxy_ram",
+      "model_id": "blue_puffle",
       "body_tint": "#c3f0ff",
       "accent_tint": "#ffe066",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 281,
@@ -3648,7 +3591,7 @@
       "model_id": "galaxy_ram2",
       "body_tint": "#b39dff",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 282,
@@ -3657,10 +3600,10 @@
       "root": "Dusk",
       "element": "shadow",
       "habitat": "Tundra",
-      "model_id": "pr_penguin",
+      "model_id": "puffle_copy",
       "body_tint": "#b39dff",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 283,
@@ -3669,10 +3612,10 @@
       "root": "Dusk",
       "element": "shadow",
       "habitat": "Cavern",
-      "model_id": "blue_puffle",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#b39dff",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 284,
@@ -3681,10 +3624,10 @@
       "root": "Dusk",
       "element": "shadow",
       "habitat": "Citadel",
-      "model_id": "blue_puffle2",
+      "model_id": "galaxy_ram2",
       "body_tint": "#b39dff",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 285,
@@ -3693,10 +3636,10 @@
       "root": "Dusk",
       "element": "shadow",
       "habitat": "Reef",
-      "model_id": "pr_penguin",
+      "model_id": "puffle_copy",
       "body_tint": "#b39dff",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 286,
@@ -3705,10 +3648,10 @@
       "root": "Dusk",
       "element": "shadow",
       "habitat": "Grove",
-      "model_id": "fluffy_creature",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#b39dff",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 287,
@@ -3717,10 +3660,10 @@
       "root": "Dusk",
       "element": "shadow",
       "habitat": "Volcano",
-      "model_id": "puffle_copy",
+      "model_id": "galaxy_ram2",
       "body_tint": "#b39dff",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 288,
@@ -3729,10 +3672,10 @@
       "root": "Dusk",
       "element": "shadow",
       "habitat": "Temple",
-      "model_id": "puffle_new",
+      "model_id": "puffle_copy",
       "body_tint": "#b39dff",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 289,
@@ -3741,10 +3684,10 @@
       "root": "Dusk",
       "element": "shadow",
       "habitat": "Isles",
-      "model_id": "blue_puffle",
+      "model_id": "fluffy_creature_pr",
       "body_tint": "#b39dff",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 290,
@@ -3753,10 +3696,10 @@
       "root": "Dusk",
       "element": "shadow",
       "habitat": "Void",
-      "model_id": "galaxy_ram2",
+      "model_id": "puffle_copy",
       "body_tint": "#b39dff",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 291,
@@ -3765,10 +3708,10 @@
       "root": "Dawn",
       "element": "radiant",
       "habitat": "Nebula",
-      "model_id": "blue_puffle_pr",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ffe9a3",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 292,
@@ -3777,10 +3720,10 @@
       "root": "Dawn",
       "element": "radiant",
       "habitat": "Tundra",
-      "model_id": "cute_penguin",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 293,
@@ -3789,10 +3732,10 @@
       "root": "Dawn",
       "element": "radiant",
       "habitat": "Cavern",
-      "model_id": "puffle_copy",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffe9a3",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 294,
@@ -3801,10 +3744,10 @@
       "root": "Dawn",
       "element": "radiant",
       "habitat": "Citadel",
-      "model_id": "puffle_new",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ffe9a3",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 295,
@@ -3813,10 +3756,10 @@
       "root": "Dawn",
       "element": "radiant",
       "habitat": "Reef",
-      "model_id": "cute_penguin",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 296,
@@ -3825,10 +3768,10 @@
       "root": "Dawn",
       "element": "radiant",
       "habitat": "Grove",
-      "model_id": "fluffy_creature_pr",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffe9a3",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 297,
@@ -3837,10 +3780,10 @@
       "root": "Dawn",
       "element": "radiant",
       "habitat": "Volcano",
-      "model_id": "puffle",
+      "model_id": "galaxy_ram2",
       "body_tint": "#ffe9a3",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 298,
@@ -3849,10 +3792,10 @@
       "root": "Dawn",
       "element": "radiant",
       "habitat": "Temple",
-      "model_id": "puffle2",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 299,
@@ -3861,10 +3804,10 @@
       "root": "Dawn",
       "element": "radiant",
       "habitat": "Isles",
-      "model_id": "puffle_copy",
+      "model_id": "blue_puffle_pr",
       "body_tint": "#ffe9a3",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     },
     {
       "family_id": 300,
@@ -3873,10 +3816,10 @@
       "root": "Dawn",
       "element": "radiant",
       "habitat": "Void",
-      "model_id": "blue_puffle_pr",
+      "model_id": "galaxy_ram",
       "body_tint": "#ffe9a3",
       "accent_tint": "#ff9ec4",
-      "variant_strategy": "deterministic_family_model_palette_rarity_finish_and_species_id_variation"
+      "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
     }
   ],
   "species_mapping": {
@@ -3892,7 +3835,8 @@
     "cache_packed_scenes": true,
     "do_not_preload_all_species": true,
     "rarity_palette": true,
-    "hybrid_palette_blending": true
+    "hybrid_palette_blending": true,
+    "all_family_model_files_present": true
   },
   "puffle_rush_procedural": {
     "source_repository": "solo23cute/Puffle-Rush2",
