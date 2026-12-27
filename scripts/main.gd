@@ -158,6 +158,7 @@ func _ready() -> void:
 	course.connect("boss_health_changed", _on_boss_health)
 	course.connect("boss_defeated", _on_boss_defeated)
 	course.connect("portal_traveled", _on_portal_traveled)
+	course.connect("dish_power_collected", _on_dish_power_collected)
 	player = PlayerScript.new()
 	player.add_to_group("player")
 	player.position = Vector3(0, 0.2, 3.2)
@@ -1731,6 +1732,9 @@ func _on_boss_defeated() -> void:
 	_grant_xp(100, "boss defeated")
 	_show_msg("BOSS DOWN! THE WAY TO THE FLAG IS OPEN — AND THE PORTAL GLOWS")
 
+func _on_dish_power_collected(dish_name: String) -> void:
+	_show_msg("DISH POWER-UP: " + dish_name.to_upper())
+
 func _on_portal_traveled(galaxy_id: int, world_id: int, dish_id: int) -> void:
 	_travels += 1
 	var galaxy := ArmyverseCosmosScript.galaxy(galaxy_id)
@@ -1750,6 +1754,8 @@ func _on_portal_traveled(galaxy_id: int, world_id: int, dish_id: int) -> void:
 		_dex_by_id[bloodline_dex_id] = bloodline_entry
 	if course != null and course.has_method("spawn_cosmos_bloodline"):
 		course.call("spawn_cosmos_bloodline", bloodline_id, Vector3(4.5, 0.35, -18.0))
+	if course != null and course.has_method("spawn_cosmos_dish_powerup"):
+		course.call("spawn_cosmos_dish_powerup", dish_id, Vector3(-4.0, 1.0, -18.0))
 	# The proof's stand-in for the full world hop: a named arrival
 	# moment for the NEXT SpriteHollow world, then the bear is
 	# returned to the course start.
