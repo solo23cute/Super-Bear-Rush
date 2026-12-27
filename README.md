@@ -113,6 +113,21 @@ proportions and colours are the reference for that model. The roll
 form is likewise a purpose-built **ball form** (sphere body, tucked
 belly patch, ears, scarf wrap), not the standing bear re-posed.
 
+## Opening screen and game entry
+
+The normal play launch now opens on a Super Bear Rush title screen over the
+3D start plaza. It uses the game's own bear/world presentation with a bright,
+rounded, candy-colour menu treatment inspired by the clarity and energy of
+Candy Rush (no Candy Rush assets or branding are copied). The menu includes
+**Start Adventure**, **How to Play**, and a short loading transition with a
+progress indicator before the gameplay HUD and player controls are enabled.
+Press Enter to start from a keyboard. The controls card documents movement,
+jumping and tuck-and-roll.
+
+The title/loading overlays are intentionally skipped by the existing
+`-- --smoke` and `-- --capture` automation modes so those checks remain
+deterministic and the proof screenshots stay focused on the 3D world.
+
 ## Run it
 
 - Godot 4.4.1: `~/workspace/tools/godot/Godot_v4.4.1-stable_linux.x86_64`
