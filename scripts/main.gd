@@ -799,8 +799,8 @@ func _pause_game() -> void:
 	root.add_child(shade)
 	var panel := PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-300, -345)
-	panel.size = Vector2(600, 690)
+	panel.position = Vector2(-300, -370)
+	panel.size = Vector2(600, 740)
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color(0.12, 0.17, 0.12, 0.98)
 	panel_style.border_color = Color(0.88, 0.67, 0.34)
@@ -891,6 +891,15 @@ func _pause_game() -> void:
 	settings.add_theme_font_size_override("font_size", 17)
 	settings.pressed.connect(_open_settings)
 	den_row.add_child(settings)
+
+	var care_row := HBoxContainer.new()
+	care_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.add_child(care_row)
+	var care := _make_menu_button("DEN & FAMILY CARE")
+	care.custom_minimum_size = Vector2(350, 46)
+	care.add_theme_font_size_override("font_size", 17)
+	care.pressed.connect(_open_den_care)
+	care_row.add_child(care)
 
 	var actions_row := HBoxContainer.new()
 	actions_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -1047,6 +1056,121 @@ func _hatch_puffle_egg(count: Label, egg: Label, result: Label, hatch: Button) -
 	if _dex_panel != null and _dex_panel.visible:
 		_refresh_dex()
 	hatch.disabled = eggs_collected <= 0
+
+
+
+func _ensure_companion_care(individual: Dictionary) -> void:
+	# Older saves are migrated lazily when the Den is opened.
+	if not individual.has("care"):
+		individual["care"] = {
+			"hunger": 75,
+			"energy": 75,
+			"cleanliness": 75,
+			"mood": 70,
+			"growth": 0
+		}
+
+func _open_den_care() -> void:
+	var stack := _make_minigame_shell("THE BEAR DEN — FAMILY CARE")
+	var intro := Label.new()
+	intro.text = "Look after each collected family member. Care is free; your saved companions keep their individual progress."
+	intro.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.add_theme_color_override("font_color", Color(0.92, 0.95, 0.84))
+	stack.add_child(intro)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(520, 390)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stack.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 10)
+	scroll.add_child(list)
+	if _companions.is_empty():
+		var empty := Label.new()
+		empty.text = "YOUR DEN IS QUIET FOR NOW. Find a hidden Puffle or hatch an egg to welcome your first family member!"
+		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		list.add_child(empty)
+	else:
+		for index in range(_companions.size()):
+			var individual: Dictionary = _companions[index]
+			_ensure_companion_care(individual)
+			var entry := dex_entry(String(individual.get("dex", "")))
+			var care_data: Dictionary = individual["care"]
+			var card := PanelContainer.new()
+			card.add_theme_stylebox_override("panel", _panel_style())
+			list.add_child(card)
+			var body := VBoxContainer.new()
+			body.add_theme_constant_override("separation", 5)
+			card.add_child(body)
+			var name := Label.new()
+			name.text = "%s  ·  %s" % [String(entry.get("name", "MYSTERY PUFFLE")), String(entry.get("family", "Family"))]
+			name.add_theme_font_size_override("font_size", 19)
+			name.add_theme_color_override("font_color", Color(1.0, 0.83, 0.42))
+			body.add_child(name)
+			var stats := Label.new()
+			stats.name = "CareStats"
+			stats.text = "Hunger %d%%   Energy %d%%   Clean %d%%   Mood %d%%   Growth %d%%" % [
+				int(care_data.get("hunger", 75)), int(care_data.get("energy", 75)),
+				int(care_data.get("cleanliness", 75)), int(care_data.get("mood", 70)),
+				int(care_data.get("growth", 0))]
+			stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			stats.add_theme_font_size_override("font_size", 14)
+			body.add_child(stats)
+			var actions := HBoxContainer.new()
+			actions.add_theme_constant_override("separation", 6)
+			body.add_child(actions)
+			var feed := _make_menu_button("FEED")
+			feed.custom_minimum_size = Vector2(112, 38)
+			feed.add_theme_font_size_override("font_size", 14)
+			feed.pressed.connect(func(): _care_for_companion(index, "feed", stats))
+			actions.add_child(feed)
+			var rest := _make_menu_button("REST")
+			rest.custom_minimum_size = Vector2(112, 38)
+			rest.add_theme_font_size_override("font_size", 14)
+			rest.pressed.connect(func(): _care_for_companion(index, "rest", stats))
+			actions.add_child(rest)
+			var play := _make_menu_button("PLAY")
+			play.custom_minimum_size = Vector2(112, 38)
+			play.add_theme_font_size_override("font_size", 14)
+			play.pressed.connect(func(): _care_for_companion(index, "play", stats))
+			actions.add_child(play)
+			var clean := _make_menu_button("CLEAN")
+			clean.custom_minimum_size = Vector2(112, 38)
+			clean.add_theme_font_size_override("font_size", 14)
+			clean.pressed.connect(func(): _care_for_companion(index, "clean", stats))
+			actions.add_child(clean)
+	var close := _make_menu_button("BACK TO PAUSE MENU")
+	close.custom_minimum_size = Vector2(270, 46)
+	close.pressed.connect(_close_minigame)
+	stack.add_child(close)
+
+func _care_for_companion(index: int, action: String, stats: Label) -> void:
+	if index < 0 or index >= _companions.size():
+		return
+	var individual: Dictionary = _companions[index]
+	_ensure_companion_care(individual)
+	var care_data: Dictionary = individual["care"]
+	match action:
+		"feed":
+			care_data["hunger"] = mini(100, int(care_data.get("hunger", 75)) + 25)
+			care_data["mood"] = mini(100, int(care_data.get("mood", 70)) + 5)
+		"rest":
+			care_data["energy"] = mini(100, int(care_data.get("energy", 75)) + 30)
+		"play":
+			care_data["hunger"] = maxi(0, int(care_data.get("hunger", 75)) - 10)
+			care_data["energy"] = maxi(0, int(care_data.get("energy", 75)) - 12)
+			care_data["mood"] = mini(100, int(care_data.get("mood", 70)) + 20)
+			care_data["growth"] = mini(100, int(care_data.get("growth", 0)) + 3)
+		"clean":
+			care_data["cleanliness"] = 100
+			care_data["mood"] = mini(100, int(care_data.get("mood", 70)) + 5)
+	stats.text = "Hunger %d%%   Energy %d%%   Clean %d%%   Mood %d%%   Growth %d%%" % [
+		int(care_data.get("hunger", 75)), int(care_data.get("energy", 75)),
+		int(care_data.get("cleanliness", 75)), int(care_data.get("mood", 70)),
+		int(care_data.get("growth", 0))]
+	_save_profile()
 
 
 func _open_settings() -> void:
