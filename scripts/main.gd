@@ -647,7 +647,7 @@ func _show_start_screen() -> void:
 func _show_controls_card() -> void:
 	if _start_layer == null:
 		return
-	var card := _start_layer.find_child("ControlsCard", true, false)
+	var card := _start_layer.find_child("ControlsCard", true, false) as Control
 	if card != null:
 		card.visible = true
 
