@@ -4,10 +4,14 @@ extends Node
 ## phase and weather rotates on the source guide's three-hour cadence.
 
 const CATALOG_PATH := "res://assets/world_climate_catalog.json"
+const HABITAT_PATH := "res://assets/beast_habitat_catalog.json"
 const UPDATE_INTERVAL := 30.0
 var _catalog: Dictionary = {}
 var _biomes: Dictionary = {}
 var _profiles: Dictionary = {}
+var _habitat_catalog: Dictionary = {}
+var _creatures_by_id: Dictionary = {}
+var _encounter_rng := RandomNumberGenerator.new()
 var _world_environment: WorldEnvironment
 var _sun: DirectionalLight3D
 var _status_label: Label
@@ -18,6 +22,14 @@ var _day_phase := "day"
 var _last_update := -100.0
 
 func _ready() -> void:
+	_encounter_rng.randomize()
+	var habitat_raw := FileAccess.get_file_as_string(HABITAT_PATH)
+	var habitat_data = JSON.parse_string(habitat_raw)
+	if habitat_data is Dictionary:
+		_habitat_catalog = habitat_data
+		for creature in _habitat_catalog.get("creatures", []):
+			if creature is Dictionary:
+				_creatures_by_id[String(creature.get("id", ""))] = creature
 	var raw := FileAccess.get_file_as_string(CATALOG_PATH)
 	var parsed = JSON.parse_string(raw)
 	if parsed is Dictionary:
@@ -45,6 +57,42 @@ func set_biome(key: String) -> void:
 		return
 	_biome_key = key
 	_update_clock_and_weather(true)
+
+## Select a habitat-valid Puffle using its source tier. The world/portal
+## encounter director can call this when it creates a wild encounter.
+func roll_habitat_encounter() -> Dictionary:
+	var ids: Array = _habitat_catalog.get("habitats", {}).get(_biome_key, [])
+	if ids.is_empty():
+		return {}
+	var weights := PackedFloat32Array()
+	var total := 0.0
+	for id in ids:
+		var creature: Dictionary = _creatures_by_id.get(String(id), {})
+		var tier := String(creature.get("tier", "common")).to_lower()
+		var weight := 1.0
+		if tier in ["common", "everyday friend"]:
+			weight = 12.0
+		elif tier in ["uncommon", "treasure", "sweet & silly", "precious"]:
+			weight = 8.0
+		elif tier in ["rare", "cosmic", "shiny card energy"]:
+			weight = 5.0
+		elif tier in ["superrare", "epic", "seasonal (winter events)"]:
+			weight = 3.0
+		elif tier in ["legendary", "ultra-rare showpiece"]:
+			weight = 1.8
+		elif tier in ["mythical", "celestial", "divine", "secret", "ultimate", "transcendent"]:
+			weight = 0.8
+		weights.append(weight)
+		total += weight
+	var pick := _encounter_rng.randf_range(0.0, total)
+	for i in range(ids.size()):
+		pick -= weights[i]
+		if pick <= 0.0:
+			return _creatures_by_id.get(String(ids[i]), {}).duplicate(true)
+	return _creatures_by_id.get(String(ids.back()), {}).duplicate(true)
+
+func habitat_creature_count() -> int:
+	return _habitat_catalog.get("habitats", {}).get(_biome_key, []).size()
 
 func current_conditions() -> Dictionary:
 	return {"biome": _biome_key, "weather": _weather, "season": _season, "day_phase": _day_phase}
@@ -83,7 +131,7 @@ func _update_clock_and_weather(force: bool) -> void:
 		_apply_visual_weather()
 	_last_update = Time.get_ticks_msec() / 1000.0
 	if _status_label != null:
-		_status_label.text = "%s  |  %s  |  %s  |  %s" % [String(biome.get("name", "Wildmeadow")).to_upper(), _season.to_upper(), _day_phase.to_upper(), _weather.replace("_", " ").to_upper()]
+		_status_label.text = "%s  |  %s  |  %s  |  %s  |  %d PUFFLES" % [String(biome.get("name", "Wildmeadow")).to_upper(), _season.to_upper(), _day_phase.to_upper(), _weather.replace("_", " ").to_upper(), habitat_creature_count()]
 
 func _season_for_month(month: int) -> String:
 	if month in [3, 4, 5]:
