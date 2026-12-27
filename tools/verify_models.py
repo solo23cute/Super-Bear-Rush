@@ -58,7 +58,7 @@ def load(path):
 
 def load_b64(path):
     with open(path, "r", encoding="ascii") as stream:
-        return load_bytes(base64.b64decode(stream.read(), validate=True))
+        return load_bytes(base64.b64decode(stream.read().strip(), validate=True))
 
 
 def position_accessor(gltf):
