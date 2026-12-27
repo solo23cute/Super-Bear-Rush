@@ -6,7 +6,7 @@
     "companion_entries": 160,
     "companion_families": 1
   },
-  "description": "Habitat eligibility index for the existing Super Bear Rush Beardex and Companion Puffle chapter. Every existing roster entry is retained once; habitat assignments are based on family domain and elemental family hints. This is an encounter registry, not proof that all models or spawn points are already present in the live world. Explicit insect-family and cyber/pixel-family habitat affinities ensure Bug and Steel biomes have eligible families.",
+  "description": "Provisional habitat eligibility index for the existing Super Bear Rush Beardex and Companion Puffle chapter only. This is NOT the complete SpriteHollow roster. Full SpriteHollow scope is documented in assets/spritehollow_master_catalog.json, including 9,000 procedural Puffles, 300 families, additional independent catalogues and millionfold procedural worlds/bloodlines. Do not treat this subset's record count as the complete collection.",
   "family_habitats": {
     "classic": [
       "normal",
