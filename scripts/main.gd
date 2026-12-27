@@ -142,13 +142,57 @@ func _ready() -> void:
 	camera.fov = 55.0
 	add_child(camera)
 	camera.current = true
+	_load_progress()
 	_build_hud()
+	_update_hud()
 	if _smoke_mode:
 		_run_smoke()
 	elif _capture_mode:
 		_run_capture()
 	else:
 		_snap_camera(1.0)
+
+## Persistent single-player progression. Smoke/capture runs are isolated
+## and never read or overwrite the player's real save.
+const SAVE_PATH := "user://super_bear_rush_save.cfg"
+
+func _load_progress() -> void:
+	if _smoke_mode or _capture_mode:
+		return
+	var cfg := ConfigFile.new()
+	if cfg.load(SAVE_PATH) != OK:
+		return
+	coins = int(cfg.get_value("progress", "coins", 0))
+	star_coins = int(cfg.get_value("progress", "star_coins", 0))
+	puffles_found = int(cfg.get_value("progress", "puffles_found", 0))
+	cleared = bool(cfg.get_value("progress", "cleared", false))
+	_travels = int(cfg.get_value("progress", "travels", 0))
+	var caught: Array = cfg.get_value("collection", "caught_ids", [])
+	var seen: Array = cfg.get_value("collection", "seen_ids", [])
+	for id in caught:
+		_caught_ids[String(id)] = true
+	for id in seen:
+		_seen_ids[String(id)] = true
+	caught_count = _caught_ids.size()
+	var spots: Array = cfg.get_value("collection", "extracted_spots", [])
+	for spot in spots:
+		_extracted_spots[String(spot)] = true
+
+func _save_progress() -> void:
+	if _smoke_mode or _capture_mode:
+		return
+	var cfg := ConfigFile.new()
+	cfg.set_value("progress", "coins", coins)
+	cfg.set_value("progress", "star_coins", star_coins)
+	cfg.set_value("progress", "puffles_found", puffles_found)
+	cfg.set_value("progress", "cleared", cleared)
+	cfg.set_value("progress", "travels", _travels)
+	cfg.set_value("collection", "caught_ids", _caught_ids.keys())
+	cfg.set_value("collection", "seen_ids", _seen_ids.keys())
+	cfg.set_value("collection", "extracted_spots", _extracted_spots.keys())
+	var err := cfg.save(SAVE_PATH)
+	if err != OK:
+		push_warning("Could not save Super Bear Rush progress (error %d)." % err)
 
 ## The Beardex data: EVERY SpriteHollow puffle family, carried
 ## over from Solo's own collections as ported into Puffle Rush
@@ -470,15 +514,10 @@ func _build_hud() -> void:
 func _on_pickup(kind: String) -> void:
 	if kind == "coin" or kind == "stomp":
 		coins += 1
-		# raising: gathering coins with a companion buddy alongside
-		# slowly raises that companion's bond (see BOND note above)
-		if is_companion(buddy_type):
-			_coin_bond_count += 1
-			if _coin_bond_count >= 20:
-				_coin_bond_count = 0
-				_grant_buddy_bond(1)
+		_save_progress()
 	elif kind.begins_with("star"):
 		star_coins += 1
+		_save_progress()
 	elif kind.begins_with("puffle"):
 		# ROUND 6: a found hidden puffle is the bonus — and grabbing it
 		# grants its colour's power on the spot, like the blocks do
@@ -505,8 +544,7 @@ func _update_hud() -> void:
 func _on_flag() -> void:
 	cleared = true
 	_clear_label.visible = true
-	if is_companion(buddy_type):
-		_grant_buddy_bond(2) # finishing the course together raises the bond
+	_save_progress()
 
 # ------------------------------------------------- COMPANION PUFFLES: extraction, bond, glitch
 func companion_individuals(dex_id: String) -> Array:
@@ -526,6 +564,7 @@ func _on_companion_extracted(dex_id: String, spot: String) -> void:
 	# same found/total, once per hiding spot — never required
 	if not _extracted_spots.has(spot):
 		_extracted_spots[spot] = true
+	_save_progress()
 		puffles_found += 1
 		_update_hud()
 	var e := dex_entry(dex_id)
@@ -640,6 +679,7 @@ func _on_boss_defeated() -> void:
 
 func _on_portal_traveled() -> void:
 	_travels += 1
+	_save_progress()
 	# The proof's stand-in for the full world hop: a named arrival
 	# moment for the NEXT SpriteHollow world, then the bear is
 	# returned to the course start.
