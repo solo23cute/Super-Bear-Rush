@@ -9,7 +9,7 @@ The current project is explicitly a proof slice, not a finished full game. It al
 - Coins, three Star Coins, power blocks and four power effects, tuck-and-roll combat, swimming, health, enemies and a boss encounter.
 - A Beardex data layer for 591 base entries in 96 families plus a 160-entry companion chapter; wild Puffles can be seen/caught or companion Puffles extracted.
 - Companion bonding/mastering and a SpriteHollow-skill-inspired battle buddy layer.
-- A title/loading flow and a Super Bear Rush-specific pause overlay are being developed in the current feature branch.
+- A title/loading flow and a Super Bear Rush-specific pause overlay are in the current feature branch. The first XP/profile save foundation, Bear Den Plinko and once-per-day Lucky Drop are also implemented in that branch.
 
 Known proof limitations must not be mistaken for finished content: the current portal returns to the meadow rather than loading a separate world; there is only one playable course slice; the collection and companion state is not yet a complete cross-session save; the proof does not yet contain the full requested world/level catalogue or all minigames.
 
@@ -52,7 +52,9 @@ Port the *gameplay families and content breadth* while keeping Super Bear Rush's
 
 ### Phase A — safe playable foundation
 - Finish title/loading and pause flow; add resume/restart/return-to-title/settings navigation.
-- Add save schema/versioning and persistent profile, XP, level, currencies, discoveries, collected stars, caught/extracted Puffles and unlocks.
+- [x] Add first versioned local profile save for XP, level, coins, Star Coins, Puffle seen/caught state, companion individuals, mastery and extraction spots.
+- [ ] Extend the profile with full stage/world unlocks, egg inventory/hatch state, settings, achievements and migration tests.
+- [ ] Add XP/profile automated round-trip and level-threshold tests.
 - Add tests for pause/resume, restart, save/load round-trip, XP thresholds, and duplicate collection behavior.
 
 ### Phase B — collection and rewards
