@@ -19,7 +19,7 @@
       "source_path": "app/src/main/assets/models/blue_puffle.glb",
       "source_blob_sha": "9df6b75923d8ab40dc7b4e3e9ed00e38c23afb80",
       "size_bytes": 2477828,
-      "target_path": "res://assets/puffles/models/blue_puffle.glb",
+      "target_path": "res://assets/companions/candy_rush/blue_puffle.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/blue_puffle.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -32,7 +32,7 @@
       "source_path": "app/src/main/assets/models/blue_puffle2.glb",
       "source_blob_sha": "7988adc5eb3aa4cadc118f18f16e9ad0c1e0ee5c",
       "size_bytes": 2477828,
-      "target_path": "res://assets/puffles/models/blue_puffle2.glb",
+      "target_path": "res://assets/companions/candy_rush/blue_puffle2.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -43,7 +43,7 @@
       "source_path": "app/src/main/assets/models/blue_puffle_pr.glb",
       "source_blob_sha": "2ef17e35d24abfde713f55033c8f6df49f46229c",
       "size_bytes": 1470076,
-      "target_path": "res://assets/puffles/models/blue_puffle_pr.glb",
+      "target_path": "res://assets/companions/candy_rush/blue_puffle_pr.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/blue_puffle_pr.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -56,7 +56,7 @@
       "source_path": "app/src/main/assets/models/bunny.glb",
       "source_blob_sha": "dd6d4bcb319a1158ce5941fe7adc87dcca4c38a9",
       "size_bytes": 496476,
-      "target_path": "res://assets/puffles/models/bunny.glb",
+      "target_path": "res://assets/companions/candy_rush/bunny.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -67,7 +67,7 @@
       "source_path": "app/src/main/assets/models/crystal_creature.glb",
       "source_blob_sha": "41150118f2454e151e9b94b22b0ffad8e166d0aa",
       "size_bytes": 2850528,
-      "target_path": "res://assets/puffles/models/crystal_creature.glb",
+      "target_path": "res://assets/companions/candy_rush/crystal_creature.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/crystal_creature.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -80,7 +80,7 @@
       "source_path": "app/src/main/assets/models/crystal_creature2.glb",
       "source_blob_sha": "d49f664c94c7635f57ff15ece30b76900c2e8526",
       "size_bytes": 2850476,
-      "target_path": "res://assets/puffles/models/crystal_creature2.glb",
+      "target_path": "res://assets/companions/candy_rush/crystal_creature2.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/crystal_creature2.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -93,7 +93,7 @@
       "source_path": "app/src/main/assets/models/cute_penguin.glb",
       "source_blob_sha": "c24b56f58b3feea53fc7657e48f884b63346cdf2",
       "size_bytes": 2276372,
-      "target_path": "res://assets/puffles/models/cute_penguin.glb",
+      "target_path": "res://assets/companions/candy_rush/cute_penguin.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/cute_penguin.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -106,7 +106,7 @@
       "source_path": "app/src/main/assets/models/donut_sphere.glb",
       "source_blob_sha": "62b263807aec6988118d55398711020a5298a7fa",
       "size_bytes": 1080784,
-      "target_path": "res://assets/puffles/models/donut_sphere.glb",
+      "target_path": "res://assets/companions/candy_rush/donut_sphere.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/donut_sphere.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -119,7 +119,7 @@
       "source_path": "app/src/main/assets/models/donut_sphere2.glb",
       "source_blob_sha": "acfd5b9e6bef37fd35d62b8dd0ad60bc1353114c",
       "size_bytes": 2749604,
-      "target_path": "res://assets/puffles/models/donut_sphere2.glb",
+      "target_path": "res://assets/companions/candy_rush/donut_sphere2.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/donut_sphere2.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -132,7 +132,7 @@
       "source_path": "app/src/main/assets/models/fluffy_creature.glb",
       "source_blob_sha": "8ffa4dd40ce5cb3949aa6b366efab40fc30c61a7",
       "size_bytes": 1080688,
-      "target_path": "res://assets/puffles/models/fluffy_creature.glb",
+      "target_path": "res://assets/companions/candy_rush/fluffy_creature.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/fluffy_creature.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -145,7 +145,7 @@
       "source_path": "app/src/main/assets/models/fluffy_creature2.glb",
       "source_blob_sha": "1f0bb4e787c75c7be05d8ca94485adc953785a25",
       "size_bytes": 2792612,
-      "target_path": "res://assets/puffles/models/fluffy_creature2.glb",
+      "target_path": "res://assets/companions/candy_rush/fluffy_creature2.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/fluffy_creature2.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -158,7 +158,7 @@
       "source_path": "app/src/main/assets/models/fluffy_creature3.glb",
       "source_blob_sha": "a81940c29de6a0bd5f8cd348981f886345ea1320",
       "size_bytes": 3053756,
-      "target_path": "res://assets/puffles/models/fluffy_creature3.glb",
+      "target_path": "res://assets/companions/candy_rush/fluffy_creature3.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -169,7 +169,7 @@
       "source_path": "app/src/main/assets/models/fluffy_creature_pr.glb",
       "source_blob_sha": "03ed3e265c0c06725b04c4c4bd1490368d063a43",
       "size_bytes": 1683356,
-      "target_path": "res://assets/puffles/models/fluffy_creature_pr.glb",
+      "target_path": "res://assets/companions/candy_rush/fluffy_creature_pr.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -180,7 +180,7 @@
       "source_path": "app/src/main/assets/models/galaxy_ram.glb",
       "source_blob_sha": "6f9dcdd98a4fe989cce18fb89cf219606b8555ed",
       "size_bytes": 2879108,
-      "target_path": "res://assets/puffles/models/galaxy_ram.glb",
+      "target_path": "res://assets/companions/candy_rush/galaxy_ram.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -191,7 +191,7 @@
       "source_path": "app/src/main/assets/models/galaxy_ram2.glb",
       "source_blob_sha": "353f994e3c623977c0e43fbf25756b1e85ef5ffb",
       "size_bytes": 2879108,
-      "target_path": "res://assets/puffles/models/galaxy_ram2.glb",
+      "target_path": "res://assets/companions/candy_rush/galaxy_ram2.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -202,7 +202,7 @@
       "source_path": "app/src/main/assets/models/penguin.glb",
       "source_blob_sha": "d4c367cc7b9975b99c0adbd0680849c5009d1148",
       "size_bytes": 2276372,
-      "target_path": "res://assets/puffles/models/penguin.glb",
+      "target_path": "res://assets/companions/candy_rush/penguin.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -213,7 +213,7 @@
       "source_path": "app/src/main/assets/models/penguin2.glb",
       "source_blob_sha": "5b007196547668f213943b164b39e9e434cf71e6",
       "size_bytes": 2169140,
-      "target_path": "res://assets/puffles/models/penguin2.glb",
+      "target_path": "res://assets/companions/candy_rush/penguin2.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -224,7 +224,7 @@
       "source_path": "app/src/main/assets/models/pink_fluffy.glb",
       "source_blob_sha": "de775b76d68b16549a23de1f73747e78eff0cf90",
       "size_bytes": 3053756,
-      "target_path": "res://assets/puffles/models/pink_fluffy.glb",
+      "target_path": "res://assets/companions/candy_rush/pink_fluffy.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -235,7 +235,7 @@
       "source_path": "app/src/main/assets/models/pr_crystal_creature.glb",
       "source_blob_sha": "a03f2606162ba6c7847dd2b9b50df5956e9b4d1e",
       "size_bytes": 1724408,
-      "target_path": "res://assets/puffles/models/pr_crystal_creature.glb",
+      "target_path": "res://assets/companions/candy_rush/pr_crystal_creature.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -246,7 +246,7 @@
       "source_path": "app/src/main/assets/models/pr_galaxy_ram.glb",
       "source_blob_sha": "b3dad09a43091b765eea6cbefdd517f3c250e025",
       "size_bytes": 1919356,
-      "target_path": "res://assets/puffles/models/pr_galaxy_ram.glb",
+      "target_path": "res://assets/companions/candy_rush/pr_galaxy_ram.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -257,7 +257,7 @@
       "source_path": "app/src/main/assets/models/pr_penguin.glb",
       "source_blob_sha": "2294629edc902b8ca86909cae64725bff24f43fa",
       "size_bytes": 1495868,
-      "target_path": "res://assets/puffles/models/pr_penguin.glb",
+      "target_path": "res://assets/companions/candy_rush/pr_penguin.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -268,7 +268,7 @@
       "source_path": "app/src/main/assets/models/puffle.glb",
       "source_blob_sha": "012dfa33713a3b30cd8a721fcd5727a899fbea46",
       "size_bytes": 50212,
-      "target_path": "res://assets/puffles/models/puffle.glb",
+      "target_path": "res://assets/companions/candy_rush/puffle.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/puffle.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -282,7 +282,7 @@
       "source_path": "app/src/main/assets/models/puffle2.glb",
       "source_blob_sha": "70f43220b50bc54a99f2b6780304dfd1759e73d3",
       "size_bytes": 50220,
-      "target_path": "res://assets/puffles/models/puffle2.glb",
+      "target_path": "res://assets/companions/candy_rush/puffle2.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/puffle2.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -296,7 +296,7 @@
       "source_path": "app/src/main/assets/models/puffle_copy.glb",
       "source_blob_sha": "b8b173bb3b33b23efdf5df4911de3b12abb5837e",
       "size_bytes": 38244,
-      "target_path": "res://assets/puffles/models/puffle_copy.glb",
+      "target_path": "res://assets/companions/candy_rush/puffle_copy.glb.b64",
       "also_in_puffle_rush_path": null,
       "puffle_rush_shared_copy": false,
       "also_in_puffle_rush_paths": []
@@ -307,7 +307,7 @@
       "source_path": "app/src/main/assets/models/puffle_new.glb",
       "source_blob_sha": "e25125d7a5bb27460cfddc4548c6f52c23323fca",
       "size_bytes": 87668,
-      "target_path": "res://assets/puffles/models/puffle_new.glb",
+      "target_path": "res://assets/companions/candy_rush/puffle_new.glb.b64",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/puffle_new.glb",
       "puffle_rush_shared_copy": true,
       "also_in_puffle_rush_paths": [
@@ -3932,7 +3932,7 @@
   },
   "model_runtime": {
     "loader": "scripts/puffle_model_factory.gd",
-    "resource_base": "res://assets/puffles/models/",
+    "resource_base": "res://assets/companions/candy_rush/",
     "status": "awaiting_binary_asset_sync",
     "fallback": "Puffle Rush-inspired Godot procedural sprite model"
   },
