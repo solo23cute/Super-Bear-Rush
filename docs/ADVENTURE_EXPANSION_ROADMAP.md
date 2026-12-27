@@ -1,0 +1,82 @@
+# Super Bear Rush — Adventure Expansion Roadmap
+
+**Product rule:** one single-player 3D bear adventure. This is a port of the user's own game systems and content into Godot, not a wholesale merge of incompatible Android, Three.js, and web runtimes. Source games and repositories remain intact.
+
+## Current foundation (verified in this repository)
+
+The current project is explicitly a proof slice, not a finished full game. It already contains:
+- One 3D bear, a start plaza, one connected course, checkpoints, a bridge, tunnel, enemy flats, a walkable hill, a secret ledge, and an enterable Bear Den Keep.
+- Coins, three Star Coins, power blocks and four power effects, tuck-and-roll combat, swimming, health, enemies and a boss encounter.
+- A Beardex data layer for 591 base entries in 96 families plus a 160-entry companion chapter; wild Puffles can be seen/caught or companion Puffles extracted.
+- Companion bonding/mastering and a SpriteHollow-skill-inspired battle buddy layer.
+- A title/loading flow and a Super Bear Rush-specific pause overlay are being developed in the current feature branch.
+
+Known proof limitations must not be mistaken for finished content: the current portal returns to the meadow rather than loading a separate world; there is only one playable course slice; the collection and companion state is not yet a complete cross-session save; the proof does not yet contain the full requested world/level catalogue or all minigames.
+
+## Source-game feature families to port
+
+### SpriteHollow
+Port the *systems and owned content* as native Godot features:
+- Puffle/species roster, rarity tiers, elemental variants, evolution lines, species/variant collection and discovery.
+- Puffle homes/den customization, decorations and furniture progression.
+- Biome exploration with weather, day/night, transitions and distinct home/world presentation.
+- Companion animations, expressions, abilities, collection completion and achievements.
+
+Reference material in the source repo: `assets/lumi/art/` briefs, especially `puffle-collection-brief.md`, `animal-puffle-reference.md`, `puffle-elemental-brief.md`, `evolution-prompt-pack.md`, `world-biome-atlas.md`, and `home-ui-wireframes.md`.
+
+### Puffle Rush 2
+Port the *play patterns and progression concepts* into the 3D exploration game:
+- Runner challenge courses, jump/double-jump where appropriate, slide/dive, board/trail cosmetics and special Puffle moves.
+- Puffle and variant galleries, 26 trails, biome gallery, achievements with tiers, player profile stats, completion milestones and reward payouts.
+- Plinko as an in-world arcade activity; daily gift and seasonal rewards; Puffle/board/trail shop and equip flow.
+- Boss encounters and biome-specific course generation.
+
+### Candy Rush
+Port the *gameplay families and content breadth* while keeping Super Bear Rush's camera, movement and art direction:
+- Candy-themed worlds, stage themes, obstacles, ramps, launch pads, bouncy surfaces, night stages, picture/design worlds and stage-to-stage progression.
+- The source README currently documents 113 themed worlds and 707 stages, 14 power-ups, Plinko, Daily Lucky Drop, Speed Rush, character lab/model import, custom trails and pet companions. This is a source inventory, not a claim that these are already present in Super Bear Rush.
+- Bring over the candy level environments and gameplay patterns as playable 3D regions, not as banners or menu thumbnails.
+
+## New Super Bear Rush systems requested
+
+1. **Pause and in-game navigation:** resume, restart, return to title, Bear Dex/collection, world map, settings, audio controls, save status and accessibility.
+2. **XP and player progression:** award XP for exploration, collectibles, secrets, Puffle discoveries, mini-games, bosses and stage clears; level thresholds, unlock rewards and persistent profile.
+3. **Hatching:** discover/find eggs, take them to a den/nest, hatch with a clear animation, reveal a Puffle with weighted rarity, then add that individual to the collection. Duplicate handling must grant a useful alternative (bond/variant progress), not erase a find.
+4. **Collection and care:** species, variants, elemental forms, evolution, individual bond, companion skills, den display, favourites and completion rewards.
+5. **Mini-games:** Plinko, Daily Lucky Drop, time-trial/speed rush, obstacle trials, collection challenges and source-game mini-game variants. Each must be playable, reward XP/currency/items, and save results.
+6. **World exploration:** a connected hub and multiple explorable regions, enterable houses/shops/den spaces, NPC interactions, caves, rooftops, lakes, landmarks and secret rooms.
+7. **Secrets:** hidden Star Coins/stars, eggs, Puffles, treasure, shortcut routes, breakable/hidden entrances, multi-stage puzzles and secret pathways. Place clues and alternate routes so secrets are discoverable rather than random.
+8. **Stages and bosses:** a much larger Candy Rush-weighted stage catalogue plus Puffle Rush stages, themed boss arenas, boss patterns, unlock requirements and meaningful rewards.
+
+## Delivery order
+
+### Phase A — safe playable foundation
+- Finish title/loading and pause flow; add resume/restart/return-to-title/settings navigation.
+- Add save schema/versioning and persistent profile, XP, level, currencies, discoveries, collected stars, caught/extracted Puffles and unlocks.
+- Add tests for pause/resume, restart, save/load round-trip, XP thresholds, and duplicate collection behavior.
+
+### Phase B — collection and rewards
+- Complete egg discovery/hatching, collection pages, variants/evolution, companion abilities and den display.
+- Add Plinko and Lucky Drop as independent, testable activities with deterministic reward tests and daily-claim protection.
+
+### Phase C — explorable world
+- Replace the proof's single-course-only portal stand-in with actual world/region travel.
+- Add multiple enterable houses, dens, shops, caves, secrets, collectibles, environmental clues and persistent world completion.
+- Add Puffle Rush exploration and runner challenges as activities inside the world.
+
+### Phase D — Candy Rush stage library and bosses
+- Inventory all source stages/assets and map each stage to a playable 3D environment and gameplay pattern.
+- Candy Rush contributes the larger share of the stage catalogue; Puffle Rush contributes its own stage families.
+- Port boss encounters, difficulty ramps, power-ups, rewards and replay progression.
+
+### Phase E — polish and release validation
+- Mobile-first controls/HUD, pause/settings/audio/accessibility, performance, asset budgets, save migration, controller support and physical-device testing.
+- Build a signed Android package only after CI, asset validation, save migration tests and physical-device checks pass.
+
+## Non-negotiable boundaries
+- Single-player only; do not add multiplayer or online PvP.
+- Keep Super Bear Run (the separate 2D project) and all source-game repositories untouched.
+- Preserve original assets and histories. Copy/convert assets into Super Bear Rush only with provenance and checksums; do not delete source files.
+- Do not list internal source repositories as consumer apps.
+- Do not claim a feature, stage, world, hatch mechanic, save migration, test, or release is complete until its implementation and evidence exist.
+- Prefer original Super Bear Rush presentation and controls; source games contribute mechanics/content, not a pasted UI skin or incompatible runtime.
