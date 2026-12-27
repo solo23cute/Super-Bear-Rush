@@ -130,6 +130,13 @@ panels, warm wood/gold edging and scarf-red accents. Use the on-screen
 Beardex/collection, world map and restart. The scene tree pauses during the
 menu, while the pause controls remain interactive.
 
+The pause menu also opens two first-pass arcade activities: **Bear Den Plinko**
+(drop a paw-coin through the peg board for a coin payout and XP) and **Daily
+Lucky Drop** (choose one of three capsules once per calendar day). XP is
+awarded for collected coins, Star Coins, discoveries, catches, companion
+extractions, boss defeats and course completion. A versioned local profile
+stores the XP/level, currencies and current collection discoveries.
+
 The broader requested systems (XP/profile persistence, egg hatching, source
 mini-games, full world exploration, houses, secrets and the expanded stage
 and boss catalogue) are tracked in
