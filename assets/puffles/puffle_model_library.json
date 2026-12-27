@@ -59,7 +59,7 @@
       "path": "res://assets/puffles/models/galaxy_ram.glb",
       "kind": "Galaxy ram Puffle",
       "candy": "app/src/main/assets/models/galaxy_ram.glb",
-      "puffle": "Puffle Rush uses same model family in its source art pipeline"
+      "puffle": "Not present as a GLB in the Puffle Rush public asset tree; this variant is imported from Candy Rush only."
     },
     "donut_sphere.glb": {
       "path": "res://assets/puffles/models/donut_sphere.glb",
