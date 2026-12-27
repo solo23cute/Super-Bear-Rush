@@ -13,6 +13,7 @@ var course: Node3D
 var camera: Camera3D
 var coins := 0
 var star_coins := 0
+var eggs_collected := 0
 var puffles_found := 0
 var cleared := false
 
@@ -849,6 +850,11 @@ func _pause_game() -> void:
 	lucky.add_theme_font_size_override("font_size", 18)
 	lucky.pressed.connect(_open_lucky_drop)
 	stack.add_child(lucky)
+	var hatchery := _make_menu_button("PUFFLE EGG HATCHERY")
+	hatchery.custom_minimum_size = Vector2(300, 48)
+	hatchery.add_theme_font_size_override("font_size", 18)
+	hatchery.pressed.connect(_open_hatchery)
+	stack.add_child(hatchery)
 	var settings := _make_menu_button("GAME SETTINGS")
 	settings.custom_minimum_size = Vector2(260, 44)
 	settings.add_theme_font_size_override("font_size", 17)
@@ -906,6 +912,96 @@ func _close_minigame() -> void:
 	if is_instance_valid(_minigame_layer):
 		_minigame_layer.queue_free()
 	_minigame_layer = null
+
+
+
+func _open_hatchery() -> void:
+	var stack := _make_minigame_shell("THE PUFFLE HATCHERY")
+	var count := Label.new()
+	count.text = "EGGS WAITING TO HATCH: %d" % eggs_collected
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	count.add_theme_font_size_override("font_size", 22)
+	count.add_theme_color_override("font_color", Color(0.96, 0.91, 0.78))
+	stack.add_child(count)
+	var egg := Label.new()
+	egg.text = "🥚"
+	egg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	egg.add_theme_font_size_override("font_size", 76)
+	stack.add_child(egg)
+	var result := Label.new()
+	result.text = "Find mystery eggs in houses, caves and hidden corners. Bring them here to hatch a new companion."
+	result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	result.add_theme_font_size_override("font_size", 18)
+	result.add_theme_color_override("font_color", Color(0.90, 0.94, 0.84))
+	stack.add_child(result)
+	var hatch := _make_menu_button("HATCH ONE EGG")
+	hatch.custom_minimum_size = Vector2(280, 54)
+	hatch.disabled = eggs_collected <= 0
+	hatch.pressed.connect(func(): _hatch_puffle_egg(count, egg, result, hatch))
+	stack.add_child(hatch)
+	var close := _make_menu_button("BACK TO PAUSE MENU")
+	close.custom_minimum_size = Vector2(270, 48)
+	close.pressed.connect(_close_minigame)
+	stack.add_child(close)
+
+func _hatch_puffle_egg(count: Label, egg: Label, result: Label, hatch: Button) -> void:
+	if eggs_collected <= 0 or hatch.disabled:
+		return
+	var candidates: Array = []
+	for entry in companion_entries():
+		if not _caught_ids.has(String(entry["id"])):
+			var tier := String(entry.get("tier", ""))
+			var weight := 1
+			match tier:
+				"Everyday friend": weight = 12
+				"Sweet & silly": weight = 10
+				"Treasure": weight = 7
+				"Precious": weight = 4
+				"Cosmic": weight = 3
+				"Shiny card energy": weight = 2
+				"Seasonal (winter events)": weight = 2
+				"Ultra-rare showpiece": weight = 1
+			for n in range(weight):
+				candidates.append(entry)
+	if candidates.is_empty():
+		for entry in companion_entries():
+			candidates.append(entry)
+	if candidates.is_empty():
+		result.text = "THE HATCHERY HAS NO COMPANION DATA TO HATCH YET."
+		return
+	eggs_collected -= 1
+	hatch.disabled = true
+	count.text = "EGGS WAITING TO HATCH: %d" % eggs_collected
+	result.text = "A LITTLE COMPANION IS WAKING UP..."
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	for i in range(8):
+		egg.rotation = deg_to_rad(12.0 if i % 2 == 0 else -12.0)
+		egg.scale = Vector2.ONE * (1.0 + (0.08 if i % 2 == 0 else 0.0))
+		await get_tree().create_timer(0.14, true).timeout
+	egg.rotation = 0.0
+	egg.scale = Vector2.ONE
+	var entry: Dictionary = candidates[rng.randi_range(0, candidates.size() - 1)]
+	var dex_id := String(entry["id"])
+	var duplicate := _caught_ids.has(dex_id)
+	_companions.append({"dex": dex_id, "bond": 0, "mastered": false})
+	_caught_ids[dex_id] = true
+	_seen_ids[dex_id] = true
+	caught_count = _caught_ids.size()
+	puffles_found += 1
+	_grant_xp(60, "Puffle egg hatched")
+	_update_hud()
+	_save_profile()
+	result.text = "IT'S %s!\n%s finish · %s\n%s" % [
+		String(entry.get("name", "A NEW PUFFLE")).to_upper(),
+		String(entry.get("finish", "Classic")),
+		String(entry.get("skill", "A new companion skill")),
+		"A new individual joined your collection!" if duplicate else "A new Beardex discovery was recorded!"]
+	_show_msg("A NEW COMPANION HATCHED!")
+	if _dex_panel != null and _dex_panel.visible:
+		_refresh_dex()
+	hatch.disabled = eggs_collected <= 0
 
 
 func _open_settings() -> void:
@@ -1259,6 +1355,7 @@ func _load_profile() -> void:
 	player_level = maxi(1, int(data.get("player_level", 1)))
 	coins = maxi(0, int(data.get("coins", 0)))
 	star_coins = maxi(0, int(data.get("star_coins", 0)))
+	eggs_collected = maxi(0, int(data.get("eggs_collected", 0)))
 	puffles_found = maxi(0, int(data.get("puffles_found", 0)))
 	for id in data.get("seen_ids", []):
 		_seen_ids[String(id)] = true
@@ -1281,6 +1378,7 @@ func _save_profile() -> void:
 		"experience_points": experience_points,
 		"coins": coins,
 		"star_coins": star_coins,
+		"eggs_collected": eggs_collected,
 		"puffles_found": puffles_found,
 		"seen_ids": _seen_ids.keys(),
 		"caught_ids": _caught_ids.keys(),
@@ -1329,6 +1427,10 @@ func _on_item_collected(kind: String) -> void:
 		"crystal_candy":
 			player.call("apply_power", "crystal")
 			_show_msg("CRYSTAL CANDY!  SHIELD RESTORED")
+		"puffle_egg":
+			eggs_collected += 1
+			_grant_xp(20, "mystery Puffle egg found")
+			_show_msg("MYSTERY PUFFLE EGG FOUND! VISIT THE HATCHERY")
 
 func _on_puffle_caught(type_id: String) -> void:
 	if _caught_ids.has(type_id):
