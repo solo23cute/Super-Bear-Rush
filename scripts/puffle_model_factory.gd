@@ -18,7 +18,7 @@ func _init() -> void:
 		_family_assignments = _registry.get("family_assignments", [])
 
 func build_for_species(species_id: int, family_id: int = -1, rarity: String = "common") -> Node3D:
-	var safe_id := clampi(species_id, 1, 9000)
+	var safe_id := clampi(species_id, 1, 1000000)
 	var resolved_family := family_id if family_id > 0 else ((safe_id - 1) % 300) + 1
 	if resolved_family > _family_assignments.size():
 		resolved_family = ((resolved_family - 1) % 300) + 1
