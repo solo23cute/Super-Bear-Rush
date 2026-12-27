@@ -15,6 +15,11 @@ var _encounter_rng := RandomNumberGenerator.new()
 var _world_environment: WorldEnvironment
 var _sun: DirectionalLight3D
 var _status_label: Label
+var _weather_particles: GPUParticles3D
+var _weather_particle_material: ParticleProcessMaterial
+var _weather_particle_mesh: QuadMesh
+var _weather_particle_surface: StandardMaterial3D
+var _player_node: Node3D
 var _biome_key := "normal"
 var _weather := "clear"
 var _season := "spring"
@@ -44,12 +49,45 @@ func _ready() -> void:
 		elif child is DirectionalLight3D:
 			_sun = child
 	_build_status()
+	_build_weather_particles()
 	_update_clock_and_weather(true)
 
 func _process(_delta: float) -> void:
+	if _player_node == null or not is_instance_valid(_player_node):
+		_player_node = get_tree().get_first_node_in_group("player") as Node3D
+	if _player_node != null and _weather_particles != null:
+		_weather_particles.global_position = _player_node.global_position + Vector3(0, 7.0, 0)
 	var now := Time.get_ticks_msec() / 1000.0
 	if now - _last_update >= UPDATE_INTERVAL:
 		_update_clock_and_weather(false)
+
+func _build_weather_particles() -> void:
+	_weather_particles = GPUParticles3D.new()
+	_weather_particles.name = "LocalWeatherParticles"
+	_weather_particles.amount = 360
+	_weather_particles.lifetime = 1.8
+	_weather_particles.emitting = false
+	_weather_particles.visibility_aabb = AABB(Vector3(-22, -10, -22), Vector3(44, 24, 44))
+	_weather_particle_material = ParticleProcessMaterial.new()
+	_weather_particle_material.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	_weather_particle_material.emission_box_extents = Vector3(18, 8, 18)
+	_weather_particle_material.direction = Vector3(0, -1, 0)
+	_weather_particle_material.spread = 7.0
+	_weather_particle_material.gravity = Vector3(0, -9.8, 0)
+	_weather_particle_material.initial_velocity_min = 7.0
+	_weather_particle_material.initial_velocity_max = 10.0
+	_weather_particle_material.scale_min = 0.75
+	_weather_particle_material.scale_max = 1.25
+	_weather_particles.process_material = _weather_particle_material
+	_weather_particle_mesh = QuadMesh.new()
+	_weather_particle_mesh.size = Vector2(0.035, 0.42)
+	_weather_particle_surface = StandardMaterial3D.new()
+	_weather_particle_surface.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_weather_particle_surface.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_weather_particle_surface.albedo_color = Color(0.72, 0.84, 1.0, 0.72)
+	_weather_particle_mesh.material = _weather_particle_surface
+	_weather_particles.draw_pass_1 = _weather_particle_mesh
+	add_child(_weather_particles)
 
 func set_biome(key: String) -> void:
 	if not _biomes.has(key):
@@ -202,6 +240,37 @@ func _apply_visual_weather() -> void:
 	env.fog_enabled = true
 	env.fog_density = fog
 	env.ambient_light_color = ambient
-	if _sun != null:
+ 	if _sun != null:
 		_sun.light_color = sun_color
 		_sun.light_energy = sun_energy
+	_configure_weather_particles()
+
+func _configure_weather_particles() -> void:
+	if _weather_particles == null:
+		return
+	var is_rain := _weather in ["drizzle", "rain", "downpour", "monsoon_rain", "cold_rain", "warm_rain", "afternoon_storm", "thunderstorm", "lightning", "flash_flood"]
+	var is_snow := _weather in ["snowfall", "blizzard", "sleet", "hail"]
+	var is_ash := _weather in ["ashfall", "duststorm", "spore_haze", "leaf_fall", "petal_rain"]
+	_weather_particles.emitting = is_rain or is_snow or is_ash
+	_weather_particles.amount = 520 if _weather in ["downpour", "monsoon_rain", "blizzard", "duststorm"] else 260
+	if is_snow:
+		_weather_particle_mesh.size = Vector2(0.12, 0.12)
+		_weather_particle_surface.albedo_color = Color(0.91, 0.96, 1.0, 0.9)
+		_weather_particle_material.gravity = Vector3(0, -1.8, 0)
+		_weather_particle_material.initial_velocity_min = 0.8
+		_weather_particle_material.initial_velocity_max = 2.0
+		_weather_particle_material.spread = 28.0
+	elif is_ash:
+		_weather_particle_mesh.size = Vector2(0.09, 0.09)
+		_weather_particle_surface.albedo_color = Color(0.82, 0.65, 0.48, 0.72)
+		_weather_particle_material.gravity = Vector3(0, -2.5, 0)
+		_weather_particle_material.initial_velocity_min = 0.6
+		_weather_particle_material.initial_velocity_max = 2.2
+		_weather_particle_material.spread = 24.0
+	else:
+		_weather_particle_mesh.size = Vector2(0.035, 0.42)
+		_weather_particle_surface.albedo_color = Color(0.72, 0.84, 1.0, 0.72)
+		_weather_particle_material.gravity = Vector3(0, -9.8, 0)
+		_weather_particle_material.initial_velocity_min = 7.0
+		_weather_particle_material.initial_velocity_max = 10.0
+		_weather_particle_material.spread = 7.0
