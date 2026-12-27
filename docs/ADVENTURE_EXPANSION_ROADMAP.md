@@ -106,3 +106,9 @@ The climate catalog is assigned to overworld regions and can be inherited or ove
 - Do not list internal source repositories as consumer apps.
 - Do not claim a feature, stage, world, hatch mechanic, save migration, test, or release is complete until its implementation and evidence exist.
 - Prefer original Super Bear Rush presentation and controls; source games contribute mechanics/content, not a pasted UI skin or incompatible runtime.
+
+## Full SpriteHollow Bestiary Scale (verified 2026-12-27)
+
+The prior 751-entry / 97-family Super Bear Rush registry is only an existing-project subset, not the complete SpriteHollow roster. SpriteHollow's `src/data-puffle-universe.js` explicitly defines 9,000 procedural Sprite Puffle species across 300 families (30 root themes × 10 habitat families). Its separate `src/data-puffle-cosmos.js` defines one million procedural bloodlines, 100 galaxies and 10,000 worlds; these are procedural indices and world data, not one million stored Puffle models. Additional distinct catalogues include 1,035 Freebuff variant rows, a 23-family × 12-tier Puffle Book, 51 Animal Puffle families with 153 evolution stages, 9 Muffle clans / 27 breeds, 41 Ruffle families, mythical/event/guardian rosters, and the explicit cross-catalogue species-family taxonomy. These catalogues overlap and must not be naively added into one total. See `assets/spritehollow_master_catalog.json` for source paths, verified counts and reconciliation rules.
+
+Integration rule: retain source-system + stable source ID, tier, family, stage, variant, event eligibility, habitat and art provenance. Make the 9,000 Puffles addressable by deterministic number; treat millionfold bloodlines/worlds as procedural systems. The previous `assets/beast_habitat_catalog.json` is a provisional habitat map for the existing Super Bear Rush Beardex and companion chapter only; it is not the complete 9,000-species SpriteHollow registry.
