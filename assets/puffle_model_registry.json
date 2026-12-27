@@ -870,7 +870,7 @@
       "root": "Frost",
       "element": "frost",
       "habitat": "Tundra",
-      "model_id": "penguin2",
+      "model_id": "pr_penguin",
       "body_tint": "#8fe4f0",
       "accent_tint": "#dff7ff",
       "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
@@ -2298,7 +2298,7 @@
       "root": "Space",
       "element": "normal",
       "habitat": "Nebula",
-      "model_id": "puffle_new",
+      "model_id": "puffle2",
       "body_tint": "#8ab4ff",
       "accent_tint": "#2b2140",
       "variant_strategy": "deterministic_family_model_palette_rarity_and_hybrid_accessory_from_species_id"
