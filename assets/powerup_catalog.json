@@ -2266,5 +2266,776 @@
       "verified_powerup_count": 19,
       "note": "Exact PowerUpKind enum copied with original durations and UI labels. Source contains 19 active power-up kinds."
     }
+  },
+  "mario_official_reference_index": [
+    {
+      "name": "Bee Mushroom",
+      "effect": "brief flight, cloud/flower traversal and cling",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Big Mushroom",
+      "effect": "giant form and break marked barriers",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Blimp Fruit",
+      "effect": "inflatable buoyant float form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Blue Shell",
+      "effect": "defensive shell dash and water mobility",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Boo Mushroom",
+      "effect": "phase through marked barriers",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Boomerang Flower",
+      "effect": "returning projectile that hits and collects",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Boost Star",
+      "effect": "temporary boost mode",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Bubble Flower",
+      "effect": "bubble projectiles that trap targets and act as bounce points",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Bulb Berry",
+      "effect": "reveal invisible platforms and secret surfaces",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Bullet Bill Mask",
+      "effect": "guided horizontal flight dash",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Buzzy Shell",
+      "effect": "overhead shell protection and block breaking",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Cannon Box",
+      "effect": "charged cannon shots that collect and break targets",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Cape Feather",
+      "effect": "speed-built flight, glide and tail-spin strike",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Carrot",
+      "effect": "floaty bunny jumps and descent control",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Cloud Flower",
+      "effect": "create temporary cloud platforms",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Coin Box",
+      "effect": "earn coins while moving for a limited charge",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Coin Rush Star",
+      "effect": "temporary high-speed coin-rich run",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Dash Pepper",
+      "effect": "very high-speed dash form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Double Cherry",
+      "effect": "temporary echo companion that repeats movement",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Drill Mushroom",
+      "effect": "burrow through tagged soft terrain and ceilings",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Dry Bones Shell",
+      "effect": "shell defense, ground-pound and hazard-surface traversal",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Elephant Fruit",
+      "effect": "heavy dash, trunk sweep and water spray",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Fire Flower",
+      "effect": "fire projectile",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Frog Suit",
+      "effect": "fast multi-directional swimming and stronger jumps",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Giga Bell",
+      "effect": "giant guardian form for boss encounters",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Gold Block",
+      "effect": "coin-generating armor/block",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Gold Flower",
+      "effect": "golden projectile that converts tagged targets into coins",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Goomba Mask",
+      "effect": "disguise to bypass selected patrols",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Goomba's Shoe",
+      "effect": "temporary stomping footwear for hazard traversal",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Green Shell",
+      "effect": "high-speed shell surf and enemy ram",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Hammer",
+      "effect": "temporary hammer swing",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Hammer Suit",
+      "effect": "repeatable hammer projectile and defensive crouch",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Ice Flower",
+      "effect": "ice projectile and freeze effect",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Ice Skate",
+      "effect": "fast controlled ice traversal",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Invincibility Bell",
+      "effect": "invulnerable climbing/cat-like form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Invincibility Leaf",
+      "effect": "glide form with temporary invulnerability",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Invincibility Mushroom",
+      "effect": "level-length defensive aura",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Jet Pot",
+      "effect": "horizontal flight and speed",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Lakitu's Cloud",
+      "effect": "temporary rideable cloud flight",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Light Box",
+      "effect": "reveal hidden objects and repel shadow foes",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Lucky Bell",
+      "effect": "coin-producing falling spin",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Luigi's Cap",
+      "effect": "character-identity/ability swap concept",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Mario's Cap",
+      "effect": "character-identity/ability swap concept",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Master Sword",
+      "effect": "crossover sword, shield, bomb and ranged tool set",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Mega Mushroom",
+      "effect": "giant destructive form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Mega Star",
+      "effect": "temporary giant/invincible star form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Metal Cap",
+      "effect": "heavy armor, underwater walking and hazard resistance",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Mini Mushroom",
+      "effect": "shrink to tiny passages and narrow surfaces",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Mystery Mushroom",
+      "effect": "random cosmetic/ability variant",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "P-Acorn",
+      "effect": "extended flight and repeated midair jumps",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "P-Wing",
+      "effect": "full-stage flight charge",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Pal Pill",
+      "effect": "temporary echo clones that damage nearby enemies",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Penguin Suit",
+      "effect": "belly slide, ice shots and improved swimming",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Power Balloon",
+      "effect": "buoyant float",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Power Flower",
+      "effect": "character-dependent multi-element form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Propeller Box",
+      "effect": "spin launch and controlled descent",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Propeller Mushroom",
+      "effect": "vertical spin launch, slow fall and dive",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Rainbow Star",
+      "effect": "temporary invulnerability and enemy clear",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Red POW Box",
+      "effect": "limited shockwave charges",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Red Star",
+      "effect": "free flight with steering",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Rock Mushroom",
+      "effect": "rolling form that smashes tagged obstacles",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "SMB2 Mushroom",
+      "effect": "lift and throw tagged objects/enemies",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Spin Drill",
+      "effect": "burrow through soft terrain to a connected exit",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Spiny Shell",
+      "effect": "overhead shell defense and block breaking",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Spring Mushroom",
+      "effect": "higher spring-loaded jumps",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Statue Leaf",
+      "effect": "glide plus temporary grounded invulnerable statue",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Acorn",
+      "effect": "glide, midair jump and wall cling",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Superball Flower",
+      "effect": "ricochet projectile that can collect",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Bell",
+      "effect": "wall climb, pounce and claw attacks",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Crown",
+      "effect": "temporary royal air recovery form; no copied character",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Flower Pot",
+      "effect": "rising flower projectile and midair flower-hop",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Hammer",
+      "effect": "break tagged hard blocks and build temporary platforms",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Leaf",
+      "effect": "glide, tail swipe and short powered flight",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Mushroom",
+      "effect": "growth and one-hit buffer",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Pickax",
+      "effect": "break barriers and pull hidden pickups",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Star",
+      "effect": "temporary invulnerability and speed",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Tanooki Suit",
+      "effect": "glide, tail swipe and statue form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Vanish Cap",
+      "effect": "temporary phasing/intangibility",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Viking Helmet",
+      "effect": "heavy ground-pound shockwave and ceiling cling",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Wario's Cap",
+      "effect": "character-identity/ability swap concept",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Weird Mushroom",
+      "effect": "high jump and altered traction",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Wing",
+      "effect": "temporary flight",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Wing Cap",
+      "effect": "flight after launch/jump setup",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Wings",
+      "effect": "temporary flight/air recovery",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Yoshi",
+      "effect": "companion mount with flutter jump and item interactions",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Yoshi's Wings",
+      "effect": "extended flight for one stage",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    }
+  ],
+  "mario_fan_concept_reference_index": [
+    {
+      "name": "Biddybud Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Bimushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Blooper Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Bob-Omb Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Bowser Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Brush Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Bulb Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Burning Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Cheep-Cheep Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Chicken Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Vitamin Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Draglet Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Earth Rock",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Frosty Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Gravity Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Magic Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Vine Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Volt Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "P-Leaf",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Clawshotter Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Cosmic Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Lakitu Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Laser Lens",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Liquid Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Mole Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Octoboo Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Paper Cap",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Poison Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Random Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Shark Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Speed Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Stopwatch Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Blooper Mushroom",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Shadow Mushroom",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Koopa Clown Car",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Super Rock",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Grass Flower",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "FLUDD",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Chicken Suit",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Super Flame",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Time Suit",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Pocket Mushroom",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Pickaxe",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Anti-Goomba Flower",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Cloud Flower custom variant",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Bubble Flower custom port",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Blaster Flower",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Smash Bros. Power-Up",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    }
+  ],
+  "research_notes": {
+    "official_source": "Super Mario Wiki, List of power-ups, checked 2026-12-27. The article indexes power-ups across 2D platformers, 3D platformers, Super Mario Maker styles, and related franchise titles; it also includes Wario/Toadette/Yoshi/crossover entries, so these are treated as inspiration references rather than all being direct Mario transformations.",
+    "official_url": "https://www.mariowiki.com/List_of_power-ups",
+    "fan_sources": [
+      "https://www.youtube.com/watch?v=NQBgfl-OB10",
+      "https://www.youtube.com/watch?v=KIXsfMs0heM",
+      "https://www.reddit.com/r/MarioMaker/comments/1gjn912/",
+      "https://forum.stabyourself.net/viewtopic.php?p=135100"
+    ],
+    "fan_note": "There is no canonical exhaustive list of custom Mario power-ups. Community creations are attributed by creator/source where available and are not represented as official Nintendo content. Use the mechanic idea only; create original bear names, art, models, audio and implementation."
   }
 }
