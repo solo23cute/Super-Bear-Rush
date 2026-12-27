@@ -895,6 +895,7 @@ func _update_companions(delta: float) -> void:
 ## exception — puffle pickups in levels are still pickups, never
 ## follower trails). It runs beside the bear and uses its own
 ## skill on a readable cooldown, all by itself.
+## Compatibility stubs: Puffles never follow the player during a level.
 func _clear_buddy() -> void:
 	if _buddy != null and is_instance_valid(_buddy):
 		_buddy.queue_free()
@@ -903,153 +904,24 @@ func _clear_buddy() -> void:
 	_buddy_skill = ""
 	_buddy_mastered = false
 
-func set_buddy(type_id: String) -> void:
+func set_buddy(_type_id: String) -> void:
 	_clear_buddy()
-	if type_id == "":
-		return
-	for r in ROAMING:
-		if String(r["id"]) == type_id:
-			_buddy = Node3D.new()
-			var bvis := _make_puffle_visual(r["body"], r["tuft"])
-			bvis.position.y = 0.34
-			_buddy.add_child(bvis)
-			_buddy.scale = Vector3(0.92, 0.92, 0.92)
-			var bear := _player()
-			_buddy.position = (bear.global_position + Vector3(1.2, 0, 0.8)) if bear != null else r["home"]
-			add_child(_buddy)
-			_buddy_type = type_id
-			_buddy_skill = String(r["skill"])
-			_buddy_cd = 2.5
-			return
 
 func buddy_type() -> String:
-	return _buddy_type
+	return ""
 
 func buddy_mastered() -> bool:
-	return _buddy != null and is_instance_valid(_buddy) and _buddy_mastered
+	return false
 
-## A Companion Puffle as the battle buddy (DESIGN §6): the chosen
-## companion follows with its own type skill; a MASTERED companion
-## also carries the Mastered Sparkle (bonus coins + glow bursts,
-## an effect layer) and wears its crown of light.
-func set_companion_buddy(dex_id: String, data: Dictionary, mastered: bool) -> void:
+func set_companion_buddy(_dex_id: String, _data: Dictionary, _mastered: bool) -> void:
 	_clear_buddy()
-	_buddy = Node3D.new()
-	var vis := _companion_visual(data, mastered)
-	_buddy.add_child(vis)
-	_buddy.scale = Vector3(0.92, 0.92, 0.92)
-	var bear := _player()
-	_buddy.position = (bear.global_position + Vector3(1.2, 0, 0.8)) if bear != null else Vector3.ZERO
-	add_child(_buddy)
-	_buddy_type = dex_id
-	_buddy_skill = String(data.get("skill_key", "cheer"))
-	_buddy_mastered = mastered
-	_buddy_cd = 2.5
-	_sparkle_cd = 6.0
 
-func _update_buddy(delta: float) -> void:
-	if _buddy == null or not is_instance_valid(_buddy):
-		return
-	var bear := _player()
-	if bear == null:
-		return
-	var yaw := 0.0
-	if bear.has_method("facing_yaw"):
-		yaw = float(bear.call("facing_yaw"))
-	var fwd := Vector3(sin(yaw), 0, cos(yaw))
-	var side := Vector3(fwd.z, 0, -fwd.x)
-	var ground_y := bear.global_position.y
-	var target := bear.global_position - fwd * 0.55 + side * 0.95
-	target.y = ground_y
-	var before := _buddy.global_position
-	_buddy.global_position = before.lerp(target, clampf(delta * 5.5, 0.0, 1.0))
-	var moved := (_buddy.global_position - before).length()
-	_buddy.position.y = ground_y + (absf(sin(_t * 9.0)) * 0.12 if moved > 0.01 else sin(_t * 2.2) * 0.02)
-	_buddy.rotation.y = lerp_angle(_buddy.rotation.y, yaw, delta * 8.0)
-	# ---- Mastered Sparkle (companions): a glow-trail shimmer and,
-	# every little while, a bonus treat coin found along the way ----
-	if _buddy_mastered:
-		_trail_cd -= delta
-		if _trail_cd <= 0.0:
-			_trail_cd = 0.55
-			_burst(_buddy.global_position + Vector3(0, 0.35, 0), Color(1.0, 0.85, 0.3), 1)
-		_sparkle_cd -= delta
-		if _sparkle_cd <= 0.0:
-			_sparkle_cd = 8.0
-			_make_pickup("coin", _buddy.global_position + Vector3(0, 0.75, 0))
-			_burst(_buddy.global_position + Vector3(0, 0.5, 0), Color(1.0, 0.85, 0.3), 7)
-	# ---- the skill, auto-used on its cooldown ----
-	_buddy_cd -= delta
-	if _buddy_cd > 0.0:
-		return
-	match _buddy_skill:
-		"fire", "splash":
-			if _buddy_skill_target():
-				_buddy_cd = 6.0
-			else:
-				_buddy_cd = 1.0
-		"cheer":
-			bear.call("apply_speed_boost", 4.0)
-			_burst(_buddy.global_position + Vector3(0, 0.5, 0), Color(1.0, 0.85, 0.3), 6)
-			_buddy_cd = 9.0
-		"pollen":
-			if int(bear.get("health")) < int(bear.get("max_health")):
-				bear.call("heal", 1)
-				_burst(bear.global_position + Vector3(0, 1.2, 0), Color(0.55, 0.95, 0.5), 7)
-				_buddy_cd = 8.0
-			else:
-				_buddy_cd = 2.0
-		"shield":
-			if String(bear.get("power")) == "":
-				bear.call("apply_power", "crystal")
-				_burst(bear.global_position + Vector3(0, 1.0, 0), Color(0.55, 0.85, 1.0), 7)
-				_buddy_cd = 10.0
-			else:
-				_buddy_cd = 2.0
-		"veil":
-			bear.call("apply_shadow_veil", 3.0)
-			_burst(_buddy.global_position + Vector3(0, 0.5, 0), Color(0.45, 0.4, 0.65), 6)
-			_buddy_cd = 10.0
-		"treasure":
-			_make_pickup("coin", _buddy.global_position + Vector3(0, 0.75, 0))
-			_burst(_buddy.global_position + Vector3(0, 0.3, 0), Color(1.0, 0.72, 0.15), 5)
-			_buddy_cd = 9.0
+func _update_buddy(_delta: float) -> void:
+	_clear_buddy()
 
-## Fire spit / splash against the nearest foe: the boss first when
-## it is close, else a blob enemy near the bear. Returns true when
-## the skill actually fired.
+## No companion combat actions are permitted in single-player levels.
 func _buddy_skill_target() -> bool:
-	var bear := _player()
-	if bear == null:
-		return false
-	var from := _buddy.global_position
-	if not _boss_dead and _boss != null and is_instance_valid(_boss) \
-			and from.distance_to(_boss.global_position) < 9.5:
-		if _buddy_skill == "fire":
-			_skill_shot(from, _boss.global_position + Vector3(0, 1.2, 0), Color(1.0, 0.5, 0.1))
-			damage_boss(1, "buddy")
-		else:
-			_skill_shot(from, _boss.global_position + Vector3(0, 1.2, 0), Color(0.4, 0.75, 1.0))
-			boss_stun(2.5)
-		return true
-	var best: Area3D = null
-	var best_d := 6.5
-	for e in _enemies:
-		if is_instance_valid(e):
-			var d := from.distance_to(e.global_position)
-			if d < best_d:
-				best_d = d
-				best = e
-	if best == null:
-		return false
-	if _buddy_skill == "fire":
-		_skill_shot(from, best.global_position, Color(1.0, 0.5, 0.1))
-		_defeat_enemy(best, true)
-	else:
-		_skill_shot(from, best.global_position, Color(0.4, 0.75, 1.0))
-		best.set_meta("stun_until", _t + 3.0)
-		_burst(best.global_position + Vector3(0, 0.4, 0), Color(0.4, 0.75, 1.0), 6)
-	return true
+	return false
 
 func _skill_shot(from: Vector3, to: Vector3, col: Color) -> void:
 	var s := SBRUtil.sphere(0.13, SBRUtil.mat(col, 0.3, 1.2))
