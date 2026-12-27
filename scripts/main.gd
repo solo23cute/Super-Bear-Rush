@@ -1018,7 +1018,6 @@ func _hatch_puffle_egg(count: Label, egg: Label, result: Label, hatch: Button) -
 	_caught_ids[dex_id] = true
 	_seen_ids[dex_id] = true
 	caught_count = _caught_ids.size()
-	puffles_found += 1
 	_grant_xp(60, "Puffle egg hatched")
 	_update_hud()
 	_save_profile()
