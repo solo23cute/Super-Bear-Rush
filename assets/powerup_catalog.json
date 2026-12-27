@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "title": "Super Bear Rush power-up research and port catalogue",
+  "single_player_only": true,
+  "provenance_note": "Original Super Bear Rush names and implementations. Mario entries describe mechanic inspirations only; do not copy Nintendo names, characters, icons, sounds, models, or artwork. Community/fan concepts are a non-canonical inspiration pool, not an exhaustive licensed-game list.",
+  "existing_bear_powers": [
+    {
+      "id": "bear_berry",
+      "name": "Bear Berry",
+      "source": "Super Bear Rush existing",
+      "effect": "Grow larger; withstand one hit / break light barriers where supported",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "ember_bloom",
+      "name": "Ember Bloom",
+      "source": "Super Bear Rush existing",
+      "effect": "Fire aura and forward fire projectile",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "honey_star",
+      "name": "Honey Star",
+      "source": "Super Bear Rush existing",
+      "effect": "Timed golden glow and invulnerability",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "crystal_guard",
+      "name": "Crystal Guard",
+      "source": "Super Bear Rush existing",
+      "effect": "Absorb a hit with a shield bubble",
+      "status": "implemented_existing"
+    }
+  ],
+  "spritehollow_skills": [
+    {
+      "id": "puffle_cheer",
+      "name": "Companion Cheer",
+      "effect": "Temporary speed boost",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "puffle_splash",
+      "name": "Tidal Splash",
+      "effect": "Stun nearby foes",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "puffle_treasure",
+      "name": "Treasure Sense",
+      "effect": "Reveal or dig up bonus coins",
+      "status": "planned"
+    },
+    {
+      "id": "puffle_veil",
+      "name": "Shadow Veil",
+      "effect": "Temporary protection",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "puffle_shield",
+      "name": "Prism Ward",
+      "effect": "Protective shield",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "puffle_pollen",
+      "name": "Healing Pollen",
+      "effect": "Restore a heart",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "puffle_fire",
+      "name": "Flame Burst",
+      "effect": "Companion fire attack",
+      "status": "planned"
+    }
+  ],
+  "puffle_rush_mechanics": [
+    {
+      "id": "puffle_trail_surge",
+      "name": "Trail Surge",
+      "effect": "Temporary speed and trail effect",
+      "status": "planned"
+    },
+    {
+      "id": "puffle_board_dash",
+      "name": "Board Dash",
+      "effect": "Short controlled burst with board/trail cosmetic",
+      "status": "planned"
+    },
+    {
+      "id": "puffle_bounce",
+      "name": "Puffle Bounce",
+      "effect": "Spring launch from marked bounce surfaces",
+      "status": "planned"
+    },
+    {
+      "id": "puffle_dive",
+      "name": "Puffle Dive",
+      "effect": "Quick low slide/dive through course hazards",
+      "status": "planned"
+    }
+  ],
+  "candy_rush_mechanics": [
+    {
+      "id": "candy_chain",
+      "name": "Candy Chain",
+      "effect": "Chain collectible pickups for score and bonus multiplier",
+      "status": "planned"
+    },
+    {
+      "id": "sugar_rush",
+      "name": "Sugar Rush",
+      "effect": "Temporary acceleration",
+      "status": "planned"
+    },
+    {
+      "id": "gummy_bounce",
+      "name": "Gummy Bounce",
+      "effect": "Enhanced bounce from gummy surfaces",
+      "status": "planned"
+    },
+    {
+      "id": "rainbow_trail",
+      "name": "Rainbow Trail",
+      "effect": "Temporary collectible-attraction trail or score bonus",
+      "status": "planned"
+    },
+    {
+      "id": "candy_magnet",
+      "name": "Candy Magnet",
+      "effect": "Attract nearby candy collectibles",
+      "status": "planned"
+    },
+    {
+      "id": "lollipop_shield",
+      "name": "Lollipop Shield",
+      "effect": "Absorb one obstacle hit",
+      "status": "planned"
+    },
+    {
+      "id": "jelly_float",
+      "name": "Jelly Float",
+      "effect": "Slow fall and controlled glide",
+      "status": "planned"
+    },
+    {
+      "id": "choco_smash",
+      "name": "Choco Smash",
+      "effect": "Ground-pound shockwave",
+      "status": "planned"
+    },
+    {
+      "id": "sour_burst",
+      "name": "Sour Burst",
+      "effect": "Short-range area stun",
+      "status": "planned"
+    },
+    {
+      "id": "mint_phase",
+      "name": "Mint Phase",
+      "effect": "Briefly pass through designated candy gates",
+      "status": "planned"
+    },
+    {
+      "id": "taffy_grapple",
+      "name": "Taffy Grapple",
+      "effect": "Pull toward marked anchor points",
+      "status": "planned"
+    },
+    {
+      "id": "pop_rocket",
+      "name": "Pop Rocket",
+      "effect": "Vertical launch burst",
+      "status": "planned"
+    },
+    {
+      "id": "caramel_shell",
+      "name": "Caramel Shell",
+      "effect": "Curl into a rolling defensive shell",
+      "status": "planned"
+    },
+    {
+      "id": "prism_candy",
+      "name": "Prism Candy",
+      "effect": "Temporary elemental resistance and bonus chain value",
+      "status": "planned"
+    }
+  ],
+  "mario_mechanic_inspirations": [
+    {
+      "id": "mushroom_growth",
+      "inspiration": "Super Mushroom / Mega Mushroom",
+      "bear_name": "Giant Bear Berry",
+      "effect": "Grow, break marked barriers; short giant form",
+      "status": "existing_base_plus_planned_mega"
+    },
+    {
+      "id": "fire_projectile",
+      "inspiration": "Fire Flower",
+      "bear_name": "Ember Bloom",
+      "effect": "Launch fire shots",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "ice_projectile",
+      "inspiration": "Ice Flower / Penguin Suit",
+      "bear_name": "Frostberry",
+      "effect": "Freeze targets and create temporary ice footholds",
+      "status": "planned"
+    },
+    {
+      "id": "tail_glide",
+      "inspiration": "Super Leaf / Tanooki Leaf / Cape Feather",
+      "bear_name": "Cedar Tail",
+      "effect": "Tail swipe, glide and slow descent",
+      "status": "movement_glide_partial"
+    },
+    {
+      "id": "frog_swim",
+      "inspiration": "Frog Suit",
+      "bear_name": "Rivercoat",
+      "effect": "Faster swimming and stronger water control",
+      "status": "planned"
+    },
+    {
+      "id": "hammer_throw",
+      "inspiration": "Hammer Suit / Builder Hammer",
+      "bear_name": "Den Builder Mitts",
+      "effect": "Throw short-range hammer arcs and break marked blocks",
+      "status": "planned"
+    },
+    {
+      "id": "boomerang",
+      "inspiration": "Boomerang Flower",
+      "bear_name": "Returning Acorn",
+      "effect": "Throw returning projectile that hits and collects",
+      "status": "planned"
+    },
+    {
+      "id": "propeller",
+      "inspiration": "Propeller Mushroom / Propeller Box",
+      "bear_name": "Whirligig Cap",
+      "effect": "Vertical spin launch and controlled descent",
+      "status": "planned"
+    },
+    {
+      "id": "mini_form",
+      "inspiration": "Mini Mushroom",
+      "bear_name": "Pocket Paws",
+      "effect": "Shrink to enter tiny passages and run across narrow paths",
+      "status": "planned"
+    },
+    {
+      "id": "shell_dash",
+      "inspiration": "Blue Shell / Koopa Shell",
+      "bear_name": "Caramel Shell",
+      "effect": "Curl, dash, deflect and bowl through breakable obstacles",
+      "status": "roll_base_plus_planned"
+    },
+    {
+      "id": "cloud_platform",
+      "inspiration": "Cloud Flower",
+      "bear_name": "Cloudberry",
+      "effect": "Create limited temporary cloud footholds",
+      "status": "planned"
+    },
+    {
+      "id": "bee_flight",
+      "inspiration": "Bee Mushroom",
+      "bear_name": "Honeywing Nectar",
+      "effect": "Short controlled flight and cling to marked surfaces",
+      "status": "movement_glide_partial"
+    },
+    {
+      "id": "ghost_phase",
+      "inspiration": "Boo Mushroom",
+      "bear_name": "Moonshade Pelt",
+      "effect": "Briefly phase through marked ghost gates",
+      "status": "planned"
+    },
+    {
+      "id": "rock_roll",
+      "inspiration": "Rock Mushroom",
+      "bear_name": "Boulder Berry",
+      "effect": "High-speed rolling form that smashes marked obstacles",
+      "status": "roll_power_partial"
+    },
+    {
+      "id": "drill_burrow",
+      "inspiration": "Spin Drill / Drill Mushroom",
+      "bear_name": "Burrow Bit",
+      "effect": "Drill through marked soft ground and emerge at a linked exit",
+      "status": "planned"
+    },
+    {
+      "id": "squirrel_glide",
+      "inspiration": "Flying Squirrel Suit / P-Acorn",
+      "bear_name": "Glider Cape",
+      "effect": "Midair boost, glide and one extra air jump",
+      "status": "movement_partial"
+    },
+    {
+      "id": "cat_climb",
+      "inspiration": "Super Bell / Lucky Bell",
+      "bear_name": "Cliffclaw Charm",
+      "effect": "Climb marked walls and pounce at targets",
+      "status": "planned"
+    },
+    {
+      "id": "bubble_burst",
+      "inspiration": "Bubble Flower",
+      "bear_name": "Bubblegum Bloom",
+      "effect": "Fire bubbles that trap or bounce off targets and surfaces",
+      "status": "planned"
+    },
+    {
+      "id": "superball",
+      "inspiration": "Superball Flower",
+      "bear_name": "Ricochet Berry",
+      "effect": "Bouncing shot that can collect items",
+      "status": "planned"
+    },
+    {
+      "id": "double_bear",
+      "inspiration": "Double Cherry",
+      "bear_name": "Echo Paw",
+      "effect": "Temporary bear echo that repeats a limited action for puzzles",
+      "status": "planned"
+    },
+    {
+      "id": "cannon_burst",
+      "inspiration": "Cannon Box",
+      "bear_name": "Acorn Cannon Pack",
+      "effect": "Aim and fire a controlled projectile burst",
+      "status": "planned"
+    },
+    {
+      "id": "light_beam",
+      "inspiration": "Light Box",
+      "bear_name": "Lantern Cub",
+      "effect": "Illuminate secrets and repel shadow creatures",
+      "status": "planned"
+    },
+    {
+      "id": "pow_shockwave",
+      "inspiration": "POW Block / Red POW Box",
+      "bear_name": "Thunder Paw",
+      "effect": "Ground-pound shockwave that stuns nearby enemies",
+      "status": "planned"
+    },
+    {
+      "id": "coin_box",
+      "inspiration": "Coin Box",
+      "bear_name": "Golden Acorn Satchel",
+      "effect": "Earn coins while moving for a limited duration",
+      "status": "planned"
+    },
+    {
+      "id": "invincibility",
+      "inspiration": "Super Star / Rainbow Star / Invincibility Leaf",
+      "bear_name": "Aurora Star",
+      "effect": "Short invulnerability burst with a distinct aura",
+      "status": "implemented_variant_existing"
+    },
+    {
+      "id": "flight_star",
+      "inspiration": "Red Star / Wing Cap",
+      "bear_name": "Skyfire Star",
+      "effect": "Brief free-flight window with steering",
+      "status": "planned"
+    },
+    {
+      "id": "super_crown",
+      "inspiration": "Super Crown",
+      "bear_name": "Royal Den Crest",
+      "effect": "Original temporary royal bear form with enhanced air recovery; no copied character transformation",
+      "status": "planned"
+    },
+    {
+      "id": "elephant_form",
+      "inspiration": "Elephant Fruit",
+      "bear_name": "Trunkberry Form",
+      "effect": "Heavy dash, water spray and obstacle interaction",
+      "status": "planned"
+    },
+    {
+      "id": "wonder_form",
+      "inspiration": "Wonder Flower event effects",
+      "bear_name": "Wonder Bloom",
+      "effect": "Temporary world-rule modifier such as altered gravity, moving platforms or collectible rain",
+      "status": "planned"
+    },
+    {
+      "id": "lucky_bell",
+      "inspiration": "Lucky Bell",
+      "bear_name": "Fortune Bell",
+      "effect": "Reward coins during a controlled falling spin",
+      "status": "planned"
+    },
+    {
+      "id": "spring_bounce",
+      "inspiration": "Spring Mushroom",
+      "bear_name": "Bouncecap",
+      "effect": "Higher springy jumps and bounce chaining",
+      "status": "planned"
+    }
+  ],
+  "fan_concept_families": [
+    {
+      "id": "fan_elemental",
+      "name": "Community elemental-form concepts",
+      "examples": [
+        "wind",
+        "lightning",
+        "water",
+        "earth",
+        "plant",
+        "shadow"
+      ],
+      "note": "Fan-made designs vary by creator; these are broad original concept families, not a canonical list."
+    },
+    {
+      "id": "fan_movement",
+      "name": "Community movement-form concepts",
+      "examples": [
+        "magnet pull",
+        "grapple swing",
+        "time slow",
+        "wall run",
+        "dash boots",
+        "hover board"
+      ],
+      "note": "Implement only when the movement fits the course and can be tested."
+    },
+    {
+      "id": "fan_world",
+      "name": "Community world-rule concepts",
+      "examples": [
+        "gravity flip",
+        "phase shift",
+        "portal step",
+        "size shift",
+        "weather control",
+        "temporary clone"
+      ],
+      "note": "Use original bear-themed art and effects."
+    }
+  ],
+  "current_implementation_note": "The player controller currently has a working tuck-and-roll ball form, faster roll movement, roll collision protection, and an expanded first pass of wing/cloud/bee/squirrel air-jump and glide behavior, ice speed, and rock-form roll strength. The remaining catalogue is research/design inventory, not a claim that every ability is already playable."
+}
