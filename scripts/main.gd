@@ -27,6 +27,7 @@ var _clear_label: Label
 var _hearts_label: Label
 var _caught_label: Label
 var _xp_label: Label
+var _egg_label: Label
 var experience_points := 0
 var player_level := 1
 const PROFILE_SAVE_PATH := "user://super_bear_rush_profile.json"
@@ -443,6 +444,11 @@ func _build_hud() -> void:
 	_caught_label.label_settings = cts
 	_caught_label.position = Vector2(26, 200)
 	layer.add_child(_caught_label)
+	_egg_label = Label.new()
+	_egg_label.text = "EGGS  %d" % eggs_collected
+	_egg_label.label_settings = cts
+	_egg_label.position = Vector2(26, 246)
+	layer.add_child(_egg_label)
 	var world_label := Label.new()
 	world_label.text = "WORLD: %s" % _course_world.to_upper()
 	var ws := LabelSettings.new()
@@ -1260,6 +1266,8 @@ func _update_hud() -> void:
 	_puffle_label.text = "PUFFLES  %d/%d" % [puffles_found, _puffle_total]
 	if _caught_label != null:
 		_caught_label.text = "CAUGHT  %d" % _caught_ids.size()
+	if _egg_label != null:
+		_egg_label.text = "EGGS  %d" % eggs_collected
 	if _xp_label != null:
 		_xp_label.text = "LEVEL %d  ·  XP %d/%d" % [player_level, experience_points, xp_to_next_level()]
 
