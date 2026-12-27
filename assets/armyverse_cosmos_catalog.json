@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "title": "Armyverse Playable Cosmos",
+  "source_repository": "solo23cute/SpriteHollow",
+  "source_file": "src/data-puffle-cosmos.js",
+  "generated_on": "2026-12-27",
+  "counts": {
+    "puffle_bloodlines": 1000000,
+    "galaxies": 100,
+    "worlds": 10000,
+    "worlds_per_galaxy": 100,
+    "dishes": 400
+  },
+  "generation": "All entries are stable deterministic lookups by integer ID. The game generates only the current world, bloodline and dish at runtime; it does not allocate a million creature models.",
+  "playable_worlds": {
+    "portal_progression": "The existing Super Bear Rush boss portal advances through world IDs 1..10000, grouped into 100 galaxies with 100 worlds each.",
+    "world_id_formula": "(id - 1) modulo 10000 + 1",
+    "galaxy_id_formula": "floor((world_id - 1) / 100) + 1",
+    "each_arrival": [
+      "Galaxy/world destination name",
+      "One generated Puffle bloodline encounter",
+      "One collectible dish power-up"
+    ]
+  },
+  "bloodlines": {
+    "id_range": "1..1000000",
+    "family_id": "Unique bloodline family identity",
+    "model_family_id": "(bloodline_id - 1) modulo 300 + 1",
+    "model_source": "assets/puffle_model_registry.json",
+    "model_strategy": "Reuse Candy Rush/Puffle Rush GLB archetypes and vary palette, rarity and metadata; never create one GLB per bloodline."
+  },
+  "dish_powerups": {
+    "id_range": "1..400",
+    "effect_pool": [
+      "magnet",
+      "shield",
+      "boost",
+      "freeze",
+      "spring",
+      "glide",
+      "dash",
+      "collector",
+      "rainbow_dash",
+      "double_rewards"
+    ],
+    "runtime": "Each world portal arrival spawns its generated dish as a collectible power item; its effect maps to the existing Puffle Rush-style power-up handler."
+  },
+  "projects": {
+    "super_bear_rush": {
+      "repository": "solo23cute/Super-Bear-Rush",
+      "runtime": "scripts/armyverse_cosmos.gd; scripts/course.gd; scripts/main.gd"
+    },
+    "puffle_rush": {
+      "repository": "solo23cute/Puffle-Rush2",
+      "runtime": "src/armyverse-cosmos.js; src/main.js; src/world.js; src/game.js; src/ui.js"
+    },
+    "candy_rush": {
+      "repository": "solo23cute/Candy-Rush-mobile-game-",
+      "runtime": "ArmyverseCosmosCatalog.kt; GameCatalog.kt; CandyRushEngine.kt"
+    }
+  },
+  "model_sources": [
+    "solo23cute/Candy-Rush-mobile-game-/app/src/main/assets/models/",
+    "solo23cute/Puffle-Rush2/public/assets/puffles/"
+  ],
+  "constraints": [
+    "Single-player only.",
+    "Preserve each project's original game identity and existing campaign.",
+    "Generate data on demand; do not preload a million models or 10000 full world scenes.",
+    "Keep stable source IDs and unique bloodline IDs."
+  ]
+}
