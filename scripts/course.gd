@@ -761,7 +761,7 @@ func _companion_visual(c: Dictionary, mastered: bool) -> Node3D:
 ## Runtime spawn hook for SpriteHollow's 300 families.
 func spawn_spritehollow_species(species_data: Dictionary, at: Vector3) -> Node3D:
 	var species_id := int(species_data.get("species_id", species_data.get("id", 1)))
-	var family_id := int(species_data.get("family_id", ((species_id - 1) % 300) + 1))
+	var family_id := int(species_data.get("family_id", species_data.get("familyId", ((species_id - 1) % 300) + 1)))
 	var visual_data := species_data.duplicate(true)
 	visual_data["species_id"] = species_id
 	visual_data["family_id"] = family_id
