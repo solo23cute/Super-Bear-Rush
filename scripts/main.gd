@@ -509,6 +509,7 @@ func _build_hud() -> void:
 	_clear_label.position = Vector2(400, 250)
 	_clear_label.visible = false
 	layer.add_child(_clear_label)
+	_update_hud()
 
 
 ## Opening flow: a bright, candy-colour title treatment built from
@@ -900,6 +901,8 @@ func _update_hud() -> void:
 	_coin_label.text = "COINS  %d" % coins
 	_star_label.text = "STAR COINS  %d/3" % star_coins
 	_puffle_label.text = "PUFFLES  %d/%d" % [puffles_found, _puffle_total]
+	if _caught_label != null:
+		_caught_label.text = "CAUGHT  %d" % _caught_ids.size()
 	if _xp_label != null:
 		_xp_label.text = "LEVEL %d  ·  XP %d/%d" % [player_level, experience_points, xp_to_next_level()]
 
@@ -1010,6 +1013,7 @@ func _grant_xp(amount: int, reason: String) -> void:
 	while experience_points >= xp_to_next_level():
 		experience_points -= xp_to_next_level()
 		player_level += 1
+		coins += 25 # level-up celebration bonus
 		levels_gained += 1
 	_update_hud()
 	if levels_gained > 0:
