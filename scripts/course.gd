@@ -3830,6 +3830,9 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	var bear := _player()
+	var active_power := String(bear.get("power")) if bear != null else ""
+	var magnet_active := active_power == "magnet"
 	for power_item in _power_items:
 		if is_instance_valid(power_item) and String(power_item.get_meta("state", "")) == "landed":
 			power_item.position.y = float(power_item.get_meta("base_y")) + sin(_t * 2.3 + float(power_item.get_meta("phase"))) * 0.10
@@ -3838,8 +3841,14 @@ func _process(delta: float) -> void:
 		if is_instance_valid(area):
 			area.rotation.y += delta * 2.4
 			area.position.y = float(area.get_meta("base_y")) + sin(_t * 2.0 + float(area.get_meta("phase"))) * 0.09
+			if magnet_active and String(area.get_meta("kind", "")) == "coin":
+				var to_bear := bear.global_position - area.global_position
+				if to_bear.length() < 7.0 and to_bear.length() > 0.2:
+					area.global_position += to_bear.normalized() * minf(16.0 * delta, to_bear.length())
 	for e in _enemies:
 		if is_instance_valid(e):
+			if active_power == "peppermint_freeze":
+				continue
 			if e.has_meta("stun_until") and _t < float(e.get_meta("stun_until")):
 				e.scale = Vector3(1.15, 0.7, 1.15) # splashed: stunned flat
 				continue
