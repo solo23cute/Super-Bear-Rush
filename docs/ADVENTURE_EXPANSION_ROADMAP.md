@@ -43,6 +43,21 @@ Port the *gameplay families and content breadth* while keeping Super Bear Rush's
 - The source README currently documents 113 themed worlds and 707 stages, 14 power-ups, Plinko, Daily Lucky Drop, Speed Rush, character lab/model import, custom trails and pet companions. This is a source inventory, not a claim that these are already present in Super Bear Rush.
 - Bring over the candy level environments and gameplay patterns as playable 3D regions, not as banners or menu thumbnails.
 
+## Core game architecture — explorable Armyverse + portal levels
+
+Super Bear Rush is one standalone single-player game. Its main space is a genuinely explorable 3D Armyverse overworld with connected roads, trails, settlements, wilderness, caves, water, mountains, interiors and distinct points of interest. The player explores as a Beast Tamer, discovers locations and creatures, and travels between regions/planets.
+
+**Runner and challenge levels are separate destinations reached through physical portals in the overworld.** Portals load individual replayable stage scenes (Candy Rush-themed stages, Puffle Rush runner courses, platform challenges, time trials, boss arenas, secret stages and special events). Clearing or exiting a level returns the player to the correct overworld portal/checkpoint with rewards, collection discoveries and unlock progress saved. The overworld itself is not one endless runner track, and Super Bear Rush is not a launcher for separate source games.
+
+Source project roles:
+- Super Bear Rush owns the hero, overworld, portal network, unified save, world navigation, Beast Tamer loop and overall game identity.
+- SpriteHollow supplies Puffle/familiar families, rarity/tier systems, special and mythical species, habitats, climates, weather, care, growth, evolution, homes and abilities.
+- Puffle Rush supplies creature content, runner/challenge stage patterns, trails, achievements, rewards and boss/course ideas for portal destinations.
+- Candy Rush supplies the larger themed-world/stage catalogue, candy environments, obstacles, power-ups and progression patterns for portal destinations and overworld discoveries.
+- Legacy bear projects supply owned bear-world content and mechanics where provenance permits; source projects remain intact.
+
+The climate catalog is assigned to overworld regions and can be inherited or overridden by portal levels. Familiar collection is a core exploration system: track, discover, bond/catch, hatch, raise and evolve creatures; choose one primary familiar to follow the bear and unlock scouting, weather, secret-finding, traversal and support skills. The complete source roster must be reconciled by stable IDs and provenance before importing; do not merely append the current 591 Beardex + 160 companion records or the separate APK extraction roster.
+
 ## New Super Bear Rush systems requested
 
 1. **Pause and in-game navigation:** resume, restart, return to title, Bear Dex/collection, world map, settings, audio controls, save status and accessibility.
@@ -71,9 +86,9 @@ Port the *gameplay families and content breadth* while keeping Super Bear Rush's
 - Add Plinko and Lucky Drop as independent, testable activities with deterministic reward tests and daily-claim protection.
 
 ### Phase C — explorable world
-- Replace the proof's single-course-only portal stand-in with actual world/region travel.
+- Build the connected explorable Armyverse overworld with distinct named locations, roads/trails, interiors and region/planet travel. Replace the proof portal stand-in with physical in-world portals that load separate level scenes and return to the correct overworld checkpoint.
 - Add multiple enterable houses, dens, shops, caves, secrets, collectibles, environmental clues and persistent world completion.
-- Add Puffle Rush exploration and runner challenges as activities inside the world.
+- Add Puffle Rush exploration and runner challenges as separate portal destinations reached from the overworld; keep the overworld freely explorable between portals.
 
 ### Phase D — Candy Rush stage library and bosses
 - Inventory all source stages/assets and map each stage to a playable 3D environment and gameplay pattern.
