@@ -56,7 +56,7 @@ func _load_glb(model_id: String) -> Node3D:
 	if document.append_from_buffer(raw, "", state) != OK:
 		push_warning("Could not import Puffle model archetype: " + model_id)
 		return null
-	var scene := document.generate_scene(state)
+	var scene := document.generate_scene(state) as Node3D
 	if scene == null:
 		return null
 	var packed := PackedScene.new()
@@ -75,17 +75,18 @@ func _apply_species_palette(root: Node, body: Color, accent: Color, rarity: Stri
 			var mesh_node := node as MeshInstance3D
 			if mesh_node.mesh == null:
 				continue
-			var source := mesh_node.get_surface_override_material(0)
-			if source == null:
-				source = mesh_node.get_active_material(0)
-			if source is StandardMaterial3D:
-				var material := (source as StandardMaterial3D).duplicate() as StandardMaterial3D
-				material.albedo_color = material.albedo_color.lerp(body, 0.28)
-				if glow:
-					material.emission_enabled = true
-					material.emission = accent
-					material.emission_energy_multiplier = 0.32
-				mesh_node.material_override = material
+			for surface_index in range(mesh_node.mesh.get_surface_count()):
+				var source := mesh_node.get_surface_override_material(surface_index)
+				if source == null:
+					source = mesh_node.get_active_material(surface_index)
+				if source is StandardMaterial3D:
+					var material := (source as StandardMaterial3D).duplicate() as StandardMaterial3D
+					material.albedo_color = material.albedo_color.lerp(body, 0.28)
+					if glow:
+						material.emission_enabled = true
+						material.emission = accent
+						material.emission_energy_multiplier = 0.32
+					mesh_node.set_surface_override_material(surface_index, material)
 
 func _make_sprite_fallback(body_color: Color, accent_color: Color) -> Node3D:
 	var root := Node3D.new()
