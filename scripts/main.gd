@@ -233,22 +233,14 @@ func dex_habitat_line(type_id: String) -> String:
 		return "Roams here — %s: %s" % [_course_world, String(ROAM_SPOTS[type_id])]
 	return "Domain: %s" % dex_domain_of(type_id)
 
-func set_buddy(type_id: String) -> void:
-	buddy_type = type_id
-	if is_companion(type_id):
-		var e := dex_entry(type_id)
-		var data := {
-			"model": String(e.get("model", "")),
-			"mastered_model": String(e.get("mastered_model", "")),
-			"body": Color.html(String(e["body"])) if String(e.get("body", "")) != "" else Color(0.6, 0.6, 0.6),
-			"tuft": Color.html(String(e["accent"])) if String(e.get("accent", "")) != "" else Color(0.8, 0.8, 0.8),
-			"skill_key": String(e.get("skill_key", "cheer")),
-		}
-		course.call("set_companion_buddy", type_id, data, _mastered_ids.has(type_id))
-	else:
-		course.call("set_buddy", type_id)
-	if type_id != "":
-		_show_msg("BATTLE BUDDY: %s" % String(dex_entry(type_id).get("name", "PUFFLE")).to_upper())
+## Puffles are collectibles and Bear Den keepsakes, never level followers.
+## Kept as a compatibility entry point for old UI/save data; selecting one
+## cannot spawn a follower or grant an automatic combat skill.
+func set_buddy(_type_id: String) -> void:
+	buddy_type = ""
+	if course != null and is_instance_valid(course):
+		course.call("set_buddy", "")
+	_show_msg("PUFFLES ARE COLLECTIBLES — THEY WON'T FOLLOW YOU IN LEVELS")
 
 func _show_msg(text: String) -> void:
 	_msg_label.text = text
@@ -547,16 +539,10 @@ func _on_companion_spooked(dex_id: String, spot: String) -> void:
 ## Raise the active companion buddy's bond: the most-raised
 ## not-yet-mastered individual of the buddy's type+finish grows —
 ## that is the companion you are raising toward the duet.
-func _grant_buddy_bond(points: int) -> void:
-	if not is_companion(buddy_type):
-		return
-	var best: Dictionary = {}
-	for ind in _companions:
-		if String(ind["dex"]) == buddy_type and not bool(ind["mastered"]):
-			if best.is_empty() or int(ind["bond"]) > int(best["bond"]):
-				best = ind
-	if not best.is_empty():
-		best["bond"] = mini(BOND_MAX, int(best["bond"]) + points)
+## Puffle collection progress is recorded on discovery only. There is
+## no in-level follower bonding or companion combat progression.
+func _grant_buddy_bond(_points: int) -> void:
+	return
 
 ## THE PUFFLE GLITCH (§4): at the Glitch Nest, with a young + a
 ## fully-raised companion of the same type+finish, play the Static
@@ -857,13 +843,10 @@ func _dex_entry_row(e: Dictionary) -> Control:
 	skill_label.add_theme_color_override("font_color", Color(0.95, 0.75, 0.45))
 	box.add_child(skill_label)
 	if status == "caught" and (roaming or is_companion(id)):
-		var buddy_btn := Button.new()
-		buddy_btn.text = "MAKE BATTLE BUDDY" if buddy_type != id else "YOUR BATTLE BUDDY ✓"
-		buddy_btn.disabled = buddy_type == id
-		buddy_btn.pressed.connect(func() -> void:
-			set_buddy(id)
-			_refresh_dex())
-		box.add_child(buddy_btn)
+		var keepsake_note := Label.new()
+		keepsake_note.text = "COLLECTED — KEEPSAKE ONLY (NO LEVEL FOLLOWER)"
+		keepsake_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(keepsake_note)
 	var sep := HSeparator.new()
 	box.add_child(sep)
 	return box
