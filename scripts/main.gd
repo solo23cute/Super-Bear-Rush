@@ -307,6 +307,13 @@ func set_overworld_biome(biome_key: String) -> void:
 	if _climate_director != null and is_instance_valid(_climate_director):
 		_climate_director.call("set_biome", biome_key)
 
+## Habitat encounter API used by overworld region triggers and portal worlds.
+func roll_habitat_encounter(biome_key: String) -> Dictionary:
+	if _climate_director == null or not is_instance_valid(_climate_director):
+		return {}
+	_climate_director.call("set_biome", biome_key)
+	return _climate_director.call("roll_habitat_encounter")
+
 func _build_environment() -> void:
 	# ROUND 2 light & shadow pass (Solo: "too greeny, too lighty — no dark
 	# and shadows in different places"). The round-1 look washed out because
@@ -1986,6 +1993,14 @@ func _run_smoke() -> void:
 	player.set("auto_forward", false)
 	print("SMOKE ran from z=", start_z, " to z=", player.global_position.z,
 		" pos=", player.global_position, " on_floor=", player.is_on_floor())
+	# Every SpriteHollow habitat must resolve to a roster-backed Puffle.
+	var habitat_registry_ok := true
+	for habitat_key in ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"]:
+		var habitat_pick: Dictionary = roll_habitat_encounter(habitat_key)
+		if habitat_pick.is_empty():
+			habitat_registry_ok = false
+		print("SMOKE habitat_", habitat_key, "_encounter=", habitat_pick.get("id", "MISSING"))
+	print("SMOKE habitat_registry_all_biomes=", habitat_registry_ok)
 	# jump check
 	var y0 := player.global_position.y
 	player.velocity.y = 9.8
