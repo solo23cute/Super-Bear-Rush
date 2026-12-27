@@ -16,6 +16,7 @@ Known proof limitations must not be mistaken for finished content: the current p
 ## Source-game feature families to port
 
 ### SpriteHollow
+The current source README describes a pet-life/collection game rather than listing a separate arcade mini-game catalogue. Its egg-to-elder/cosmic growth stages, needs/care, sickness/mood, evolution, home/decor, species and variant systems should therefore become the adventure's raising and collection layer; do not mislabel those systems as a source mini-game.
 Port the *systems and owned content* as native Godot features:
 - Puffle/species roster, rarity tiers, elemental variants, evolution lines, species/variant collection and discovery.
 - Puffle homes/den customization, decorations and furniture progression.
