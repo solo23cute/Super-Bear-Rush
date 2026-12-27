@@ -649,6 +649,12 @@ func _show_start_screen() -> void:
 	controls.pressed.connect(_show_controls_card)
 	stack.add_child(controls)
 
+	var quit := _make_menu_button("QUIT GAME")
+	quit.custom_minimum_size = Vector2(220, 48)
+	quit.add_theme_font_size_override("font_size", 19)
+	quit.pressed.connect(_show_quit_confirmation)
+	stack.add_child(quit)
+
 	var footer := Label.new()
 	footer.text = "A BIG WORLD. A LITTLE BEAR. A HUGE ADVENTURE."
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -895,11 +901,16 @@ func _pause_game() -> void:
 	restart.add_theme_font_size_override("font_size", 17)
 	restart.pressed.connect(_restart_adventure)
 	actions_row.add_child(restart)
-	var title_button := _make_menu_button("SAVE & RETURN TO TITLE")
-	title_button.custom_minimum_size = Vector2(245, 48)
+	var title_button := _make_menu_button("SAVE & TITLE")
+	title_button.custom_minimum_size = Vector2(155, 48)
 	title_button.add_theme_font_size_override("font_size", 15)
 	title_button.pressed.connect(_return_to_title)
 	actions_row.add_child(title_button)
+	var quit := _make_menu_button("QUIT GAME")
+	quit.custom_minimum_size = Vector2(155, 48)
+	quit.add_theme_font_size_override("font_size", 15)
+	quit.pressed.connect(_show_quit_confirmation)
+	actions_row.add_child(quit)
 	var footer := Label.new()
 	footer.text = "ESC / P  •  BACK TO THE ADVENTURE"
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1225,6 +1236,25 @@ func _return_to_title() -> void:
 	get_tree().paused = false
 	_paused = false
 	get_tree().reload_current_scene()
+
+func _show_quit_confirmation() -> void:
+	var dialog := ConfirmationDialog.new()
+	dialog.title = "LEAVE THE BEAR DEN?"
+	dialog.dialog_text = "Your adventure progress will be saved before Super Bear Rush closes."
+	dialog.ok_button_text = "SAVE & QUIT"
+	dialog.cancel_button_text = "KEEP PLAYING"
+	dialog.process_mode = Node.PROCESS_MODE_ALWAYS
+	dialog.confirmed.connect(_quit_game)
+	add_child(dialog)
+	dialog.popup_centered(Vector2i(520, 220))
+	dialog.close_requested.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.confirmed.connect(dialog.queue_free)
+
+func _quit_game() -> void:
+	_save_profile()
+	get_tree().paused = false
+	get_tree().quit()
 
 
 func _on_pickup(kind: String) -> void:
