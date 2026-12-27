@@ -2,6 +2,9 @@
 
 **Product rule:** one single-player 3D bear adventure. This is a port of the user's own game systems and content into Godot, not a wholesale merge of incompatible Android, Three.js, and web runtimes. Source games and repositories remain intact.
 
+- A verified source-game power-up import now contains 19 Candy Rush active power-ups, 21 Puffle Rush active power-ups and all 164 SpriteHollow companion ability definitions. The proof course places all 40 Candy/Puffle active-power pickups; the main controller maps them to bear abilities, with shared behavior for timed buffs, shields, magnet coin attraction, coin/XP multipliers, jump/glide, and freeze. The Godot smoke test now checks all 40 source IDs resolve to a visible bear power. See `assets/powerup_catalog.json` and `docs/ROLL_AND_POWER_UP_CATALOG.md`.
+- Mario research now records 86 franchise power-up references and 48 attributed fan-concept/mod references. These are mechanic inspirations only; they are not Nintendo assets or promises that all 134 are implemented. Each will be translated into original bear-themed gameplay as it is built.
+
 ## Current foundation (verified in this repository)
 
 The current project is explicitly a proof slice, not a finished full game. It already contains:
