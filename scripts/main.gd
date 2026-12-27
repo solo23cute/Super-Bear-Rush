@@ -1338,12 +1338,11 @@ func _run_smoke() -> void:
 	for ind in companion_individuals("comp_dripple_classic"):
 		all_mastered = all_mastered and bool(ind["mastered"])
 	print("SMOKE glitch_duet=", all_mastered, " pair_ready=", pair_ready, " bonds=", bonds_seen)
-	# the Mastered companion as battle buddy, Sparkle and all
+	# Selecting a collected Puffle must not create a level follower.
 	set_buddy("comp_dripple_classic")
 	for i in range(10):
 		await get_tree().physics_frame
-	print("SMOKE mastered_buddy=", String(course.call("buddy_type")) == "comp_dripple_classic" and bool(course.call("buddy_mastered")),
-		" buddy=", course.call("buddy_type"), " mastered=", course.call("buddy_mastered"))
+	print("SMOKE no_puffle_follower=", String(course.call("buddy_type")) == "" and not bool(course.call("buddy_mastered")))
 	# bonus accounting: total includes the 4 companion spots; the
 	# flag (checked below) never asks for any of them
 	print("SMOKE companion_bonus_total=", _puffle_total == 7, " total=", _puffle_total)
@@ -1367,7 +1366,7 @@ func _run_smoke() -> void:
 	# bear — a still bear's orb lands) and make it the battle buddy
 	var fire_ok := await _smoke_catch("sp_fire")
 	set_buddy("sp_fire")
-	print("SMOKE buddy_set=", fire_ok and String(course.call("buddy_type")) == "sp_fire")
+	print("SMOKE puffle_collection_no_follower=", fire_ok and String(course.call("buddy_type")) == "")
 	# the portal is DARK and useless before the boss falls (Solo's rule)
 	player.global_position = Vector3(3.6, 3.9, -90.4)
 	player.velocity = Vector3.ZERO
@@ -1383,8 +1382,7 @@ func _run_smoke() -> void:
 			player.velocity.z = to_ring.normalized().z * 5.0
 	print("SMOKE portal_locked_before_boss=", String(course.call("portal_state")) == "locked" and _travels == trav_before,
 		" state=", course.call("portal_state"))
-	# the boss fight: first let the BUDDY's skill land a hit from a
-	# safe distance, then roll in and finish it with the bear
+	# The boss fight is bear-only: Puffles are collectibles, never combat helpers.
 	player.global_position = Vector3(0, 3.8, -85.9)
 	player.velocity = Vector3.ZERO
 	for i in range(20):
@@ -1393,10 +1391,8 @@ func _run_smoke() -> void:
 	var bear_hit := false
 	var buddy_hit := false
 	var fight_frames := 0
-	# phase 0: hold position near the boss (re-staged if a
-	# shockwave knocks the bear off the plaza) until the buddy's
-	# skill lands a hit of its own
-	while fight_frames < 3600 and not buddy_hit and bool(course.call("boss_alive")):
+	# No companion combat phase; the bear handles the entire boss fight.
+	while false and fight_frames < 3600 and not buddy_hit and bool(course.call("boss_alive")):
 		fight_frames += 1
 		await get_tree().physics_frame
 		var hp_now0 := int(course.call("boss_hp"))
@@ -1443,8 +1439,8 @@ func _run_smoke() -> void:
 		else:
 			stuck = 0
 	player.call("set_rolling", false)
-	print("SMOKE boss_fight=", not bool(course.call("boss_alive")) and bear_hit and buddy_hit and bool(course.call("gate_open")),
-		" bear_hit=", bear_hit, " buddy_hit=", buddy_hit, " gate_open=", course.call("gate_open"),
+	print("SMOKE boss_fight=", not bool(course.call("boss_alive")) and bear_hit and not buddy_hit and bool(course.call("gate_open")),
+		" bear_hit=", bear_hit, " no_buddy_damage=", not buddy_hit, " gate_open=", course.call("gate_open"),
 		" frames=", fight_frames)
 	# with the boss down, the portal stands OPEN by the flag
 	print("SMOKE portal_open_after_boss=", String(course.call("portal_state")) == "open")
