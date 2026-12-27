@@ -2759,6 +2759,15 @@ func _build_catalog_power_pickup(kind: String, at: Vector3) -> void:
 	ring.material_override = SBRUtil.mat(Color(1.0, 0.96, 0.82), 0.4, 0.4)
 	ring.rotation.x = 0.45
 	area.add_child(ring)
+	var label := Label3D.new()
+	label.text = kind.trim_prefix("candy_").trim_prefix("puffle_").replace("_", " ").to_upper()
+	label.font_size = 30
+	label.pixel_size = 0.0035
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.outline_size = 8
+	label.modulate = Color(1.0, 0.98, 0.84)
+	label.position = Vector3(0, 0.72, 0)
+	area.add_child(label)
 	area.body_entered.connect(_on_power_item_body.bind(area))
 	add_child(area)
 	_power_items.append(area)
