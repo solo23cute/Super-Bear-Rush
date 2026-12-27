@@ -9,7 +9,7 @@ The current project is explicitly a proof slice, not a finished full game. It al
 - Coins, three Star Coins, power blocks and four power effects, tuck-and-roll combat, swimming, health, enemies and a boss encounter.
 - A Beardex data layer for 591 base entries in 96 families plus a 160-entry companion chapter; wild Puffles can be seen/caught or companion Puffles extracted.
 - Companion bonding/mastering and a SpriteHollow-skill-inspired battle buddy layer.
-- A title/loading flow and a Super Bear Rush-specific pause overlay are in the current feature branch. The first XP/profile save foundation, Bear Den Plinko and once-per-day Lucky Drop are also implemented in that branch.
+- A title/loading flow and a Super Bear Rush-specific pause overlay are in the current feature branch. The first XP/profile save foundation, Bear Den Plinko, once-per-day Lucky Drop, a master-volume settings slider, and a first Puffle egg/hatch loop are also implemented in that branch. Three eggs are placed in the current proof course (house, Bear Den Keep and hill cave).
 
 Known proof limitations must not be mistaken for finished content: the current portal returns to the meadow rather than loading a separate world; there is only one playable course slice; the collection and companion state is not yet a complete cross-session save; the proof does not yet contain the full requested world/level catalogue or all minigames.
 
@@ -58,7 +58,9 @@ Port the *gameplay families and content breadth* while keeping Super Bear Rush's
 - Add tests for pause/resume, restart, save/load round-trip, XP thresholds, and duplicate collection behavior.
 
 ### Phase B — collection and rewards
-- Complete egg discovery/hatching, collection pages, variants/evolution, companion abilities and den display.
+- [x] Add a first egg inventory/hatch loop with three hidden egg pickups and weighted companion outcomes.
+- [ ] Expand egg placement across all regions and stages; add hatch animations, egg types, variant/evolution chains, duplicate rewards and den display.
+- [ ] Complete collection pages and companion abilities.
 - Add Plinko and Lucky Drop as independent, testable activities with deterministic reward tests and daily-claim protection.
 
 ### Phase C — explorable world
