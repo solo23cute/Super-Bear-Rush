@@ -1729,8 +1729,14 @@ func _on_boss_defeated() -> void:
 	_grant_xp(100, "boss defeated")
 	_show_msg("BOSS DOWN! THE WAY TO THE FLAG IS OPEN — AND THE PORTAL GLOWS")
 
-func _on_portal_traveled() -> void:
+func _on_portal_traveled(galaxy_id: int, world_id: int, dish_id: int) -> void:
 	_travels += 1
+	var galaxy := ArmyverseCosmosScript.galaxy(galaxy_id)
+	var world := ArmyverseCosmosScript.world(world_id)
+	var dish := ArmyverseCosmosScript.dish(dish_id)
+	var bloodline_id := posmod(world_id * 97, ArmyverseCosmosScript.BLOODLINE_COUNT) + 1
+	if course != null and course.has_method("spawn_cosmos_bloodline"):
+		course.call("spawn_cosmos_bloodline", bloodline_id, Vector3(4.5, 0.35, -18.0))
 	# The proof's stand-in for the full world hop: a named arrival
 	# moment for the NEXT SpriteHollow world, then the bear is
 	# returned to the course start.
@@ -1739,7 +1745,7 @@ func _on_portal_traveled() -> void:
 	for f in _dex_families:
 		if String(f["domain"]) == _next_world:
 			fams.append(String(f["name"]))
-	label.text = "THE PORTAL TAKES YOU ONWARD...\n\n%s\n\nThe next world of SpriteHollow. Its families are\nwaiting there: %s.\n\n(The full game builds this world. In this proof,\nthe portal returns you to the meadow.)" % [_next_world.to_upper(), ", ".join(fams.slice(0, 4))]
+	label.text = "ARMYVERSE PORTAL ARRIVAL\n\n%s · %s\nWorld %d of 10,000 · Galaxy %d of 100\n\nDish power-up discovered: %s\n\nA new Puffle bloodline is roaming nearby: #%07d." % [String(galaxy["name"]), String(world["name"]), world_id, galaxy_id, String(dish["name"]), bloodline_id]
 	_arrival_panel.visible = true
 	_arrival_until = Time.get_ticks_msec() / 1000.0 + 6.0
 	player.global_position = Vector3(0, 0.2, 3.2)
