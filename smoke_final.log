@@ -1,0 +1,53 @@
+Godot Engine v4.4.1.stable.official.49a5bc7b6 - https://godotengine.org
+
+SMOKE pickups=106 enemies=2 on_floor=true pos=(0.0, -0.029792, 3.2)
+SMOKE ran from z=3.20000004768372 to z=-12.1517333984375 pos=(0.0, -0.066087, -12.15173) on_floor=true
+SMOKE jump_rose=true
+SMOKE power_berry=big (expected big)
+SMOKE power_honey=honey (expected honey)
+SMOKE power_ember=fire (expected fire)
+SMOKE power_candy=crystal (expected crystal)
+SMOKE castle_outside=false inside=true on_floor_inside=true
+SMOKE castle_back_outside=false
+SMOKE roll_enemy_hit=true coins_gained=2 bear_knockback=0.0 bear_power=
+SMOKE roll_uncurled=true
+SMOKE swim_in_pool=true
+SMOKE swim_out_of_pool=false
+SMOKE swim_in_lake=true
+SMOKE hill_climb=true summit_y=3.74023461341858
+SMOKE cave_through=true entered_cave=true end_z=-68.6983261108398 on_floor=true frames=110
+SMOKE mountain_climb=true summit_y=6.6108512878418
+SMOKE mountain_descent=true end_y=-0.0096293091774
+SMOKE lake_bridge=true end=(54.6989, 0.110813, -64.0)
+SMOKE hidden_puffles=true found=3/7
+SMOKE rooftop_traverse=true highest_y=4.37069845199585 end_y=-0.07915352284908
+SMOKE damage_taken=true health=2/3
+SMOKE heal_item=true health=3
+SMOKE heart_jar=true max_health=4
+SMOKE boost_item=true
+SMOKE shield_restore=true
+SMOKE enter_house=true inside=true back_out=true
+SMOKE enter_keep=true inside=true back_out=true
+SMOKE ceilings_present=true seen=["house_cream", "keep", "castle", "cave"]
+SMOKE companion_chapter=true entries=160
+SMOKE companion_extraction=true individuals=1 bonus_found=4/7
+SMOKE companion_spooked=true state=gone
+SMOKE companion_respawn_young=true individuals=2
+SMOKE glitch_duet=true pair_ready=true bonds=[5, 0]
+SMOKE mastered_buddy=true buddy=comp_dripple_classic mastered=true
+SMOKE companion_bonus_total=true total=7
+SMOKE catch_puffle=true caught=2
+SMOKE beardex_caught=true
+SMOKE beardex_roster=true entries=591 families=96
+SMOKE beardex_companions=true companion_entries=160 total_entries=751 total_families=97
+SMOKE beardex_worlds=true sp_air_domain=Rainbow Meadows course_world=Rainbow Meadows
+SMOKE buddy_set=true
+SMOKE portal_locked_before_boss=true state=locked
+SMOKE boss_fight=true bear_hit=true buddy_hit=true gate_open=true frames=523
+SMOKE portal_open_after_boss=true
+SMOKE portal_travel=true travels=1 state=gone
+WARNING: Target object freed before starting, aborting Tweener.
+     at: start (scene/animation/tween.cpp:594)
+SMOKE portal_flag_gate=true locked_first=true opened_by_flag=true
+SMOKE flag_cleared=true coins=36 stars=1
+SMOKE_DONE

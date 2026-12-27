@@ -1,0 +1,1868 @@
+extends Node3D
+## Super Bear Rush 3D — proof main.
+## Modes:
+##   play (default)                WASD/arrows + space, follow camera
+##   -- --smoke                    headless functional self-check
+##   -- --capture --out=<dir>      staged 1280x720 screenshots
+
+const PlayerScript := preload("res://scripts/player.gd")
+const CourseScript := preload("res://scripts/course.gd")
+
+var player: CharacterBody3D
+var course: Node3D
+var camera: Camera3D
+var coins := 0
+var star_coins := 0
+var puffles_found := 0
+var cleared := false
+
+var _coin_label: Label
+var _star_label: Label
+var _puffle_label: Label
+var _puffle_total := 0
+var _power_label: Label
+var _clear_label: Label
+# ROUND 9 HUD + Beardex state
+var _hearts_label: Label
+var _caught_label: Label
+var _msg_label: Label
+var _msg_until := 0.0
+var _boss_holder: Control
+var _boss_fg: ColorRect
+var _arrival_panel: PanelContainer
+var _arrival_until := 0.0
+var _travels := 0
+var caught_count := 0
+var buddy_type := ""
+var _seen_ids := {}
+var _caught_ids := {}
+var _dex_entries: Array = []
+var _dex_families: Array = []
+var _dex_by_id := {}
+var _dex_family_by_key := {}
+var _world_names: Array = []
+var _course_world := "Rainbow Meadows"
+var _next_world := "Dream Realm"
+var _dex_panel: PanelContainer
+var _dex_family := ""
+var _dex_fam_box: VBoxContainer
+var _dex_entry_box: VBoxContainer
+var _dex_header: Label
+var _worlds_panel: PanelContainer
+const PortraitScript := preload("res://scripts/puffle_portrait.gd")
+const DEX_EXPECTED_ENTRIES := 591 ## verified against the source files
+const DEX_EXPECTED_FAMILIES := 96
+## COMPANION PUFFLES (sprite rollout): the Beardex gains its own
+## Companion chapter — 20 types x 8 finishes = 160 entries, loaded
+## from assets/companion_data.json on top of the base roster.
+const COMPANION_EXPECTED_ENTRIES := 160
+var _dex_base_entries := 0
+var _dex_base_families := 0
+## Extraction / raising / mastering state. Individuals matter: the
+## Glitch needs TWO of the same type+finish — one young, one raised.
+## BOND (the minimal honest raising track): a fresh extraction is
+## young (bond 0); adventuring with the companion as your battle
+## buddy raises it — coins gathered with it alongside, and finishing
+## the course with it, feed the same bond the hooks below grant.
+const BOND_MAX := 5
+const BOND_YOUNG := 1
+var _companions: Array = [] ## {dex, bond, mastered}
+var _mastered_ids := {} ## dex_id -> true once any individual is Mastered
+var _extracted_spots := {} ## spot -> true (hidden-puffle bonus counts a spot once)
+var _coin_bond_count := 0
+## Where each roaming type is found in this world (Beardex text).
+const ROAM_SPOTS := {
+	"pb_classic_common": "the south meadow, near the start",
+	"sp_water": "the lake's west shore",
+	"sp_earth": "the foot of the great mountain",
+	"pb_shadow_common": "the cave mouth in the walkable hill",
+	"pb_crystal_common": "the stone circle past the lake",
+	"mp_forestguardian_dryad": "the east woods",
+	"sp_fire": "the Fortress Road, by the fortress",
+	"comp_dripple_classic": "inside the Den Tunnel tube",
+	"comp_emburr_frozen": "under the river bridge",
+	"comp_booberry_infinite": "the highest rooftop secret",
+	"comp_paige_classic": "behind the lake waterfall",
+}
+## What each roaming type's SpriteHollow skill DOES in a battle —
+## the effect is assigned from the skill's own nature.
+const SKILL_EFFECTS := {
+	"cheer": "the bear runs faster for a while",
+	"splash": "a splash that stuns foes",
+	"treasure": "digs up coins",
+	"veil": "a shadow veil keeps the bear safe",
+	"shield": "wraps the bear in a shield bubble",
+	"pollen": "healing pollen mends a heart",
+	"fire": "spits fire that hurts foes",
+}
+var _respawn := Vector3(0, 0.2, 3.2)
+var _capture_mode := false
+var _smoke_mode := false
+var _out_dir := ""
+
+# checkpoint z thresholds -> respawn point (checked in order)
+var _checkpoints := [
+	[-84.0, Vector3(0, 3.8, -86.5)],
+	[-56.5, Vector3(0, 0.2, -58.0)],
+	[-34.0, Vector3(0, 2.9, -35.0)],
+	[-22.0, Vector3(0, 2.9, -24.0)],
+]
+
+func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a == "--capture":
+			_capture_mode = true
+		elif a == "--smoke":
+			_smoke_mode = true
+		elif a.begins_with("--out="):
+			_out_dir = a.trim_prefix("--out=")
+	_build_environment()
+	_load_beardex()
+	course = CourseScript.new()
+	add_child(course)
+	_puffle_total = int(course.call("puffle_total"))
+	course.connect("pickup_collected", _on_pickup)
+	course.connect("power_collected", _on_power_collected)
+	course.connect("flag_reached", _on_flag)
+	course.connect("item_collected", _on_item_collected)
+	course.connect("puffle_caught", _on_puffle_caught)
+	course.connect("companion_extracted", _on_companion_extracted)
+	course.connect("companion_spooked", _on_companion_spooked)
+	course.connect("boss_health_changed", _on_boss_health)
+	course.connect("boss_defeated", _on_boss_defeated)
+	course.connect("portal_traveled", _on_portal_traveled)
+	player = PlayerScript.new()
+	player.add_to_group("player")
+	player.position = Vector3(0, 0.2, 3.2)
+	add_child(player)
+	player.connect("power_changed", _on_power_changed)
+	player.connect("health_changed", _on_health_changed)
+	player.connect("health_depleted", _on_health_depleted)
+	camera = Camera3D.new()
+	camera.fov = 55.0
+	add_child(camera)
+	camera.current = true
+	_build_hud()
+	if _smoke_mode:
+		_run_smoke()
+	elif _capture_mode:
+		_run_capture()
+	else:
+		_snap_camera(1.0)
+
+## The Beardex data: EVERY SpriteHollow puffle family, carried
+## over from Solo's own collections as ported into Puffle Rush
+## (spritehollow-puffles.js + spritehollow-wilds.js — the Puffle
+## Book, the Animal Puffle Encyclopedia, the Mythical Sprite
+## Puffles and the Sprite bestiary, minus the third-party parody
+## species that were never ported). Names, facts and colours are
+## SpriteHollow's own; each family also carries its DOMAIN — one
+## of SpriteHollow's real worlds (the WORLDS list in SpriteHollow's
+## hollowdex). Verified counts: 591 entries in 96 families.
+func _load_beardex() -> void:
+	var text := FileAccess.get_file_as_string("res://assets/beardex_data.json")
+	if text == "":
+		return
+	var data = JSON.parse_string(text)
+	if not data is Dictionary:
+		return
+	_dex_entries = data["entries"]
+	_dex_families = data["families"]
+	_world_names = data["worlds"]
+	_course_world = String(data["course_world"])
+	_next_world = String(data["next_world"])
+	_dex_base_entries = _dex_entries.size()
+	_dex_base_families = _dex_families.size()
+	for e in _dex_entries:
+		_dex_by_id[String(e["id"])] = e
+	for f in _dex_families:
+		_dex_family_by_key[String(f["key"])] = f
+	_load_companions()
+
+## The Companion Puffles chapter: its own family in the Beardex,
+## data-driven like the other families (assets/companion_data.json,
+## generated by tools/gen_companion_data.py from DESIGN.md §2/§3).
+func _load_companions() -> void:
+	var text := FileAccess.get_file_as_string("res://assets/companion_data.json")
+	if text == "":
+		return
+	var data = JSON.parse_string(text)
+	if not data is Dictionary:
+		return
+	var fam: Dictionary = data["family"]
+	_dex_families.append(fam)
+	_dex_family_by_key[String(fam["key"])] = fam
+	for e in data["entries"]:
+		_dex_entries.append(e)
+		_dex_by_id[String(e["id"])] = e
+
+func companion_entries() -> Array:
+	var out: Array = []
+	for e in _dex_entries:
+		if bool(e.get("companion", false)):
+			out.append(e)
+	return out
+
+func is_companion(type_id: String) -> bool:
+	var e := dex_entry(type_id)
+	return not e.is_empty() and bool(e.get("companion", false))
+
+func dex_entry(type_id: String) -> Dictionary:
+	return _dex_by_id.get(type_id, {})
+
+func dex_domain_of(type_id: String) -> String:
+	var e := dex_entry(type_id)
+	if e.is_empty():
+		return ""
+	var fam: Dictionary = _dex_family_by_key.get(String(e["family"]), {})
+	return String(fam.get("domain", ""))
+
+func dex_status(type_id: String) -> String:
+	if _caught_ids.has(type_id):
+		return "caught"
+	if _seen_ids.has(type_id):
+		return "seen"
+	return ""
+
+## The habitat line the Beardex shows: roaming types are found
+## HERE, in this world; everyone else names their domain world.
+func dex_habitat_line(type_id: String) -> String:
+	if is_companion(type_id) and not ROAM_SPOTS.has(type_id):
+		return "Companion chapter — wild ones hide in this level's secret spots"
+	if ROAM_SPOTS.has(type_id):
+		return "Roams here — %s: %s" % [_course_world, String(ROAM_SPOTS[type_id])]
+	return "Domain: %s" % dex_domain_of(type_id)
+
+func set_buddy(type_id: String) -> void:
+	buddy_type = type_id
+	if is_companion(type_id):
+		var e := dex_entry(type_id)
+		var data := {
+			"model": String(e.get("model", "")),
+			"mastered_model": String(e.get("mastered_model", "")),
+			"body": Color.html(String(e["body"])) if String(e.get("body", "")) != "" else Color(0.6, 0.6, 0.6),
+			"tuft": Color.html(String(e["accent"])) if String(e.get("accent", "")) != "" else Color(0.8, 0.8, 0.8),
+			"skill_key": String(e.get("skill_key", "cheer")),
+		}
+		course.call("set_companion_buddy", type_id, data, _mastered_ids.has(type_id))
+	else:
+		course.call("set_buddy", type_id)
+	if type_id != "":
+		_show_msg("BATTLE BUDDY: %s" % String(dex_entry(type_id).get("name", "PUFFLE")).to_upper())
+
+func _show_msg(text: String) -> void:
+	_msg_label.text = text
+	_msg_label.visible = true
+	_msg_until = Time.get_ticks_msec() / 1000.0 + 3.2
+
+func _update_seen() -> void:
+	for node in get_tree().get_nodes_in_group("wild_puffle"):
+		var id := String(node.get_meta("type_id"))
+		if _seen_ids.has(id) or _caught_ids.has(id):
+			continue
+		if is_companion(id) and companion_individuals(id).size() > 0:
+			continue
+		if (node as Node3D).global_position.distance_to(player.global_position) < 7.5:
+			_seen_ids[id] = true
+			_show_msg("BEARDEX: A NEW PUFFLE SEEN!")
+			if _dex_panel != null and _dex_panel.visible:
+				_refresh_dex()
+
+func _build_environment() -> void:
+	# ROUND 2 light & shadow pass (Solo: "too greeny, too lighty — no dark
+	# and shadows in different places"). The round-1 look washed out because
+	# ambient fill was 0.50 warm white and the sun sat high: everything got
+	# the same flat light. Now: ambient fill drops to 0.30 and goes slightly
+	# cool so shadowed sides read blue-dark; the sun drops lower (longer,
+	# readable shadows from trees/tunnel/castle) at a touch less energy so
+	# highlights stop blowing out; contrast up, saturation slightly down so
+	# the deep greens stay rich instead of neon.
+	# ROUND 3 (Solo: "the world is too blue"): round 2's cool-blue ambient,
+	# deep-blue sky and 1.16 saturation stacked into an overall blue cast.
+	# Now the sky is a softer, warmer azure, the ambient fill is warm
+	# neutral daylight (shadows read warm-grey, not blue), and saturation
+	# eases back — the deep greens and readable shadows stay.
+	# ROUND 7 (Solo, on round 6: "It still looks like it's water
+	# surrounding the world itself in these images"): the flat
+	# BG_COLOR sky wrapped a pale-blue band around the land at the
+	# horizon, and blue-on-green at eye level reads as a sea around
+	# an island. Now the sky is a real gradient: the same warm azure
+	# up high, but the horizon band is a warm pale HAZE (light warm
+	# grey-green/tan), and a gentle warm fog hazes distance toward
+	# that same tone — so the eye meets course.gd's distant land
+	# ring through haze, never a bare blue edge. fog_sky_affect is
+	# 0: the sky material owns the horizon colour; the fog only
+	# softens the geometry toward it.
+	# ROUND 8 (Solo, on round 7: "that whole world still is
+	# surrounded by water"): the haze itself became the problem —
+	# the far ring was blended ~1/3 toward it, so the peaks read as
+	# pale mist-ghosts and the flat washed sky filled the frame.
+	# The fix is SOLIDITY, not more haze: the sky is now a richer,
+	# deeper blue gradient (deep blue up top, lighter only in a
+	# thin band at the horizon, most of which the now-solid land
+	# ring hides), the ground side of the sky wears land greens,
+	# and the fog is thinner and a light steel blue — a whisper of
+	# aerial perspective, not a wash. course.gd's distant land
+	# keeps its real colours with only a light pre-blend (0.10–
+	# 0.15, down from round 7's 0.33–0.40).
+	var we := WorldEnvironment.new()
+	var env := Environment.new()
+	var sky := Sky.new()
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.20, 0.50, 0.95)
+	sky_mat.sky_horizon_color = Color(0.55, 0.74, 0.95)
+	sky_mat.sky_curve = 0.15
+	sky_mat.ground_bottom_color = Color(0.30, 0.40, 0.26)
+	sky_mat.ground_horizon_color = Color(0.42, 0.54, 0.35)
+	sky_mat.ground_curve = 0.05
+	sky.sky_material = sky_mat
+	env.background_mode = Environment.BG_SKY
+	env.sky = sky
+	env.fog_enabled = true
+	env.fog_light_color = Color(0.70, 0.79, 0.89)
+	env.fog_light_energy = 1.0
+	env.fog_sun_scatter = 0.0
+	env.fog_density = 0.0009
+	env.fog_sky_affect = 0.0
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1.0, 0.96, 0.88)
+	env.ambient_light_energy = 0.30
+	env.tonemap_mode = Environment.TONE_MAPPER_ACES
+	env.adjustment_enabled = true
+	env.adjustment_brightness = 0.99
+	env.adjustment_contrast = 1.13
+	env.adjustment_saturation = 1.08
+	we.environment = env
+	add_child(we)
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-56, -38, 0)
+	sun.light_color = Color(1.0, 0.93, 0.78)
+	sun.light_energy = 1.25
+	sun.shadow_enabled = true
+	sun.shadow_opacity = 1.0
+	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+	sun.directional_shadow_max_distance = 160.0
+	add_child(sun)
+
+func _build_hud() -> void:
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	var style := LabelSettings.new()
+	style.font_size = 34
+	style.font_color = Color(1, 1, 1)
+	style.outline_size = 10
+	style.outline_color = Color(0.16, 0.08, 0.03)
+	_coin_label = Label.new()
+	_coin_label.text = "COINS  0"
+	_coin_label.label_settings = style
+	_coin_label.position = Vector2(26, 16)
+	layer.add_child(_coin_label)
+	_star_label = Label.new()
+	_star_label.text = "STAR COINS  0/3"
+	_star_label.label_settings = style
+	_star_label.position = Vector2(26, 62)
+	layer.add_child(_star_label)
+	_puffle_label = Label.new()
+	_puffle_label.text = "PUFFLES  0/%d" % _puffle_total
+	_puffle_label.label_settings = style
+	_puffle_label.position = Vector2(26, 108)
+	layer.add_child(_puffle_label)
+	var title := Label.new()
+	title.text = "SUPER BEAR RUSH 3D — PROOF COURSE"
+	var ts := LabelSettings.new()
+	ts.font_size = 20
+	ts.font_color = Color(1, 1, 1, 0.85)
+	ts.outline_size = 6
+	ts.outline_color = Color(0.16, 0.08, 0.03, 0.85)
+	title.label_settings = ts
+	title.position = Vector2(26, 680)
+	layer.add_child(title)
+	var hint := Label.new()
+	hint.text = "WASD / Arrows — move    Space — jump    Shift / K — tuck & roll    F — fireball (fire power)"
+	hint.label_settings = ts
+	hint.position = Vector2(790, 680)
+	layer.add_child(hint)
+	_power_label = Label.new()
+	_power_label.text = ""
+	var ps := LabelSettings.new()
+	ps.font_size = 30
+	ps.font_color = Color(1.0, 0.85, 0.25)
+	ps.outline_size = 9
+	ps.outline_color = Color(0.16, 0.08, 0.03)
+	_power_label.label_settings = ps
+	_power_label.position = Vector2(480, 16)
+	_power_label.visible = false
+	layer.add_child(_power_label)
+	# ROUND 9: health, caught counter, current world, boss bar,
+	# item message — same plain HUD style as the counters above
+	_hearts_label = Label.new()
+	_hearts_label.text = "HEALTH  3/3"
+	var hs := LabelSettings.new()
+	hs.font_size = 34
+	hs.font_color = Color(1.0, 0.5, 0.45)
+	hs.outline_size = 10
+	hs.outline_color = Color(0.16, 0.08, 0.03)
+	_hearts_label.label_settings = hs
+	_hearts_label.position = Vector2(26, 154)
+	layer.add_child(_hearts_label)
+	_caught_label = Label.new()
+	_caught_label.text = "CAUGHT  0"
+	var cts := LabelSettings.new()
+	cts.font_size = 34
+	cts.font_color = Color(1.0, 0.72, 0.25)
+	cts.outline_size = 10
+	cts.outline_color = Color(0.16, 0.08, 0.03)
+	_caught_label.label_settings = cts
+	_caught_label.position = Vector2(26, 200)
+	layer.add_child(_caught_label)
+	var world_label := Label.new()
+	world_label.text = "WORLD: %s" % _course_world.to_upper()
+	var ws := LabelSettings.new()
+	ws.font_size = 30
+	ws.font_color = Color(1, 1, 1)
+	ws.outline_size = 9
+	ws.outline_color = Color(0.16, 0.08, 0.03)
+	world_label.label_settings = ws
+	world_label.position = Vector2(830, 16)
+	layer.add_child(world_label)
+	hint.text = "WASD / Arrows — move    Space — jump    Shift / K — tuck & roll    F — fireball    E — Honey Orb    B — Beardex    M — Worlds"
+	_msg_label = Label.new()
+	var ms := LabelSettings.new()
+	ms.font_size = 32
+	ms.font_color = Color(1.0, 0.85, 0.3)
+	ms.outline_size = 10
+	ms.outline_color = Color(0.16, 0.08, 0.03)
+	_msg_label.label_settings = ms
+	_msg_label.position = Vector2(430, 108)
+	_msg_label.visible = false
+	layer.add_child(_msg_label)
+	_boss_holder = Control.new()
+	_boss_holder.visible = false
+	layer.add_child(_boss_holder)
+	var boss_name := Label.new()
+	boss_name.text = "BOSS SPRITE PUFFLE"
+	var bs := LabelSettings.new()
+	bs.font_size = 26
+	bs.font_color = Color(1, 1, 1)
+	bs.outline_size = 8
+	bs.outline_color = Color(0.16, 0.08, 0.03)
+	boss_name.label_settings = bs
+	boss_name.position = Vector2(440, 14)
+	_boss_holder.add_child(boss_name)
+	var boss_bg := ColorRect.new()
+	boss_bg.position = Vector2(440, 48)
+	boss_bg.size = Vector2(400, 22)
+	boss_bg.color = Color(0.16, 0.10, 0.10, 0.85)
+	_boss_holder.add_child(boss_bg)
+	_boss_fg = ColorRect.new()
+	_boss_fg.position = Vector2(442, 50)
+	_boss_fg.size = Vector2(396, 18)
+	_boss_fg.color = Color(0.95, 0.35, 0.25)
+	_boss_holder.add_child(_boss_fg)
+	_build_dex_panel(layer)
+	_build_worlds_panel(layer)
+	_build_arrival_panel(layer)
+	_on_health_changed(int(player.get("health")), int(player.get("max_health")))
+	_clear_label = Label.new()
+	_clear_label.text = "COURSE CLEAR!"
+	var cs := LabelSettings.new()
+	cs.font_size = 72
+	cs.font_color = Color(1.0, 0.85, 0.25)
+	cs.outline_size = 16
+	cs.outline_color = Color(0.16, 0.08, 0.03)
+	_clear_label.label_settings = cs
+	_clear_label.position = Vector2(400, 250)
+	_clear_label.visible = false
+	layer.add_child(_clear_label)
+
+func _on_pickup(kind: String) -> void:
+	if kind == "coin" or kind == "stomp":
+		coins += 1
+		# raising: gathering coins with a companion buddy alongside
+		# slowly raises that companion's bond (see BOND note above)
+		if is_companion(buddy_type):
+			_coin_bond_count += 1
+			if _coin_bond_count >= 20:
+				_coin_bond_count = 0
+				_grant_buddy_bond(1)
+	elif kind.begins_with("star"):
+		star_coins += 1
+	elif kind.begins_with("puffle"):
+		# ROUND 6: a found hidden puffle is the bonus — and grabbing it
+		# grants its colour's power on the spot, like the blocks do
+		puffles_found += 1
+		var power: String = {"puffle_red": "fire", "puffle_yellow": "honey", "puffle_crystal": "crystal"}.get(kind, "")
+		if power != "":
+			player.call("apply_power", power)
+	_update_hud()
+
+func _on_power_collected(item_kind: String) -> void:
+	var power: String = {"berry": "big", "honey": "honey", "ember": "fire", "candy": "crystal"}.get(item_kind, "")
+	if power != "":
+		player.call("apply_power", power)
+
+func _on_power_changed(text: String) -> void:
+	_power_label.text = text
+	_power_label.visible = text != ""
+
+func _update_hud() -> void:
+	_coin_label.text = "COINS  %d" % coins
+	_star_label.text = "STAR COINS  %d/3" % star_coins
+	_puffle_label.text = "PUFFLES  %d/%d" % [puffles_found, _puffle_total]
+
+func _on_flag() -> void:
+	cleared = true
+	_clear_label.visible = true
+	if is_companion(buddy_type):
+		_grant_buddy_bond(2) # finishing the course together raises the bond
+
+# ------------------------------------------------- COMPANION PUFFLES: extraction, bond, glitch
+func companion_individuals(dex_id: String) -> Array:
+	var out: Array = []
+	for ind in _companions:
+		if String(ind["dex"]) == dex_id:
+			out.append(ind)
+	return out
+
+func _on_companion_extracted(dex_id: String, spot: String) -> void:
+	_companions.append({"dex": dex_id, "bond": 0, "mastered": false})
+	_caught_ids[dex_id] = true
+	_seen_ids[dex_id] = true
+	caught_count = _caught_ids.size()
+	_caught_label.text = "CAUGHT  %d" % caught_count
+	# hidden-puffle BONUS accounting: companions count toward the
+	# same found/total, once per hiding spot — never required
+	if not _extracted_spots.has(spot):
+		_extracted_spots[spot] = true
+		puffles_found += 1
+		_update_hud()
+	var e := dex_entry(dex_id)
+	_show_msg("EXTRACTED %s (%s)! BEARDEX STAMPED" % [String(e.get("name", "COMPANION")).to_upper(), String(e.get("finish", "")).to_upper()])
+	if _dex_panel != null and _dex_panel.visible:
+		_refresh_dex()
+
+func _on_companion_spooked(dex_id: String, spot: String) -> void:
+	_show_msg("IT DOVE BACK INTO HIDING... (that spot is lost for this attempt)")
+
+## Raise the active companion buddy's bond: the most-raised
+## not-yet-mastered individual of the buddy's type+finish grows —
+## that is the companion you are raising toward the duet.
+func _grant_buddy_bond(points: int) -> void:
+	if not is_companion(buddy_type):
+		return
+	var best: Dictionary = {}
+	for ind in _companions:
+		if String(ind["dex"]) == buddy_type and not bool(ind["mastered"]):
+			if best.is_empty() or int(ind["bond"]) > int(best["bond"]):
+				best = ind
+	if not best.is_empty():
+		best["bond"] = mini(BOND_MAX, int(best["bond"]) + points)
+
+## THE PUFFLE GLITCH (§4): at the Glitch Nest, with a young + a
+## fully-raised companion of the same type+finish, play the Static
+## Duet — BOTH come out Mastered. Never takes a puffle away, never
+## costs anything, each puffle Masters only once.
+func play_static_duet() -> bool:
+	if player.global_position.distance_to(course.call("nest_position")) > 3.6:
+		_show_msg("THE GLITCH NEST IS IN A HIDDEN PLACE...")
+		return false
+	var by_dex := {}
+	for ind in _companions:
+		if not bool(ind["mastered"]):
+			var dk := String(ind["dex"])
+			if not by_dex.has(dk):
+				by_dex[dk] = []
+			(by_dex[dk] as Array).append(ind)
+	for dex_id in by_dex:
+		var young: Dictionary = {}
+		var raised: Dictionary = {}
+		for ind in by_dex[dex_id]:
+			if int(ind["bond"]) >= BOND_MAX and raised.is_empty():
+				raised = ind
+			elif int(ind["bond"]) <= BOND_YOUNG and young.is_empty():
+				young = ind
+		if not young.is_empty() and not raised.is_empty():
+			young["mastered"] = true
+			raised["mastered"] = true
+			_mastered_ids[dex_id] = true
+			course.call("duet_fx")
+			_show_msg("STATIC DUET! BOTH %s ARE MASTERED!" % String(dex_entry(dex_id).get("name", "COMPANIONS")).to_upper())
+			if buddy_type == dex_id:
+				set_buddy(dex_id) # refresh: crown of light + Sparkle
+			if _dex_panel != null and _dex_panel.visible:
+				_refresh_dex()
+			return true
+	# nobody ready: the Nest's friendly hint, never an error
+	for dex_id in by_dex:
+		_show_msg("%s IS HUMMING... A YOUNG %s AND A RAISED %s CAN DUET HERE" % [
+			String(dex_entry(dex_id).get("name", "A PUFFLE")).to_upper(),
+			String(dex_entry(dex_id).get("name", "ONE")).to_upper(),
+			String(dex_entry(dex_id).get("name", "ONE")).to_upper()])
+		return false
+	_show_msg("THE NEST IS QUIET — EXTRACT A WILD COMPANION FIRST")
+	return false
+
+# ------------------------------------------------------------------ ROUND 9 handlers
+func _on_health_changed(h: int, m: int) -> void:
+	if _hearts_label != null:
+		_hearts_label.text = "HEALTH  %d/%d" % [h, m]
+
+func _on_health_depleted() -> void:
+	# no fail state in the proof: the bear pops back to the last
+	# checkpoint with full hearts
+	player.global_position = _respawn
+	player.velocity = Vector3.ZERO
+	player.call("reset_health")
+	_show_msg("OUCH! BACK TO THE CHECKPOINT")
+
+func _on_item_collected(kind: String) -> void:
+	match kind:
+		"honey_pot":
+			player.call("heal", 2)
+			_show_msg("HONEY POT!  +2 HEARTS")
+		"berry_bunch":
+			player.call("heal", 1)
+			_show_msg("BERRY BUNCH!  +1 HEART")
+		"heart_jar":
+			player.call("apply_heart_jar")
+			_show_msg("HEART JAR!  MAX HEALTH UP")
+		"honey_treat":
+			player.call("apply_speed_boost", 6.0)
+			_show_msg("HONEY STAR TREAT!  SPEED UP")
+		"crystal_candy":
+			player.call("apply_power", "crystal")
+			_show_msg("CRYSTAL CANDY!  SHIELD RESTORED")
+
+func _on_puffle_caught(type_id: String) -> void:
+	if _caught_ids.has(type_id):
+		return
+	_caught_ids[type_id] = true
+	_seen_ids[type_id] = true
+	caught_count = _caught_ids.size()
+	_caught_label.text = "CAUGHT  %d" % caught_count
+	_show_msg("CAUGHT %s!" % String(dex_entry(type_id).get("name", "A PUFFLE")).to_upper())
+	if _dex_panel != null and _dex_panel.visible:
+		_refresh_dex()
+
+func _on_boss_health(hp: int, max_hp: int) -> void:
+	_boss_holder.visible = true
+	_boss_fg.size.x = 396.0 * float(hp) / float(maxi(1, max_hp))
+
+func _on_boss_defeated() -> void:
+	_boss_holder.visible = false
+	_show_msg("BOSS DOWN! THE WAY TO THE FLAG IS OPEN — AND THE PORTAL GLOWS")
+
+func _on_portal_traveled() -> void:
+	_travels += 1
+	# The proof's stand-in for the full world hop: a named arrival
+	# moment for the NEXT SpriteHollow world, then the bear is
+	# returned to the course start.
+	var label := _arrival_panel.get_meta("label") as Label
+	var fams: Array = []
+	for f in _dex_families:
+		if String(f["domain"]) == _next_world:
+			fams.append(String(f["name"]))
+	label.text = "THE PORTAL TAKES YOU ONWARD...\n\n%s\n\nThe next world of SpriteHollow. Its families are\nwaiting there: %s.\n\n(The full game builds this world. In this proof,\nthe portal returns you to the meadow.)" % [_next_world.to_upper(), ", ".join(fams.slice(0, 4))]
+	_arrival_panel.visible = true
+	_arrival_until = Time.get_ticks_msec() / 1000.0 + 6.0
+	player.global_position = Vector3(0, 0.2, 3.2)
+	player.velocity = Vector3.ZERO
+
+# ------------------------------------------------------------------ ROUND 9 panels
+func _panel_style() -> StyleBoxFlat:
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.13, 0.09, 0.06, 0.94)
+	sb.border_color = Color(1.0, 0.72, 0.25)
+	sb.set_border_width_all(3)
+	sb.set_corner_radius_all(10)
+	sb.set_content_margin_all(14)
+	return sb
+
+func _build_arrival_panel(layer: CanvasLayer) -> void:
+	_arrival_panel = PanelContainer.new()
+	_arrival_panel.position = Vector2(340, 180)
+	_arrival_panel.custom_minimum_size = Vector2(600, 0)
+	_arrival_panel.add_theme_stylebox_override("panel", _panel_style())
+	_arrival_panel.visible = false
+	var label := Label.new()
+	label.add_theme_font_size_override("font_size", 24)
+	label.add_theme_color_override("font_color", Color(1, 0.95, 0.85))
+	_arrival_panel.add_child(label)
+	_arrival_panel.set_meta("label", label)
+	layer.add_child(_arrival_panel)
+
+func _build_worlds_panel(layer: CanvasLayer) -> void:
+	_worlds_panel = PanelContainer.new()
+	_worlds_panel.position = Vector2(390, 90)
+	_worlds_panel.custom_minimum_size = Vector2(500, 0)
+	_worlds_panel.add_theme_stylebox_override("panel", _panel_style())
+	_worlds_panel.visible = false
+	var v := VBoxContainer.new()
+	_worlds_panel.add_child(v)
+	var title := Label.new()
+	title.text = "THE WORLDS OF SPRITEHOLLOW"
+	title.add_theme_font_size_override("font_size", 26)
+	title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
+	v.add_child(title)
+	var lines: Array = []
+	for w in _world_names:
+		var wn := String(w)
+		if wn == _course_world:
+			lines.append("• %s — YOU ARE HERE" % wn)
+		elif wn == _next_world:
+			lines.append("• %s — through the portal" % wn)
+		else:
+			lines.append("• %s — coming in the full game" % wn)
+	var body := Label.new()
+	body.text = "\n".join(lines)
+	body.add_theme_font_size_override("font_size", 20)
+	body.add_theme_color_override("font_color", Color(1, 0.95, 0.85))
+	v.add_child(body)
+	layer.add_child(_worlds_panel)
+
+func _build_dex_panel(layer: CanvasLayer) -> void:
+	_dex_panel = PanelContainer.new()
+	_dex_panel.position = Vector2(70, 55)
+	_dex_panel.size = Vector2(1140, 610)
+	_dex_panel.add_theme_stylebox_override("panel", _panel_style())
+	_dex_panel.visible = false
+	var v := VBoxContainer.new()
+	_dex_panel.add_child(v)
+	_dex_header = Label.new()
+	_dex_header.add_theme_font_size_override("font_size", 30)
+	_dex_header.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
+	v.add_child(_dex_header)
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 12)
+	v.add_child(h)
+	var fam_scroll := ScrollContainer.new()
+	fam_scroll.custom_minimum_size = Vector2(300, 520)
+	_dex_fam_box = VBoxContainer.new()
+	_dex_fam_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fam_scroll.add_child(_dex_fam_box)
+	h.add_child(fam_scroll)
+	var entry_scroll := ScrollContainer.new()
+	entry_scroll.custom_minimum_size = Vector2(790, 520)
+	entry_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_dex_entry_box = VBoxContainer.new()
+	_dex_entry_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	entry_scroll.add_child(_dex_entry_box)
+	h.add_child(entry_scroll)
+	layer.add_child(_dex_panel)
+
+func _toggle_dex() -> void:
+	_dex_panel.visible = not _dex_panel.visible
+	if _dex_panel.visible:
+		_worlds_panel.visible = false
+		_refresh_dex()
+
+func _toggle_worlds() -> void:
+	_worlds_panel.visible = not _worlds_panel.visible
+	if _worlds_panel.visible:
+		_dex_panel.visible = false
+
+func _refresh_dex() -> void:
+	_dex_header.text = "BEARDEX — Caught %d of %d · Seen %d · Roaming in %s: %d" % [
+		_caught_ids.size(), _dex_entries.size(), _seen_ids.size(), _course_world,
+		int(course.call("roaming_types").size()) if course != null else 0]
+	for c in _dex_fam_box.get_children():
+		c.queue_free()
+	for f in _dex_families:
+		var b := Button.new()
+		b.text = "%s  (%s)" % [String(f["name"]), String(f["domain"])]
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.add_theme_font_size_override("font_size", 19)
+		var key := String(f["key"])
+		b.pressed.connect(func() -> void:
+			_dex_family = key
+			_refresh_dex())
+		_dex_fam_box.add_child(b)
+	if _dex_family == "" and not _dex_families.is_empty():
+		_dex_family = String(_dex_families[0]["key"])
+	for c in _dex_entry_box.get_children():
+		c.queue_free()
+	for e in _dex_entries:
+		if String(e["family"]) != _dex_family:
+			continue
+		_dex_entry_box.add_child(_dex_entry_row(e))
+
+func _dex_entry_row(e: Dictionary) -> Control:
+	var id := String(e["id"])
+	var status := dex_status(id)
+	var box := VBoxContainer.new()
+	var top := HBoxContainer.new()
+	box.add_child(top)
+	var portrait := PortraitScript.new()
+	portrait.custom_minimum_size = Vector2(64, 64)
+	var body_col := Color.html(String(e["body"])) if String(e["body"]) != "" else Color(0.6, 0.6, 0.6)
+	var tuft_col := Color.html(String(e["accent"])) if String(e["accent"]) != "" else body_col
+	portrait.call("set_portrait", body_col, tuft_col, status != "")
+	top.add_child(portrait)
+	var names := VBoxContainer.new()
+	top.add_child(names)
+	var name_label := Label.new()
+	name_label.text = String(e["name"]) if status != "" else "???"
+	name_label.add_theme_font_size_override("font_size", 24)
+	name_label.add_theme_color_override("font_color", Color(1, 0.95, 0.85))
+	names.add_child(name_label)
+	var status_label := Label.new()
+	var fam: Dictionary = _dex_family_by_key.get(String(e["family"]), {})
+	if is_companion(id):
+		if _mastered_ids.has(id):
+			status_label.text = "MASTERED ★ — Beardex Mastered stamp · crown of light · Sparkle buddy"
+		elif status == "caught":
+			var bonds: Array = []
+			for ind in companion_individuals(id):
+				bonds.append("Mastered" if bool(ind["mastered"]) else ("raised" if int(ind["bond"]) >= BOND_MAX else ("young, bond %d/%d" % [int(ind["bond"]), BOND_MAX])))
+			status_label.text = "EXTRACTED — Beardex stamped (%s) · %s" % [String(e.get("finish", "")), ", ".join(bonds)]
+		elif status == "seen":
+			status_label.text = "SEEN — coax it gently to extract it"
+		else:
+			status_label.text = "NOT SEEN YET"
+	else:
+		status_label.text = "CAUGHT — a pet in the Den" if status == "caught" else ("SEEN" if status == "seen" else "NOT SEEN YET")
+	status_label.add_theme_font_size_override("font_size", 19)
+	status_label.add_theme_color_override("font_color", Color(1.0, 0.72, 0.25))
+	names.add_child(status_label)
+	var tier_label := Label.new()
+	tier_label.text = "%s · %s" % [String(fam.get("name", "")), String(e["tier"])]
+	tier_label.add_theme_font_size_override("font_size", 17)
+	tier_label.add_theme_color_override("font_color", Color(0.85, 0.8, 0.7))
+	names.add_child(tier_label)
+	var fact := Label.new()
+	fact.text = String(e["blurb"]) if status != "" else "Not seen yet. Get close to one in its world to fill in this page."
+	fact.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	fact.add_theme_font_size_override("font_size", 18)
+	fact.add_theme_color_override("font_color", Color(0.95, 0.92, 0.85))
+	box.add_child(fact)
+	var hab := Label.new()
+	hab.text = dex_habitat_line(id)
+	hab.add_theme_font_size_override("font_size", 18)
+	hab.add_theme_color_override("font_color", Color(0.6, 0.85, 1.0))
+	box.add_child(hab)
+	var roaming := ROAM_SPOTS.has(id)
+	var skill_label := Label.new()
+	if is_companion(id):
+		skill_label.text = "Skill (companion help): %s — %s%s" % [String(e["skill"]), String(SKILL_EFFECTS.get(String(e.get("skill_key", "")), "")), " · Mastered Sparkle when Mastered" if _mastered_ids.has(id) else ""]
+	elif roaming:
+		var key := ""
+		for r in course.call("roaming_types"):
+			if String(r["id"]) == id:
+				key = String(r["skill"])
+		skill_label.text = "Skill (from its SpriteHollow nature): %s — %s" % [String(e["skill"]), String(SKILL_EFFECTS.get(key, ""))]
+	else:
+		skill_label.text = "Skill (from its SpriteHollow nature): %s" % String(e["skill"])
+	skill_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	skill_label.add_theme_font_size_override("font_size", 18)
+	skill_label.add_theme_color_override("font_color", Color(0.95, 0.75, 0.45))
+	box.add_child(skill_label)
+	if status == "caught" and (roaming or is_companion(id)):
+		var buddy_btn := Button.new()
+		buddy_btn.text = "MAKE BATTLE BUDDY" if buddy_type != id else "YOUR BATTLE BUDDY ✓"
+		buddy_btn.disabled = buddy_type == id
+		buddy_btn.pressed.connect(func() -> void:
+			set_buddy(id)
+			_refresh_dex())
+		box.add_child(buddy_btn)
+	var sep := HSeparator.new()
+	box.add_child(sep)
+	return box
+	player.set("celebrating", true)
+	course.call("lower_flag")
+
+func _physics_process(_delta: float) -> void:
+	if _capture_mode or _smoke_mode:
+		return
+	# checkpoints
+	for cp in _checkpoints:
+		if player.global_position.z < float(cp[0]):
+			_respawn = cp[1]
+	# fell off the course?
+	if player.global_position.y < -6.0:
+		player.global_position = _respawn
+		player.velocity = Vector3.ZERO
+
+func _process(delta: float) -> void:
+	if _capture_mode or _smoke_mode:
+		return
+	if Input.is_action_just_pressed("beardex"):
+		_toggle_dex()
+	if Input.is_action_just_pressed("worldmap"):
+		_toggle_worlds()
+	_update_seen()
+	var now := Time.get_ticks_msec() / 1000.0
+	if _msg_label.visible and now > _msg_until:
+		_msg_label.visible = false
+	if _arrival_panel.visible and now > _arrival_until:
+		_arrival_panel.visible = false
+	_snap_camera(delta)
+
+func _snap_camera(delta: float) -> void:
+	var p := player.global_position
+	# Inside the castle keep the camera close and low so the roof stays out
+	# of the shot and the walls don't clip through the view.
+	# ROUND 9: interior_at() covers every enterable interior now
+	# (houses, fortress keep, castle); those buildings' roofs hide
+	# while the bear is inside (the course handles that)
+	var inside := course != null and course.has_method("interior_at") and String(course.call("interior_at", p)) != ""
+	var in_cave := course != null and course.has_method("is_inside_cave") and bool(course.call("is_inside_cave", p))
+	var target: Vector3
+	var look: Vector3
+	if inside:
+		target = Vector3(p.x - 1.6, p.y + 2.6, p.z + 5.4)
+		look = p + Vector3(0.4, 0.9, -1.8)
+	elif in_cave:
+		# in the hill tunnel: stay in the corridor, close behind the bear,
+		# so the hill never swallows the view
+		target = Vector3(p.x, p.y + 1.55, p.z + 4.4)
+		look = p + Vector3(0, 0.75, -2.6)
+	else:
+		target = Vector3(p.x * 0.72, p.y + 5.6, p.z + 9.6)
+		look = p + Vector3(0, 1.0, -3.2)
+	if delta >= 1.0:
+		camera.global_position = target
+	else:
+		camera.global_position = camera.global_position.lerp(target, 1.0 - pow(0.0015, delta))
+	camera.look_at(look, Vector3.UP)
+
+# --------------------------------------------------------------------- smoke
+func _run_smoke() -> void:
+	await get_tree().create_timer(0.6).timeout
+	var start_z := player.global_position.z
+	print("SMOKE pickups=", get_tree().get_nodes_in_group("pickup").size(),
+		" enemies=", get_tree().get_nodes_in_group("enemy").size(),
+		" on_floor=", player.is_on_floor(), " pos=", player.global_position)
+	player.set("auto_forward", true)
+	for i in range(200):
+		await get_tree().physics_frame
+	player.set("auto_forward", false)
+	print("SMOKE ran from z=", start_z, " to z=", player.global_position.z,
+		" pos=", player.global_position, " on_floor=", player.is_on_floor())
+	# jump check
+	var y0 := player.global_position.y
+	player.velocity.y = 9.8
+	var rose := false
+	for i in range(40):
+		await get_tree().physics_frame
+		if player.global_position.y > y0 + 1.0:
+			rose = true
+	print("SMOKE jump_rose=", rose)
+	# power blocks: bonk each one; the block TOSSES the item out of its
+	# mouth toward the bear — chase it down and confirm the state change
+	await _smoke_power("berry", Vector3(2.6, 0.05, -8), "big")
+	await _smoke_power("honey", Vector3(-3.4, 0.05, -62), "honey")
+	await _smoke_power("ember", Vector3(3.6, 0.05, -66.5), "fire")
+	await _smoke_power("candy", Vector3(-3.4, 3.65, -88), "crystal")
+	player.call("clear_power")
+	# castle check: stand outside, then inside, then back out
+	player.global_position = Vector3(4.0, 0.25, -64)
+	player.velocity = Vector3.ZERO
+	for i in range(20):
+		await get_tree().physics_frame
+	var castle_out: bool = course.call("is_inside_castle", player.global_position)
+	player.global_position = Vector3(10.5, 0.25, -64)
+	player.velocity = Vector3.ZERO
+	for i in range(20):
+		await get_tree().physics_frame
+	print("SMOKE castle_outside=", castle_out, " inside=", course.call("is_inside_castle", player.global_position),
+		" on_floor_inside=", player.is_on_floor())
+	player.global_position = Vector3(4.0, 0.25, -64)
+	player.velocity = Vector3.ZERO
+	for i in range(20):
+		await get_tree().physics_frame
+	print("SMOKE castle_back_outside=", course.call("is_inside_castle", player.global_position))
+	# roll check: curl up, roll forward, bowl an enemy, stay unharmed, uncurl
+	var foes := get_tree().get_nodes_in_group("enemy")
+	var foe := foes[0] as Node3D
+	player.global_position = Vector3(foe.global_position.x, 0.25, foe.global_position.z + 3.2)
+	player.velocity = Vector3.ZERO
+	for i in range(15):
+		await get_tree().physics_frame
+	var foes_before := get_tree().get_nodes_in_group("enemy").size()
+	var coins_pre_roll := coins
+	player.call("set_rolling", true)
+	player.set("auto_forward", true)
+	for i in range(110):
+		await get_tree().physics_frame
+		if is_instance_valid(foe):
+			# keep the bear in the patrolling enemy's lane so contact is certain
+			player.global_position.x = foe.global_position.x
+		if get_tree().get_nodes_in_group("enemy").size() < foes_before:
+			break
+	player.set("auto_forward", false)
+	print("SMOKE roll_enemy_hit=", get_tree().get_nodes_in_group("enemy").size() < foes_before,
+		" coins_gained=", coins - coins_pre_roll,
+		" bear_knockback=", (player.get("knockback") as Vector3).length(),
+		" bear_power=", String(player.get("power")))
+	player.call("set_rolling", false)
+	for i in range(10):
+		await get_tree().physics_frame
+	print("SMOKE roll_uncurled=", not bool(player.get("rolling")))
+	# swim check: into the pool -> swimming, back on the plaza -> not
+	player.global_position = Vector3(-7.0, -0.7, -4.0)
+	player.velocity = Vector3.ZERO
+	for i in range(45):
+		await get_tree().physics_frame
+	print("SMOKE swim_in_pool=", player.get("swimming"))
+	player.global_position = Vector3(0, 0.3, 0)
+	player.velocity = Vector3.ZERO
+	for i in range(25):
+		await get_tree().physics_frame
+	print("SMOKE swim_out_of_pool=", player.get("swimming"))
+	# lake swim check (round 6): the east meadow's lake is a registered
+	# swim zone too — dropped in mid-lake (under its bridge), paddling
+	player.global_position = Vector3(44, -0.7, -64)
+	player.velocity = Vector3.ZERO
+	for i in range(45):
+		await get_tree().physics_frame
+	print("SMOKE swim_in_lake=", player.get("swimming"))
+	# hill climb: step -> tier-1 top -> tier-2 slab -> summit, standing
+	# on each (the hill west of the enemy flats is real walkable terrain)
+	var hill_ok := true
+	for spot in [Vector3(-13.35, 1.35, -58.15), Vector3(-13.35, 2.45, -62.0),
+			Vector3(-12.5, 3.25, -64.0), Vector3(-10.5, 4.1, -64.0)]:
+		player.global_position = spot
+		player.velocity = Vector3.ZERO
+		for i in range(20):
+			await get_tree().physics_frame
+		if not player.is_on_floor():
+			hill_ok = false
+	print("SMOKE hill_climb=", hill_ok, " summit_y=", player.global_position.y)
+	# cave walk: in the south mouth of the hill tunnel, out the north
+	player.global_position = Vector3(-10.5, 0.3, -57.4)
+	player.velocity = Vector3.ZERO
+	for i in range(15):
+		await get_tree().physics_frame
+	player.set("auto_forward", true)
+	var cave_mid := false
+	var cave_frames := 0
+	while cave_frames < 300 and player.global_position.z > -68.6:
+		await get_tree().physics_frame
+		cave_frames += 1
+		if bool(course.call("is_inside_cave", player.global_position)):
+			cave_mid = true
+	player.set("auto_forward", false)
+	print("SMOKE cave_through=", cave_mid and player.global_position.z <= -68.6,
+		" entered_cave=", cave_mid, " end_z=", player.global_position.z,
+		" on_floor=", player.is_on_floor(), " frames=", cave_frames)
+	# mountain climb (ROUND 4): genuinely walk + jump the whole winding
+	# path up the climbable mountain — island lawn, entry stair, tier
+	# ledges and switchback stairs — to the snowy summit, then back down
+	# the same path. Each hop is retried once from the last good spot.
+	var mtn_spots := [
+		[Vector3(-26.5, 0.02, -54.3), 0.02],
+		[Vector3(-28, 0.83, -54.35), 0.83],
+		[Vector3(-28, 1.66, -55.55), 1.66],
+		[Vector3(-31.5, 1.66, -56.9), 1.66],
+		[Vector3(-35.6, 1.66, -56.9), 1.66],
+		[Vector3(-35.15, 2.49, -59.6), 2.49],
+		[Vector3(-35.15, 3.32, -61.3), 3.32],
+		[Vector3(-34.5, 3.32, -60.9), 3.32],
+		[Vector3(-33.0, 3.32, -63.8), 3.32],
+		[Vector3(-33.0, 4.15, -66.6), 4.15],
+		[Vector3(-33.0, 4.98, -65.2), 4.98],
+		[Vector3(-31.0, 4.98, -65.2), 4.98],
+		[Vector3(-31.2, 4.98, -67.45), 4.98],
+		[Vector3(-29.6, 5.81, -67.45), 5.81],
+		[Vector3(-28.25, 6.64, -67.45), 6.64],
+		[Vector3(-27.6, 6.64, -63.8), 6.64],
+	]
+	player.global_position = Vector3(-25.0, 0.4, -54.3)
+	player.velocity = Vector3.ZERO
+	for i in range(20):
+		await get_tree().physics_frame
+	var mtn_ok := true
+	var last_good := player.global_position
+	for s in mtn_spots:
+		var spot: Vector3 = s[0]
+		if not await _smoke_hop_to(spot, float(s[1])):
+			player.global_position = last_good
+			player.velocity = Vector3.ZERO
+			for i in range(15):
+				await get_tree().physics_frame
+			if not await _smoke_hop_to(spot, float(s[1])):
+				mtn_ok = false
+				print("SMOKE mountain_stuck_at=", spot)
+				break
+		last_good = player.global_position
+	print("SMOKE mountain_climb=", mtn_ok, " summit_y=", player.global_position.y)
+	# back down the same path, in reverse
+	var mtn_down := false
+	if mtn_ok:
+		mtn_down = true
+		last_good = player.global_position
+		for k in range(mtn_spots.size() - 1, -1, -1):
+			var spot2: Vector3 = mtn_spots[k][0]
+			if not await _smoke_hop_to(spot2, float(mtn_spots[k][1])):
+				player.global_position = last_good
+				player.velocity = Vector3.ZERO
+				for i in range(15):
+					await get_tree().physics_frame
+				if not await _smoke_hop_to(spot2, float(mtn_spots[k][1])):
+					mtn_down = false
+					print("SMOKE mountain_descent_stuck_at=", spot2)
+					break
+			last_good = player.global_position
+	print("SMOKE mountain_descent=", mtn_down, " end_y=", player.global_position.y)
+	# lake bridge (round 6): walk the castle path's bridge for real —
+	# west step, deck, east step, far-shore meadow
+	player.global_position = Vector3(32.4, 0.3, -64)
+	player.velocity = Vector3.ZERO
+	for i in range(15):
+		await get_tree().physics_frame
+	var bridge_ok := true
+	for spot in [Vector3(36.5, 0.32, -64), Vector3(44, 0.32, -64), Vector3(55.5, -0.05, -64)]:
+		if not await _smoke_hop_to(spot, spot.y):
+			bridge_ok = false
+	print("SMOKE lake_bridge=", bridge_ok, " end=", player.global_position)
+	# hidden puffles (round 6): the crystal at the cave's north mouth,
+	# the red on the climbable mountain's tier-2 ledge, the yellow in
+	# the lake's far-shore stone circle — each grants its colour power
+	# on pickup. One already grabbed on the way (e.g. leaving the cave)
+	# counts as found; the rest are collected here on the spot.
+	var puffle_checks := [
+		[Vector3(-10.5, 0.3, -70.3), "puffle_crystal", "crystal"],
+		[Vector3(-30.5, 3.6, -58.9), "puffle_red", "fire"],
+		[Vector3(58, 0.3, -64), "puffle_yellow", "honey"],
+	]
+	var puffles_ok := true
+	for check in puffle_checks:
+		var still_hidden := false
+		for node in get_tree().get_nodes_in_group("pickup"):
+			if String(node.get_meta("kind")) == String(check[1]):
+				still_hidden = true
+		if not still_hidden:
+			continue
+		player.call("clear_power")
+		player.global_position = check[0]
+		player.velocity = Vector3.ZERO
+		var found_before := puffles_found
+		for i in range(40):
+			await get_tree().physics_frame
+			if puffles_found > found_before:
+				break
+		if puffles_found <= found_before or String(player.get("power")) != String(check[2]):
+			puffles_ok = false
+		player.call("clear_power")
+	print("SMOKE hidden_puffles=", puffles_ok, " found=", puffles_found, "/", _puffle_total)
+	# rooftops (ROUND 8): genuinely walk the run-up buildings —
+	# ground steps up B1, across its roof, a step up to B2's roof,
+	# steps north to B3's roof (the highest), then down the east
+	# step to the annex and the steps back to the ground. Each hop
+	# is retried once from the last good spot, like the mountain.
+	var roof_spots := [
+		[Vector3(29.0, -0.04, -42.0), -0.04],
+		[Vector3(30.3, 0.5, -42.0), 0.5],
+		[Vector3(31.35, 1.05, -42.0), 1.05],
+		[Vector3(32.4, 1.6, -42.0), 1.6],
+		[Vector3(34.5, 2.2, -42.0), 2.2],
+		[Vector3(40.25, 2.75, -42.0), 2.75],
+		[Vector3(44.5, 3.3, -42.0), 3.3],
+		[Vector3(44.5, 3.85, -46.4), 3.85],
+		[Vector3(44.5, 4.38, -47.9), 4.38],
+		[Vector3(44.5, 4.4, -51.5), 4.4],
+		[Vector3(49.6, 3.3, -51.5), 3.3],
+		[Vector3(51.3, 2.2, -51.5), 2.2],
+		[Vector3(52.9, 1.65, -51.5), 1.65],
+		[Vector3(53.9, 1.1, -51.5), 1.1],
+		[Vector3(54.9, 0.55, -51.5), 0.55],
+		[Vector3(57.0, -0.05, -51.5), -0.05],
+	]
+	player.global_position = Vector3(27.5, 0.4, -42.0)
+	player.velocity = Vector3.ZERO
+	for i in range(20):
+		await get_tree().physics_frame
+	var roof_ok := true
+	var roof_last := player.global_position
+	var roof_top_y := 0.0
+	for s in roof_spots:
+		var rspot: Vector3 = s[0]
+		if not await _smoke_hop_to(rspot, float(s[1])):
+			player.global_position = roof_last
+			player.velocity = Vector3.ZERO
+			for i in range(15):
+				await get_tree().physics_frame
+			if not await _smoke_hop_to(rspot, float(s[1])):
+				roof_ok = false
+				print("SMOKE rooftop_stuck_at=", rspot)
+				break
+		roof_last = player.global_position
+		roof_top_y = maxf(roof_top_y, player.global_position.y)
+	print("SMOKE rooftop_traverse=", roof_ok and roof_top_y > 4.2,
+		" highest_y=", roof_top_y, " end_y=", player.global_position.y)
+	# ================= ROUND 9 =================
+	# damage -> heal -> heart jar -> boost -> shield restore
+	player.call("clear_power")
+	player.set("invuln_until", -1.0)
+	player.call("reset_health")
+	var hp_max0 := int(player.get("max_health"))
+	var foes_left := get_tree().get_nodes_in_group("enemy")
+	var foe9 := foes_left[0] as Node3D
+	player.global_position = Vector3(foe9.global_position.x, 0.3, foe9.global_position.z)
+	player.velocity = Vector3.ZERO
+	var dmg_taken := false
+	for i in range(90):
+		await get_tree().physics_frame
+		if int(player.get("health")) < hp_max0:
+			dmg_taken = true
+			break
+	print("SMOKE damage_taken=", dmg_taken, " health=", player.get("health"), "/", hp_max0)
+	# the Berry Bunch inside house B1 mends the heart back
+	player.global_position = Vector3(34.2, 0.4, -43.6)
+	player.velocity = Vector3.ZERO
+	for i in range(60):
+		await get_tree().physics_frame
+		if int(player.get("health")) >= hp_max0:
+			break
+	print("SMOKE heal_item=", int(player.get("health")) >= hp_max0, " health=", player.get("health"))
+	# the Heart Jar in the castle raises max health
+	player.global_position = Vector3(9.6, 0.4, -66.4)
+	player.velocity = Vector3.ZERO
+	for i in range(60):
+		await get_tree().physics_frame
+		if int(player.get("max_health")) > hp_max0:
+			break
+	print("SMOKE heart_jar=", int(player.get("max_health")) == hp_max0 + 1, " max_health=", player.get("max_health"))
+	# the Honey Star treat on the dock gives the speed boost
+	player.global_position = Vector3(40.0, 0.35, -57.9)
+	player.velocity = Vector3.ZERO
+	for i in range(60):
+		await get_tree().physics_frame
+		if bool(player.call("is_boosted")):
+			break
+	print("SMOKE boost_item=", bool(player.call("is_boosted")))
+	# the Crystal Candy inside house B3 restores the shield power
+	player.call("clear_power")
+	player.global_position = Vector3(46.9, 0.4, -53.9)
+	player.velocity = Vector3.ZERO
+	for i in range(60):
+		await get_tree().physics_frame
+		if String(player.get("power")) == "crystal":
+			break
+	print("SMOKE shield_restore=", String(player.get("power")) == "crystal")
+	player.call("clear_power")
+	# enter + exit a house through its door (B1, south door)
+	player.global_position = Vector3(36, 0.3, -36.4)
+	player.velocity = Vector3.ZERO
+	for i in range(15):
+		await get_tree().physics_frame
+	var house_in := await _smoke_hop_to(Vector3(36, 0.0, -42.5), 0.0) \
+		and String(course.call("interior_at", player.global_position)) == "house_cream"
+	var house_out := await _smoke_hop_to(Vector3(36, 0.0, -36.4), 0.0) \
+		and String(course.call("interior_at", player.global_position)) == ""
+	print("SMOKE enter_house=", house_in and house_out, " inside=", house_in, " back_out=", house_out)
+	# enter + exit the fortress keep through its grand door
+	# (a plain steered walk is used here, not the hop helper: the
+	# great hall's long table stands right behind the door, and
+	# the hop helper's jump-in-place habit bonks the door lintel)
+	player.global_position = Vector3(64, 0.3, -95.6)
+	player.velocity = Vector3.ZERO
+	for i in range(15):
+		await get_tree().physics_frame
+	var keep_in := false
+	for i in range(240):
+		await get_tree().physics_frame
+		player.velocity.x = 0.0
+		player.velocity.z = -5.0
+		if String(course.call("interior_at", player.global_position)) == "keep":
+			keep_in = true
+			break
+	var keep_out := false
+	for i in range(240):
+		await get_tree().physics_frame
+		player.velocity.x = 0.0
+		player.velocity.z = 5.0
+		if player.global_position.z > -97.0 and String(course.call("interior_at", player.global_position)) == "":
+			keep_out = true
+			break
+	player.velocity = Vector3.ZERO
+	print("SMOKE enter_keep=", keep_in and keep_out, " inside=", keep_in, " back_out=", keep_out)
+	# ROUND 10: Solo's ceiling rule — a real ceiling overhead in
+	# every enclosed space while the bear stands inside it (a
+	# house, the keep's great hall, the castle room, the cave)
+	var ceil_spots := [
+		[Vector3(36, 0.3, -42.5), "house_cream"],
+		[Vector3(62.3, 0.3, -100.6), "keep"],
+		[Vector3(10.3, 0.3, -64.0), "castle"],
+		[Vector3(-10.5, 0.3, -64.0), "cave"],
+	]
+	var ceil_ok := true
+	var ceil_seen := []
+	for spot in ceil_spots:
+		player.global_position = spot[0]
+		player.velocity = Vector3.ZERO
+		for i in range(10):
+			await get_tree().physics_frame
+		var got := String(course.call("ceiling_overhead", player.global_position))
+		ceil_seen.append(got)
+		if got != String(spot[1]):
+			ceil_ok = false
+	print("SMOKE ceilings_present=", ceil_ok, " seen=", ceil_seen)
+	# ================= COMPANION PUFFLES (sprite rollout) =================
+	# the chapter is in and an unmet companion reads unseen
+	var comp_unseen := dex_status("comp_dripple_classic") == "" and companion_entries().size() == COMPANION_EXPECTED_ENTRIES
+	# EXTRACTION 1: Dripple Classic in the Den Tunnel tube — the
+	# bear approaches slowly and coaxes (treat + hop-along)
+	var tube_home: Vector3 = course.call("companion_home", "tube")
+	var ext1 := await _smoke_coax(tube_home, "comp_dripple_classic")
+	print("SMOKE companion_chapter=", comp_unseen, " entries=", companion_entries().size())
+	print("SMOKE companion_extraction=", ext1 and dex_status("comp_dripple_classic") == "caught",
+		" individuals=", companion_individuals("comp_dripple_classic").size(),
+		" bonus_found=", puffles_found, "/", _puffle_total)
+	# SPOOKED: roll at the Emburr Frozen under the river bridge —
+	# it dives back into hiding and the spot is lost for the attempt
+	var bridge_home: Vector3 = course.call("companion_home", "bridge")
+	# (from the sandy step above the waterline — a swimming bear
+	# cannot roll, and a paddling approach is a gentle one)
+	player.global_position = Vector3(bridge_home.x, bridge_home.y + 0.75, bridge_home.z + 2.6)
+	player.velocity = Vector3.ZERO
+	for i in range(10):
+		await get_tree().physics_frame
+	player.call("set_rolling", true)
+	for i in range(90):
+		await get_tree().physics_frame
+		if String(course.call("companion_state", "bridge")) == "gone":
+			break
+	player.call("set_rolling", false)
+	print("SMOKE companion_spooked=", String(course.call("companion_state", "bridge")) == "gone"
+		and companion_individuals("comp_emburr_frozen").is_empty(),
+		" state=", course.call("companion_state", "bridge"))
+	# a NEW young Dripple wanders back once the bear leaves the area
+	player.global_position = Vector3(0, 0.3, 3.2)
+	player.velocity = Vector3.ZERO
+	await get_tree().create_timer(0.6).timeout
+	var respawned := String(course.call("companion_state", "tube")) == "wild"
+	var ext2 := await _smoke_coax(tube_home, "comp_dripple_classic")
+	print("SMOKE companion_respawn_young=", respawned and ext2,
+		" individuals=", companion_individuals("comp_dripple_classic").size())
+	# RAISE one (adventuring bond — the same grant the coin/flag
+	# hooks use), then the GLITCH DUET at the Nest masters BOTH
+	set_buddy("comp_dripple_classic")
+	_grant_buddy_bond(BOND_MAX)
+	var pair_ready := false
+	var bonds_seen: Array = []
+	for ind in companion_individuals("comp_dripple_classic"):
+		bonds_seen.append(int(ind["bond"]))
+		if int(ind["bond"]) >= BOND_MAX:
+			pair_ready = true
+	pair_ready = pair_ready and bonds_seen.has(0)
+	player.global_position = (course.call("nest_position") as Vector3) + Vector3(0, 0.3, 1.0)
+	player.velocity = Vector3.ZERO
+	for i in range(15):
+		await get_tree().physics_frame
+	var duet_ok := play_static_duet()
+	var all_mastered := duet_ok and _mastered_ids.has("comp_dripple_classic")
+	for ind in companion_individuals("comp_dripple_classic"):
+		all_mastered = all_mastered and bool(ind["mastered"])
+	print("SMOKE glitch_duet=", all_mastered, " pair_ready=", pair_ready, " bonds=", bonds_seen)
+	# the Mastered companion as battle buddy, Sparkle and all
+	set_buddy("comp_dripple_classic")
+	for i in range(10):
+		await get_tree().physics_frame
+	print("SMOKE mastered_buddy=", String(course.call("buddy_type")) == "comp_dripple_classic" and bool(course.call("buddy_mastered")),
+		" buddy=", course.call("buddy_type"), " mastered=", course.call("buddy_mastered"))
+	# bonus accounting: total includes the 4 companion spots; the
+	# flag (checked below) never asks for any of them
+	print("SMOKE companion_bonus_total=", _puffle_total == 7, " total=", _puffle_total)
+	# catch a wild puffle with a tossed Honey Orb (Bobble, calm),
+	# then the Beardex must show it Caught
+	var bobble_seen := false
+	var catch_ok := await _smoke_catch("pb_classic_common")
+	bobble_seen = _seen_ids.has("pb_classic_common")
+	print("SMOKE catch_puffle=", catch_ok, " caught=", caught_count)
+	print("SMOKE beardex_caught=", catch_ok and bobble_seen and dex_status("pb_classic_common") == "caught")
+	# the Beardex holds EVERY SpriteHollow family — count vs source
+	print("SMOKE beardex_roster=", _dex_base_entries == DEX_EXPECTED_ENTRIES and _dex_base_families == DEX_EXPECTED_FAMILIES,
+		" entries=", _dex_base_entries, " families=", _dex_base_families)
+	print("SMOKE beardex_companions=", companion_entries().size() == COMPANION_EXPECTED_ENTRIES and _dex_family_by_key.has("companions"),
+		" companion_entries=", companion_entries().size(), " total_entries=", _dex_entries.size(), " total_families=", _dex_families.size())
+	# habitat lines carry real SpriteHollow world names
+	var dom_air := dex_domain_of("sp_air")
+	print("SMOKE beardex_worlds=", _world_names.has(dom_air) and dom_air != "" and dex_habitat_line("sp_air").contains(dom_air),
+		" sp_air_domain=", dom_air, " course_world=", _course_world)
+	# catch the Fire Sprite Puffle too (it only bolts from a RUNNING
+	# bear — a still bear's orb lands) and make it the battle buddy
+	var fire_ok := await _smoke_catch("sp_fire")
+	set_buddy("sp_fire")
+	print("SMOKE buddy_set=", fire_ok and String(course.call("buddy_type")) == "sp_fire")
+	# the portal is DARK and useless before the boss falls (Solo's rule)
+	player.global_position = Vector3(3.6, 3.9, -90.4)
+	player.velocity = Vector3.ZERO
+	for i in range(15):
+		await get_tree().physics_frame
+	var trav_before := _travels
+	for i in range(70):
+		await get_tree().physics_frame
+		var to_ring := Vector3(3.6, 3.6, -93.0) - player.global_position
+		to_ring.y = 0
+		if to_ring.length() > 0.4:
+			player.velocity.x = to_ring.normalized().x * 5.0
+			player.velocity.z = to_ring.normalized().z * 5.0
+	print("SMOKE portal_locked_before_boss=", String(course.call("portal_state")) == "locked" and _travels == trav_before,
+		" state=", course.call("portal_state"))
+	# the boss fight: first let the BUDDY's skill land a hit from a
+	# safe distance, then roll in and finish it with the bear
+	player.global_position = Vector3(0, 3.8, -85.9)
+	player.velocity = Vector3.ZERO
+	for i in range(20):
+		await get_tree().physics_frame
+	var hp_prev := int(course.call("boss_hp"))
+	var bear_hit := false
+	var buddy_hit := false
+	var fight_frames := 0
+	# phase 0: hold position near the boss (re-staged if a
+	# shockwave knocks the bear off the plaza) until the buddy's
+	# skill lands a hit of its own
+	while fight_frames < 3600 and not buddy_hit and bool(course.call("boss_alive")):
+		fight_frames += 1
+		await get_tree().physics_frame
+		var hp_now0 := int(course.call("boss_hp"))
+		if hp_now0 < hp_prev:
+			if String(course.call("boss_last_source")) == "buddy":
+				buddy_hit = true
+			elif String(course.call("boss_last_source")) == "bear":
+				bear_hit = true
+			hp_prev = hp_now0
+		if fight_frames % 240 == 0 and (player.global_position.z > -84.5 or player.global_position.y < 3.3):
+			player.global_position = Vector3(0, 3.8, -85.9)
+			player.velocity = Vector3.ZERO
+	# phase 1: roll straight into the boss, re-aimed every REAL
+	# physics frame, hopping any step the way a player would
+	player.call("set_rolling", true)
+	var prev_pos := player.global_position
+	var stuck := 0
+	while fight_frames < 14000 and bool(course.call("boss_alive")):
+		fight_frames += 1
+		await get_tree().physics_frame
+		var hp_now1 := int(course.call("boss_hp"))
+		if hp_now1 < hp_prev:
+			if String(course.call("boss_last_source")) == "buddy":
+				buddy_hit = true
+			elif String(course.call("boss_last_source")) == "bear":
+				bear_hit = true
+			hp_prev = hp_now1
+		var boss_nodes := get_tree().get_nodes_in_group("boss")
+		if boss_nodes.is_empty():
+			break
+		var bp1 := (boss_nodes[0] as Node3D).global_position
+		var to_b := bp1 - player.global_position
+		to_b.y = 0
+		if to_b.length() > 0.6:
+			player.velocity.x = to_b.normalized().x * 9.0
+			player.velocity.z = to_b.normalized().z * 9.0
+		var moved := Vector2(player.global_position.x - prev_pos.x, player.global_position.z - prev_pos.z).length()
+		prev_pos = player.global_position
+		if player.is_on_floor() and moved < 0.02 and to_b.length() > 1.2:
+			stuck += 1
+			if stuck > 12:
+				player.velocity.y = 8.2
+				stuck = 0
+		else:
+			stuck = 0
+	player.call("set_rolling", false)
+	print("SMOKE boss_fight=", not bool(course.call("boss_alive")) and bear_hit and buddy_hit and bool(course.call("gate_open")),
+		" bear_hit=", bear_hit, " buddy_hit=", buddy_hit, " gate_open=", course.call("gate_open"),
+		" frames=", fight_frames)
+	# with the boss down, the portal stands OPEN by the flag
+	print("SMOKE portal_open_after_boss=", String(course.call("portal_state")) == "open")
+	# walk the flag (the level still clears the classic way)
+	await _smoke_hop_to(Vector3(0, 3.6, -93.8), 3.6)
+	# step through the portal: travel happens, the ring is gone
+	player.global_position = Vector3(3.6, 3.9, -90.4)
+	player.velocity = Vector3.ZERO
+	for i in range(15):
+		await get_tree().physics_frame
+	trav_before = _travels
+	for i in range(220):
+		await get_tree().physics_frame
+		if _travels > trav_before:
+			break
+		var to_ring2 := Vector3(3.6, 3.6, -93.0) - player.global_position
+		to_ring2.y = 0
+		if to_ring2.length() > 0.4:
+			player.velocity.x = to_ring2.normalized().x * 5.0
+			player.velocity.z = to_ring2.normalized().z * 5.0
+	print("SMOKE portal_travel=", _travels > trav_before and String(course.call("portal_state")) == "gone",
+		" travels=", _travels, " state=", course.call("portal_state"))
+	# flag-gated configuration: rebuild the portal in "flag" mode —
+	# dark until the flag is touched, then it lights and works.
+	# (The boss is finished off first if it somehow survived: its
+	# gate wall belongs to the boss encounter, not to this test.)
+	if bool(course.call("boss_alive")):
+		course.call("damage_boss", 99, "bear")
+		for i in range(30):
+			await get_tree().physics_frame
+	course.call("reset_portal", "flag")
+	player.global_position = Vector3(3.6, 3.9, -90.4)
+	player.velocity = Vector3.ZERO
+	for i in range(15):
+		await get_tree().physics_frame
+	trav_before = _travels
+	for i in range(60):
+		await get_tree().physics_frame
+		var to_ring3 := Vector3(3.6, 3.6, -93.0) - player.global_position
+		to_ring3.y = 0
+		if to_ring3.length() > 0.4:
+			player.velocity.x = to_ring3.normalized().x * 5.0
+			player.velocity.z = to_ring3.normalized().z * 5.0
+	var flag_locked := String(course.call("portal_state")) == "locked" and _travels == trav_before
+	player.global_position = Vector3(0, 3.9, -93.8)
+	player.velocity = Vector3.ZERO
+	for i in range(25):
+		await get_tree().physics_frame
+	var flag_opened := String(course.call("portal_state")) == "open"
+	player.global_position = Vector3(3.6, 3.9, -90.4)
+	player.velocity = Vector3.ZERO
+	for i in range(15):
+		await get_tree().physics_frame
+	for i in range(220):
+		await get_tree().physics_frame
+		if _travels > trav_before:
+			break
+		var to_ring4 := Vector3(3.6, 3.6, -93.0) - player.global_position
+		to_ring4.y = 0
+		if to_ring4.length() > 0.4:
+			player.velocity.x = to_ring4.normalized().x * 5.0
+			player.velocity.z = to_ring4.normalized().z * 5.0
+	print("SMOKE portal_flag_gate=", flag_locked and flag_opened and _travels > trav_before and String(course.call("portal_state")) == "gone",
+		" locked_first=", flag_locked, " opened_by_flag=", flag_opened)
+	# flag check: teleport next to the flag
+	player.global_position = Vector3(0, 3.9, -92.6)
+	player.velocity = Vector3.ZERO
+	for i in range(50):
+		await get_tree().physics_frame
+	print("SMOKE flag_cleared=", cleared, " coins=", coins, " stars=", star_coins)
+	print("SMOKE_DONE")
+	get_tree().quit()
+
+## COMPANIONS: stand the bear still near a wild companion's home
+## and let the coax build trust (course._update_companions does the
+## work — treat toss, hop-along, extraction). True on extraction.
+func _smoke_coax(home: Vector3, dex_id: String) -> bool:
+	var before := companion_individuals(dex_id).size()
+	player.global_position = Vector3(home.x, home.y + 0.2, home.z + 1.4)
+	player.velocity = Vector3.ZERO
+	var waited := 0.0
+	while waited < 6.0:
+		await get_tree().create_timer(0.25).timeout
+		waited += 0.25
+		if companion_individuals(dex_id).size() > before:
+			return true
+		if player.global_position.distance_to(home) > 2.1:
+			player.global_position = Vector3(home.x, home.y + 0.2, home.z + 1.4)
+			player.velocity = Vector3.ZERO
+	return companion_individuals(dex_id).size() > before
+
+## ROUND 9: stand the bear still, south of a wild puffle, and toss
+## a Honey Orb at it. A still bear scares nobody — even the
+## skittish types only bolt from a bear who RUNS at them.
+func _smoke_catch(type_id: String) -> bool:
+	var node: Node3D = null
+	for n in get_tree().get_nodes_in_group("wild_puffle"):
+		if String(n.get_meta("type_id")) == type_id:
+			node = n
+	if node == null:
+		return _caught_ids.has(type_id) # already caught earlier
+	var p := node.global_position
+	player.global_position = Vector3(p.x, p.y + 0.35, p.z + 2.7)
+	player.velocity = Vector3.ZERO
+	for i in range(8):
+		await get_tree().physics_frame
+	_update_seen()
+	# re-aim on the puffle's fresh position (it wanders), then toss
+	if is_instance_valid(node):
+		p = node.global_position
+		player.global_position = Vector3(p.x, p.y + 0.35, p.z + 2.4)
+		player.velocity = Vector3.ZERO
+		for i in range(5):
+			await get_tree().physics_frame
+	player.call("face_direction", PI)
+	var before := caught_count
+	player.call("toss_honey_orb")
+	for i in range(160):
+		await get_tree().physics_frame
+		if caught_count > before:
+			return true
+	return false
+
+func _smoke_power(item_kind: String, ground_pos: Vector3, expect: String) -> void:
+	player.call("clear_power")
+	player.global_position = ground_pos
+	player.velocity = Vector3(0, 9.6, 0)
+	for i in range(260):
+		await get_tree().physics_frame
+		if String(player.get("power")) == expect:
+			break
+		if i >= 30 and i % 12 == 0:
+			# the item was tossed toward the bear and landed bobbing —
+			# step onto wherever it is now (mid-air catch works too)
+			var items := get_tree().get_nodes_in_group("power_item")
+			if items.size() > 0:
+				var ip := (items[0] as Node3D).global_position
+				player.global_position = Vector3(ip.x, ip.y - 0.3, ip.z)
+				player.velocity = Vector3.ZERO
+	print("SMOKE power_", item_kind, "=", String(player.get("power")), " (expected ", expect, ")")
+
+## Steer the bear to a spot for real: run toward it every physics frame.
+## Jumps happen when the target surface is higher, or when the bear
+## stops making progress (rammed against a step on the way down) — a
+## full-speed jump as the default would sail clean over a narrow step
+## on the way DOWN, where descending should mean walking off the edge
+## and dropping. Horizontal speed is killed while airborne above the
+## spot so the bear drops onto it instead of overshooting. Used by the
+## mountain climb check — the bear genuinely walks and jumps the whole
+## path, no teleporting mid-climb.
+func _smoke_hop_to(target: Vector3, top_y: float) -> bool:
+	var frames := 0
+	var best_flat := 1e9
+	var stall := 0
+	while frames < 170:
+		await get_tree().physics_frame
+		frames += 1
+		var p := player.global_position
+		var flat := Vector2(target.x - p.x, target.z - p.z)
+		if player.is_on_floor() and absf(p.y - top_y) < 0.42 and flat.length() < 0.95:
+			return true
+		# always keep steering until arrived: a "close enough" dead zone
+		# deadlocks when the bear is perched on a step edge at the wrong
+		# height (right spot, wrong surface) — steering pushes it off
+		if flat.length() > 0.02:
+			var dir := flat.normalized()
+			var spd := 6.4
+			if not player.is_on_floor() and p.y > top_y + 0.15 and flat.length() < 0.9:
+				spd = 0.0 # above the spot: drop onto it, don't sail over
+			player.velocity.x = dir.x * spd
+			player.velocity.z = dir.y * spd
+		# progress tracking: if the distance stops shrinking, the bear is
+		# rammed against something (e.g. on the way down, the next step
+		# up blocks the straight line) — a jump unsticks it, like a
+		# player would. While distance keeps shrinking, no jumping:
+		# descending is walking off edges and dropping.
+		if flat.length() < best_flat - 0.05:
+			best_flat = flat.length()
+			stall = 0
+		else:
+			stall += 1
+		if player.is_on_floor() and (top_y > p.y + 0.15 or stall > 40):
+			player.velocity.y = 9.8
+			stall = -30
+			best_flat = flat.length()
+	return false
+
+# ------------------------------------------------------------------- capture
+func _run_capture() -> void:
+	player.set("input_enabled", false)
+	get_window().size = Vector2i(1280, 720)
+	await get_tree().create_timer(0.8).timeout
+	var out := _out_dir
+	if out == "":
+		out = "/tmp"
+	# 1 — bear close-up at the start, facing the camera
+	await _stage(Vector3(1.3, 0.15, -0.5), 0.0)
+	await _take(Vector3(2.6, 1.5, 3.0), Vector3(1.25, 0.8, -0.5), out + "/3d-proof-bear.png")
+	# 2 — mid-course: the long course stretching ahead (ROUND 8:
+	# camera lowered and pushed in a touch, so LAND fills the
+	# frame the way it does in gameplay — fields and woods in the
+	# mid-distance, the solid ring on the horizon)
+	await _stage(Vector3(1.3, 1.95, -19.5), PI)
+	await _take(Vector3(6.4, 5.0, -6.5), Vector3(-0.5, 1.2, -46), out + "/3d-proof-course.png")
+	# 3 — at the flag
+	await _stage(Vector3(1.5, 3.75, -92.2), 0.5)
+	await _take(Vector3(5.4, 6.6, -87.4), Vector3(0.1, 5.2, -93.7), out + "/3d-proof-flag.png")
+	# 4 — the secret ledge, revealed
+	await _stage(Vector3(8.3, 1.3, -46.3), 2.2)
+	await _take(Vector3(11.8, 3.4, -38.2), Vector3(6.9, 1.65, -44.5), out + "/3d-proof-secret.png")
+	# 5 — the swim dip: bear paddling in the side pool
+	await _stage(Vector3(-6.8, -0.7, -3.4), 0.85)
+	for i in range(25):
+		await get_tree().physics_frame
+	await _take(Vector3(-5.4, 1.7, 2.8), Vector3(-7.0, -1.0, -4.2), out + "/3d-proof-swim.png")
+	# 6 — power-ups: fire bear on the enemy flats, honey pot + crystal behind
+	await _stage(Vector3(0.2, 0.15, -64), 1.9)
+	player.call("apply_power", "fire")
+	player.call("toss_fireball")
+	await get_tree().create_timer(0.12).timeout
+	player.call("toss_fireball")
+	await get_tree().create_timer(0.12).timeout
+	player.call("toss_fireball")
+	await get_tree().create_timer(0.16).timeout
+	await _take(Vector3(0.7, 2.5, -56.6), Vector3(0.0, 1.4, -64.5), out + "/3d-proof-powerups.png")
+	# 7 — the Bear Den Keep from the enemy flats
+	player.call("clear_power")
+	await _take(Vector3(1.2, 2.6, -60.5), Vector3(10.8, 1.5, -64.2), out + "/3d-proof-castle.png")
+	# 8 — inside the keep: bear on the rug in the torchlight
+	await _stage(Vector3(10.1, 0.15, -62.8), 2.7)
+	await _take(Vector3(8.1, 1.8, -61.5), Vector3(11.9, 0.75, -65.3), out + "/3d-proof-inside.png")
+	# 9 — the toss: bonk the Paw Block and photograph the berry mid-arc
+	# out of its mouth, arcing toward the bear (items only become
+	# collectible once they have flown clear of the mouth, so the arc
+	# is still in the air at this moment)
+	await _stage(Vector3(2.6, 0.05, -8), 0.0)
+	player.velocity = Vector3(0, 9.6, 0)
+	for i in range(90):
+		await get_tree().physics_frame
+		if get_tree().get_nodes_in_group("power_item").size() > 0:
+			break
+	await get_tree().create_timer(0.12).timeout
+	await _take(Vector3(0.7, 1.45, -4.3), Vector3(2.62, 1.70, -7.7), out + "/3d-proof-toss.png")
+	player.call("clear_power")
+	# 10 — mid-roll on the enemy flats, tucked into a ball (auto_forward
+	# only drives the bear while input is enabled, so enable it briefly)
+	await _stage(Vector3(0.4, 0.15, -57.4), PI)
+	player.set("input_enabled", true)
+	player.call("set_rolling", true)
+	player.set("auto_forward", true)
+	for i in range(15):
+		await get_tree().physics_frame
+	player.call("clear_power")
+	await _take(Vector3(-4.4, 2.0, -53.5), Vector3(0.2, 0.5, -59.3), out + "/3d-proof-roll.png")
+	player.set("auto_forward", false)
+	player.call("set_rolling", false)
+	player.set("input_enabled", false)
+	# 11 — the bridge: a real bridge over the river channel (round 3)
+	await _stage(Vector3(0, 2.85, -29.5), PI)
+	await _take(Vector3(6.8, 4.6, -21.5), Vector3(0, 1.8, -29.8), out + "/3d-proof-bridge.png")
+	# 12 — close on the water: surface, sandy shallows, stone pier
+	await _take(Vector3(5.8, 3.2, -23.8), Vector3(-1.0, 1.1, -30.8), out + "/3d-proof-water.png")
+	# 13 — the cave: bear inside the hill tunnel, shot from the south
+	# mouth, offset so the coin line doesn't block the bear
+	await _stage(Vector3(-10.5, 0.15, -62.6), 0.0)
+	await _take(Vector3(-9.85, 1.35, -58.4), Vector3(-10.6, 0.7, -63.0), out + "/3d-proof-cave.png")
+	# 14 — the walkable hill: bear on the summit, tunnel mouth below
+	await _stage(Vector3(-10.5, 3.95, -64.0), 0.6)
+	await _take(Vector3(-3.0, 5.4, -52.0), Vector3(-10.6, 2.0, -63.5), out + "/3d-proof-hill.png")
+	# 15 — the mountains (round 4): bear on the climbable mountain's
+	# summit, the whole terraced peak below him and the snow-capped
+	# range behind
+	await _stage(Vector3(-27.6, 6.82, -63.8), 0.9)
+	await _take(Vector3(-16.0, 11.0, -46.0), Vector3(-28.0, 5.0, -64.5), out + "/3d-proof-mountains.png")
+	# 16 — the land (round 6; ROUND 8 reframe): the wide green
+	# country from the south-east, closer and lower than round 7 —
+	# the lake with its bridge in the middle distance, the castle
+	# and course behind it, the rooftop buildings in the left
+	# foreground, the fortress at the end of its road on the right,
+	# and the solid ring on the horizon. Water only in its places:
+	# the lake, the river, the ponds. The bear stands on the lake
+	# bridge.
+	await _stage(Vector3(44, 0.5, -64), 0.7)
+	await _take(Vector3(66.0, 7.5, -28.0), Vector3(34.0, 0.5, -66.0), out + "/3d-proof-land.png")
+	# 17 — the rooftops (ROUND 8): the bear on the tower house's
+	# roof — the highest of the run-up buildings — with the whole
+	# cluster below him, the roads running past, and the fortress
+	# standing at the end of its road in the background
+	await _stage(Vector3(44.5, 4.55, -51.5), 0.7)
+	await _take(Vector3(28.0, 6.5, -28.0), Vector3(45.0, 3.0, -50.0), out + "/3d-proof-rooftops.png")
+	# ---- ROUND 9 shots ----
+	# 18: inside house B1 — rug, table, chairs, lamp, shelf, coins
+	await _stage(Vector3(35.0, 0.15, -43.2), 2.6)
+	await _take(Vector3(38.4, 1.65, -39.7), Vector3(34.2, 0.6, -43.6), out + "/3d-proof-interior-house.png")
+	# 19: inside the fortress keep — the great hall, framed a
+	# touch higher than round 9 so the new timber ceiling
+	# (ROUND 10) shows across the top of the shot
+	_msg_label.visible = false
+	await _stage(Vector3(62.9, 0.15, -100.9), 2.8)
+	await _take(Vector3(66.4, 1.6, -100.2), Vector3(62.4, 2.0, -103.8), out + "/3d-proof-interior-keep.png")
+	# 20: an item find — the bear by the Honey Pot inside house B2,
+	# hearts showing 2 of 3 so the heal matters (camera inside B2)
+	_msg_label.visible = false
+	player.set("health", 2)
+	_on_health_changed(2, int(player.get("max_health")))
+	await _stage(Vector3(42.2, 0.15, -41.6), 2.2)
+	await _take(Vector3(46.9, 1.6, -44.3), Vector3(42.8, 0.5, -41.0), out + "/3d-proof-item-find.png")
+	player.call("reset_health")
+	# 21: the catch — the bear tosses a Honey Orb at Bobble in the
+	# south meadow (shot taken a breath after the toss)
+	var bobble: Node3D = null
+	for n in get_tree().get_nodes_in_group("wild_puffle"):
+		if String(n.get_meta("type_id")) == "pb_classic_common":
+			bobble = n
+	if bobble != null:
+		var bp := bobble.global_position
+		await _stage(Vector3(bp.x + 0.4, bp.y + 0.15, bp.z + 2.9), PI)
+		player.call("toss_honey_orb")
+		await get_tree().create_timer(0.16).timeout
+		await _take(Vector3(bp.x + 3.4, bp.y + 1.5, bp.z + 3.4), Vector3(bp.x, bp.y + 0.3, bp.z), out + "/3d-proof-catch.png")
+	# 22: the Beardex, open on the Classic family with Bobble caught
+	_on_puffle_caught("pb_classic_common")
+	_dex_family = "classic"
+	_dex_panel.visible = true
+	_refresh_dex()
+	await _take(Vector3(6, 3.2, 7), Vector3(0, 0.8, -2), out + "/3d-proof-beardex.png")
+	# 23: the Beardex on the Sprite family — the Fire Sprite
+	# Puffle's page shows its skill line
+	_on_puffle_caught("sp_fire")
+	_dex_family = "sprite-core"
+	_refresh_dex()
+	await _take(Vector3(6, 3.2, 7), Vector3(0, 0.8, -2), out + "/3d-proof-beardex-skill.png")
+	_dex_panel.visible = false
+	# 24: the boss fight — bear + Fire buddy vs the giant Boss
+	# Sprite Puffle, its health bar already dented by the buddy
+	course.call("reset_boss")
+	set_buddy("sp_fire")
+	await _stage(Vector3(1.9, 3.75, -85.7), PI)
+	course.call("damage_boss", 3, "buddy")
+	await _take(Vector3(7.6, 6.8, -80.0), Vector3(-0.5, 4.2, -89.5), out + "/3d-proof-boss.png")
+	_boss_holder.visible = false
+	# 25: the portal LOCKED (ROUND 10) — Solo's round brick ring
+	# near-dark and dormant, the swirl asleep: the comparison
+	# shot for the open portal below, same camera, same bear
+	_msg_label.visible = false
+	course.call("reset_portal", "boss")
+	course.call("capture_drop_gate") # the raised gate hides the ring from this camera; stage it down, portal stays locked
+	await _stage(Vector3(3.6, 3.75, -90.2), PI)
+	await _take(Vector3(7.6, 5.9, -88.6), Vector3(3.4, 4.7, -93.2), out + "/3d-proof-portal-locked.png")
+	# 26: the portal OPEN — the swirling energy surface lit, the
+	# halo glowing, motes rising, the bear about to step through
+	course.call("capture_open_portal")
+	await _stage(Vector3(3.6, 3.75, -90.2), PI)
+	await get_tree().create_timer(1.4).timeout # let the spark motes get flowing
+	await _take(Vector3(7.6, 5.9, -88.6), Vector3(3.4, 4.7, -93.2), out + "/3d-proof-portal.png")
+	# 27: inside the hill cave (ROUND 10) — rock all around and
+	# overhead: the ceiling skin closes the corridor, stalactites
+	# and crystals below it, no sky from inside
+	await _stage(Vector3(-10.5, 0.15, -61.5), PI)
+	await _take(Vector3(-9.6, 1.5, -59.8), Vector3(-10.6, 1.35, -65.5), out + "/3d-proof-cave-ceiling.png")
+	# ---- COMPANION PUFFLES shots (sprite rollout) ----
+	# 28: the wild Dripple in the Den Tunnel tube — the real GLB
+	_dex_panel.visible = false
+	await _stage(Vector3(1.25, 2.85, -42.6), PI)
+	await _take(Vector3(0.6, 3.7, -39.4), Vector3(0, 2.95, -44.3), out + "/3d-proof-companion-tunnel.png")
+	# 29: the Glitch Nest on the secret ledge — stage a young + a
+	# raised Dripple, play the duet, and shoot the Mastered buddy
+	# (crown of light + sparkle) beside the bear at the Nest
+	_on_companion_extracted("comp_dripple_classic", "tube")
+	_on_companion_extracted("comp_dripple_classic", "tube")
+	set_buddy("comp_dripple_classic")
+	_grant_buddy_bond(BOND_MAX)
+	await _stage((course.call("nest_position") as Vector3) + Vector3(0, 0.25, 1.1), 2.4)
+	play_static_duet()
+	await get_tree().create_timer(0.5).timeout
+	await _take(Vector3(11.6, 3.6, -38.6), Vector3(7.0, 1.7, -44.2), out + "/3d-proof-glitch-nest.png")
+	# 30: the Beardex open on the Companion Puffles chapter
+	_dex_family = "companions"
+	_dex_panel.visible = true
+	_refresh_dex()
+	await _take(Vector3(6, 3.2, 7), Vector3(0, 0.8, -2), out + "/3d-proof-beardex-companions.png")
+	_dex_panel.visible = false
+	print("CAPTURE_DONE")
+	get_tree().quit()
+
+func _stage(pos: Vector3, yaw: float) -> void:
+	coins = 0
+	star_coins = 0
+	_update_hud()
+	player.global_position = pos
+	player.velocity = Vector3.ZERO
+	player.call("face_direction", yaw)
+	for i in range(30):
+		await get_tree().physics_frame
+
+func _take(cam_pos: Vector3, look: Vector3, path: String) -> void:
+	camera.global_position = cam_pos
+	camera.look_at(look, Vector3.UP)
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	var err := img.save_png(path)
+	print("SHOT ", path, " err=", err, " size=", img.get_size())
