@@ -17,7 +17,9 @@ This plan tracks the work required to turn the uploaded Godot 4.4 proof project 
 - [x] Replace the Bear Dex battle-buddy action with a keepsake-only notice.
 - [x] Disable course-side follower spawning, following, and automatic companion combat through compatibility stubs.
 - [x] Change the boss smoke assertion to expect bear-only damage and no companion damage.
-- [ ] Run Godot import, parser, and headless smoke checks. These have not yet been run; do not treat historical log files as fresh verification.
+- [ ] Run Godot import, parser, and headless smoke checks. A GitHub Actions workflow has been added, but no run has appeared yet; do not treat historical log files as fresh verification.
+- [x] Add a ConfigFile-based save foundation for coins, Star Coins, clear state, portal travel count, caught/seen Puffles, and extracted hiding spots.
+- [x] Restore saved counters and course-clear HUD state on launch.
 
 ## Remaining implementation work
 
