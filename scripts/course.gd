@@ -3982,3 +3982,10 @@ func spawn_cosmos_dish_powerup(dish_id: int, at: Vector3) -> void:
 	if not _power_items.is_empty():
 		_power_items.back().set_meta("dish_id", dish_id)
 		_power_items.back().set_meta("dish_name", String(dish.get("name", "Cosmic Dish")))
+
+
+func set_cosmos_world_id(world_id: int) -> void:
+	_cosmos_world_id = posmod(maxi(world_id, 1) - 1, ArmyverseCosmosScript.WORLD_COUNT) + 1
+
+func get_cosmos_world_id() -> int:
+	return _cosmos_world_id
