@@ -9,7 +9,6 @@ const PlayerScript := preload("res://scripts/player.gd")
 const CourseScript := preload("res://scripts/course.gd")
 const ClimateScript := preload("res://scripts/world_climate.gd")
 const ArmyverseCosmosScript := preload("res://scripts/armyverse_cosmos.gd")
-const PuffleModelLibrary := preload("res://scripts/puffle_model_library.gd")
 
 var player: CharacterBody3D
 var course: Node3D
@@ -2076,21 +2075,21 @@ func _run_smoke() -> void:
 			habitat_registry_ok = false
 		print("SMOKE habitat_", habitat_key, "_encounter=", habitat_pick.get("id", "MISSING"))
 	print("SMOKE habitat_registry_all_biomes=", habitat_registry_ok)
-	# Validate every imported Candy Rush / Puffle Rush GLB family assignment.
-	var model_report: Dictionary = PuffleModelLibrary.validate_library()
+	# Validate the unified 300-family Candy Rush / Puffle Rush model registry.
+	var model_factory = PuffleModelFactoryScript.new()
+	var model_report: Dictionary = model_factory.validate_model_library()
 	print("SMOKE puffle_model_library_ok=", model_report.get("ok", false),
 		" families=", model_report.get("families", 0),
 		" unique_models=", model_report.get("models", 0),
 		" missing=", model_report.get("missing", []))
 	var model_samples_ok := true
 	for sample_id in [1, 30, 301, 4500, 9000]:
-		var sample_model: Node3D = PuffleModelLibrary.instantiate_species(sample_id, "legendary")
+		var sample_model: Node3D = model_factory.build_for_species(sample_id, -1, "legendary")
 		if sample_model == null:
 			model_samples_ok = false
 		else:
 			sample_model.free()
 	print("SMOKE puffle_species_model_samples=", model_samples_ok)
-
 	# jump check
 	var y0 := player.global_position.y
 	player.velocity.y = 9.8
