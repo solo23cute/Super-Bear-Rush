@@ -26,6 +26,10 @@ The 13 original GLB filenames are represented under `assets/companions/` as `.gl
 
 GitHub Actions runs `python3 tools/verify_models.py`. That check confirms all 13 model payloads decode as valid GLB v2 files with mesh POSITION accessors and embedded face-atlas images. The current CI run does not compare the decoded model geometry against an external source GLB because the reference model is not included in this repository. Do not describe that as a source-identity comparison.
 
+## Data reconciliation gap
+
+The archive's Bear Dex contains 591 entries across 96 families and 23 named worlds; its companion data contains another 160 entries. A separately recovered legacy APK catalogue contains 487 records across SpriteHollow, Puffle Rush, and Candy Rush. These are different datasets and schemas: do not add them together or deduplicate by display name alone. Reconcile stable IDs, family/source provenance, and the README's intended canonical roster before expanding the collection.
+
 ## Backup status
 
 The original ZIP remains available in the user's ChatGPT Library. It is not committed as a binary ZIP in this repository. The GitHub branch contains the extracted project files and text-encoded model/screenshot assets.
