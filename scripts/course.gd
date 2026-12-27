@@ -1,4 +1,6 @@
 extends Node3D
+
+const PuffleModelFactoryScript := preload("res://scripts/puffle_model_factory.gd")
 ## Super Bear Run 3D proof — course builder.
 ## One continuous 3D-Land-style course, ~100 units long (the 2D game's
 ## levels are one ~16-unit screen): start plaza -> steps -> bridge over
@@ -734,16 +736,49 @@ func _crown_of_light() -> Node3D:
 	return root
 
 func _companion_visual(c: Dictionary, mastered: bool) -> Node3D:
-	var stem := String(c.get("mastered_model", "")) if mastered else String(c["model"])
-	if mastered and stem == "":
-		stem = String(c["model"])
-	var vis := _load_companion_model(stem)
+	var vis: Node3D = null
+	# SpriteHollow's 9,000 procedural species use one shared Candy Rush /
+	# Puffle Rush GLB archetype per family, with individual palette and rarity.
+	if c.has("species_id"):
+		var factory := PuffleModelFactoryScript.new()
+		vis = factory.build_for_species(
+			int(c.get("species_id", 1)),
+			int(c.get("family_id", -1)),
+			String(c.get("rarity", "common"))
+		)
 	if vis == null:
-		vis = _make_puffle_visual(c["body"], c["tuft"])
+		var stem := String(c.get("mastered_model", "")) if mastered else String(c.get("model", ""))
+		if mastered and stem == "":
+			stem = String(c.get("model", ""))
+		vis = _load_companion_model(stem)
+	if vis == null:
+		vis = _make_puffle_visual(c.get("body", Color(0.55, 0.72, 0.92)), c.get("tuft", Color(0.9, 0.9, 1.0)))
 		vis.position.y = 0.34
 	if mastered:
 		vis.add_child(_crown_of_light())
 	return vis
+
+## Runtime spawn hook for SpriteHollow's 300 families.
+func spawn_spritehollow_species(species_data: Dictionary, at: Vector3) -> Node3D:
+	var species_id := int(species_data.get("species_id", species_data.get("id", 1)))
+	var family_id := int(species_data.get("family_id", ((species_id - 1) % 300) + 1))
+	var visual_data := species_data.duplicate(true)
+	visual_data["species_id"] = species_id
+	visual_data["family_id"] = family_id
+	var node := Node3D.new()
+	node.position = at
+	node.add_child(_companion_visual(visual_data, false))
+	node.add_to_group("wild_puffle")
+	var type_id := "spritehollow_%04d" % species_id
+	node.set_meta("type_id", type_id)
+	add_child(node)
+	_wilds.append({
+		"node": node, "id": type_id, "home": at, "ground_y": at.y,
+		"skittish": String(species_data.get("rarity", "common")) in ["mythic", "ancient", "divine", "cosmic", "celestial"],
+		"skill": String(species_data.get("ability", "cheer")), "fleeing": false,
+		"target": at, "wait": randf() * 2.0, "hop": randf() * TAU,
+	})
+	return node
 
 func _spawn_companion(c: Dictionary, generation: int) -> void:
 	var node := Node3D.new()
