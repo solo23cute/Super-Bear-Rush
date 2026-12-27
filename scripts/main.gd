@@ -103,6 +103,8 @@ var _hud_layer: CanvasLayer
 var _start_layer: CanvasLayer
 var _loading_layer: CanvasLayer
 var _menu_active := false
+var _paused := false
+var _pause_layer: CanvasLayer
 
 # checkpoint z thresholds -> respawn point (checked in order)
 var _checkpoints := [
@@ -113,6 +115,8 @@ var _checkpoints := [
 ]
 
 func _ready() -> void:
+	# The main controller remains active to receive Resume while the scene tree is paused.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	for a in OS.get_cmdline_user_args():
 		if a == "--capture":
 			_capture_mode = true
@@ -124,6 +128,7 @@ func _ready() -> void:
 	_load_beardex()
 	course = CourseScript.new()
 	add_child(course)
+	course.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_puffle_total = int(course.call("puffle_total"))
 	course.connect("pickup_collected", _on_pickup)
 	course.connect("power_collected", _on_power_collected)
@@ -139,12 +144,14 @@ func _ready() -> void:
 	player.add_to_group("player")
 	player.position = Vector3(0, 0.2, 3.2)
 	add_child(player)
+	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	player.connect("power_changed", _on_power_changed)
 	player.connect("health_changed", _on_health_changed)
 	player.connect("health_depleted", _on_health_depleted)
 	camera = Camera3D.new()
 	camera.fov = 55.0
 	add_child(camera)
+	camera.process_mode = Node.PROCESS_MODE_PAUSABLE
 	camera.current = true
 	_build_hud()
 	if _smoke_mode:
@@ -432,6 +439,13 @@ func _build_hud() -> void:
 	world_label.label_settings = ws
 	world_label.position = Vector2(830, 16)
 	layer.add_child(world_label)
+	var pause_button := _make_menu_button("Ⅱ  PAUSE")
+	pause_button.custom_minimum_size = Vector2(170, 52)
+	pause_button.add_theme_font_size_override("font_size", 20)
+	pause_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	pause_button.position = Vector2(-196, 18)
+	pause_button.pressed.connect(_pause_game)
+	layer.add_child(pause_button)
 	hint.text = "WASD / Arrows — move    Space — jump    Shift / K — tuck & roll    F — fireball    E — Honey Orb    B — Beardex    M — Worlds"
 	_msg_label = Label.new()
 	var ms := LabelSettings.new()
@@ -714,9 +728,126 @@ func _start_adventure() -> void:
 	_loading_layer = null
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _menu_active and event is InputEventKey and event.pressed and not event.echo:
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	if _menu_active:
 		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
 			_start_adventure()
+		return
+	if event.keycode == KEY_ESCAPE or event.keycode == KEY_P:
+		if _paused:
+			_resume_game()
+		else:
+			_pause_game()
+
+
+# ---------------------------------------------------------------- PAUSE MENU
+# The pause UI is deliberately distinct from Candy Rush: warm wood, forest
+# green, scarf-red accents, paw-shaped details and a quiet view of the bear's
+# current world behind it.
+func _pause_game() -> void:
+	if _paused or _menu_active or _capture_mode or _smoke_mode or cleared:
+		return
+	_paused = true
+	get_tree().paused = true
+	_pause_layer = CanvasLayer.new()
+	_pause_layer.layer = 30
+	_pause_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_pause_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.process_mode = Node.PROCESS_MODE_ALWAYS
+	_pause_layer.add_child(root)
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.025, 0.045, 0.035, 0.76)
+	root.add_child(shade)
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-300, -285)
+	panel.size = Vector2(600, 570)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.12, 0.17, 0.12, 0.98)
+	panel_style.border_color = Color(0.88, 0.67, 0.34)
+	panel_style.set_border_width_all(5)
+	panel_style.set_corner_radius_all(30)
+	panel_style.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	panel_style.shadow_size = 20
+	panel_style.set_content_margin_all(32)
+	panel.add_theme_stylebox_override("panel", panel_style)
+	root.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.add_theme_constant_override("separation", 16)
+	panel.add_child(stack)
+	var eyebrow := Label.new()
+	eyebrow.text = "TAKE A BREATHER, LITTLE BEAR"
+	eyebrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	eyebrow.add_theme_font_size_override("font_size", 18)
+	eyebrow.add_theme_color_override("font_color", Color(0.88, 0.80, 0.62))
+	stack.add_child(eyebrow)
+	var title := Label.new()
+	title.text = "ADVENTURE PAUSED"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 42)
+	title.add_theme_color_override("font_color", Color(1.0, 0.78, 0.42))
+	title.add_theme_color_override("font_outline_color", Color(0.18, 0.08, 0.04))
+	title.add_theme_constant_override("outline_size", 7)
+	stack.add_child(title)
+	var stats := Label.new()
+	stats.text = "COINS  %d     ★  %d/3     PUFFLES  %d/%d" % [coins, star_coins, puffles_found, _puffle_total]
+	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stats.add_theme_font_size_override("font_size", 19)
+	stats.add_theme_color_override("font_color", Color(0.96, 0.92, 0.82))
+	stack.add_child(stats)
+	var divider := ColorRect.new()
+	divider.custom_minimum_size = Vector2(450, 3)
+	divider.color = Color(0.70, 0.40, 0.20)
+	stack.add_child(divider)
+	var resume := _make_menu_button("RESUME ADVENTURE")
+	resume.custom_minimum_size = Vector2(350, 64)
+	resume.pressed.connect(_resume_game)
+	stack.add_child(resume)
+	var dex := _make_menu_button("BEARDEX & PUFFLE COLLECTION")
+	dex.custom_minimum_size = Vector2(350, 54)
+	dex.add_theme_font_size_override("font_size", 18)
+	dex.pressed.connect(func():
+		_resume_game()
+		_toggle_dex())
+	stack.add_child(dex)
+	var worlds := _make_menu_button("WORLD MAP")
+	worlds.custom_minimum_size = Vector2(300, 50)
+	worlds.add_theme_font_size_override("font_size", 18)
+	worlds.pressed.connect(func():
+		_resume_game()
+		_toggle_worlds())
+	stack.add_child(worlds)
+	var restart := _make_menu_button("RESTART ADVENTURE")
+	restart.custom_minimum_size = Vector2(300, 48)
+	restart.add_theme_font_size_override("font_size", 17)
+	restart.pressed.connect(_restart_adventure)
+	stack.add_child(restart)
+	var footer := Label.new()
+	footer.text = "ESC / P  •  BACK TO THE ADVENTURE"
+	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	footer.add_theme_font_size_override("font_size", 15)
+	footer.add_theme_color_override("font_color", Color(0.82, 0.86, 0.76))
+	stack.add_child(footer)
+
+func _resume_game() -> void:
+	if not _paused:
+		return
+	_paused = false
+	get_tree().paused = false
+	if is_instance_valid(_pause_layer):
+		_pause_layer.queue_free()
+	_pause_layer = null
+
+func _restart_adventure() -> void:
+	get_tree().paused = false
+	_paused = false
+	get_tree().reload_current_scene()
+
 
 func _on_pickup(kind: String) -> void:
 	if kind == "coin" or kind == "stomp":
@@ -1114,7 +1245,7 @@ func _dex_entry_row(e: Dictionary) -> Control:
 	course.call("lower_flag")
 
 func _physics_process(_delta: float) -> void:
-	if _capture_mode or _smoke_mode:
+	if _paused or _capture_mode or _smoke_mode:
 		return
 	# checkpoints
 	for cp in _checkpoints:
@@ -1126,7 +1257,7 @@ func _physics_process(_delta: float) -> void:
 		player.velocity = Vector3.ZERO
 
 func _process(delta: float) -> void:
-	if _capture_mode or _smoke_mode:
+	if _paused or _capture_mode or _smoke_mode:
 		return
 	if Input.is_action_just_pressed("beardex"):
 		_toggle_dex()
