@@ -21,7 +21,10 @@
       "size_bytes": 2477828,
       "target_path": "res://assets/puffles/models/blue_puffle.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/blue_puffle.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/original-candy-rush/models/blue_puffle.glb"
+      ]
     },
     {
       "id": "blue_puffle2",
@@ -31,7 +34,8 @@
       "size_bytes": 2477828,
       "target_path": "res://assets/puffles/models/blue_puffle2.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "blue_puffle_pr",
@@ -41,7 +45,10 @@
       "size_bytes": 1470076,
       "target_path": "res://assets/puffles/models/blue_puffle_pr.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/blue_puffle_pr.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/original-candy-rush/models/blue_puffle_pr.glb"
+      ]
     },
     {
       "id": "bunny",
@@ -51,7 +58,8 @@
       "size_bytes": 496476,
       "target_path": "res://assets/puffles/models/bunny.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "crystal_creature",
@@ -61,7 +69,10 @@
       "size_bytes": 2850528,
       "target_path": "res://assets/puffles/models/crystal_creature.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/crystal_creature.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/original-candy-rush/models/crystal_creature.glb"
+      ]
     },
     {
       "id": "crystal_creature2",
@@ -71,7 +82,10 @@
       "size_bytes": 2850476,
       "target_path": "res://assets/puffles/models/crystal_creature2.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/crystal_creature2.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/original-candy-rush/models/crystal_creature2.glb"
+      ]
     },
     {
       "id": "cute_penguin",
@@ -81,7 +95,10 @@
       "size_bytes": 2276372,
       "target_path": "res://assets/puffles/models/cute_penguin.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/cute_penguin.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/original-candy-rush/models/cute_penguin.glb"
+      ]
     },
     {
       "id": "donut_sphere",
@@ -91,7 +108,10 @@
       "size_bytes": 1080784,
       "target_path": "res://assets/puffles/models/donut_sphere.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/donut_sphere.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/original-candy-rush/models/donut_sphere.glb"
+      ]
     },
     {
       "id": "donut_sphere2",
@@ -101,7 +121,10 @@
       "size_bytes": 2749604,
       "target_path": "res://assets/puffles/models/donut_sphere2.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/donut_sphere2.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/original-candy-rush/models/donut_sphere2.glb"
+      ]
     },
     {
       "id": "fluffy_creature",
@@ -111,7 +134,10 @@
       "size_bytes": 1080688,
       "target_path": "res://assets/puffles/models/fluffy_creature.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/fluffy_creature.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/original-candy-rush/models/fluffy_creature.glb"
+      ]
     },
     {
       "id": "fluffy_creature2",
@@ -121,7 +147,10 @@
       "size_bytes": 2792612,
       "target_path": "res://assets/puffles/models/fluffy_creature2.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/fluffy_creature2.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/original-candy-rush/models/fluffy_creature2.glb"
+      ]
     },
     {
       "id": "fluffy_creature3",
@@ -131,7 +160,8 @@
       "size_bytes": 3053756,
       "target_path": "res://assets/puffles/models/fluffy_creature3.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "fluffy_creature_pr",
@@ -141,7 +171,8 @@
       "size_bytes": 1683356,
       "target_path": "res://assets/puffles/models/fluffy_creature_pr.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "galaxy_ram",
@@ -151,7 +182,8 @@
       "size_bytes": 2879108,
       "target_path": "res://assets/puffles/models/galaxy_ram.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "galaxy_ram2",
@@ -161,7 +193,8 @@
       "size_bytes": 2879108,
       "target_path": "res://assets/puffles/models/galaxy_ram2.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "penguin",
@@ -171,7 +204,8 @@
       "size_bytes": 2276372,
       "target_path": "res://assets/puffles/models/penguin.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "penguin2",
@@ -181,7 +215,8 @@
       "size_bytes": 2169140,
       "target_path": "res://assets/puffles/models/penguin2.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "pink_fluffy",
@@ -191,7 +226,8 @@
       "size_bytes": 3053756,
       "target_path": "res://assets/puffles/models/pink_fluffy.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "pr_crystal_creature",
@@ -201,7 +237,8 @@
       "size_bytes": 1724408,
       "target_path": "res://assets/puffles/models/pr_crystal_creature.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "pr_galaxy_ram",
@@ -211,7 +248,8 @@
       "size_bytes": 1919356,
       "target_path": "res://assets/puffles/models/pr_galaxy_ram.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "pr_penguin",
@@ -221,7 +259,8 @@
       "size_bytes": 1495868,
       "target_path": "res://assets/puffles/models/pr_penguin.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "puffle",
@@ -231,7 +270,11 @@
       "size_bytes": 50212,
       "target_path": "res://assets/puffles/models/puffle.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/puffle.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/candy-rush-puffle.glb",
+        "public/assets/puffles/original-candy-rush/models/puffle.glb"
+      ]
     },
     {
       "id": "puffle2",
@@ -241,7 +284,11 @@
       "size_bytes": 50220,
       "target_path": "res://assets/puffles/models/puffle2.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/puffle2.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/candy-rush-puffle-variant-2.glb",
+        "public/assets/puffles/original-candy-rush/models/puffle2.glb"
+      ]
     },
     {
       "id": "puffle_copy",
@@ -251,7 +298,8 @@
       "size_bytes": 38244,
       "target_path": "res://assets/puffles/models/puffle_copy.glb",
       "also_in_puffle_rush_path": null,
-      "puffle_rush_shared_copy": false
+      "puffle_rush_shared_copy": false,
+      "also_in_puffle_rush_paths": []
     },
     {
       "id": "puffle_new",
@@ -261,7 +309,11 @@
       "size_bytes": 87668,
       "target_path": "res://assets/puffles/models/puffle_new.glb",
       "also_in_puffle_rush_path": "public/assets/puffles/original-candy-rush/models/puffle_new.glb",
-      "puffle_rush_shared_copy": true
+      "puffle_rush_shared_copy": true,
+      "also_in_puffle_rush_paths": [
+        "public/assets/puffles/candy-rush-puffle-new.glb",
+        "public/assets/puffles/original-candy-rush/models/puffle_new.glb"
+      ]
     }
   ],
   "procedural_archetype": {
@@ -3892,6 +3944,7 @@
     ],
     "role": "Independent Three.js Sprite Puffle generator: fluffy silhouette, gradient fur, expressive face, crystals, headpieces and species-specific body palette.",
     "sync_destination": "assets/puffle_models/source_reference/",
-    "status": "workflow_will_copy_reference_source"
+    "status": "workflow_will_copy_reference_source",
+    "shared_glb_model_count": 15
   }
 }
