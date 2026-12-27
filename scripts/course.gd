@@ -1205,6 +1205,27 @@ func _build_course() -> void:
 	_build_power_block("ember", Vector3(3.6, 2.30, -66.5))
 	_build_power_block("candy", Vector3(-3.4, 5.65, -88))
 
+	# Source-audited Candy Rush + Puffle Rush power pickups. They are
+	# arranged as a visible alternating trail through the proof course.
+	var imported_power_ids := [
+		"candy_magnet", "candy_shield", "candy_double_score", "candy_double_coins",
+		"candy_super_jump", "candy_sugar_rush", "candy_candy_rain", "candy_peppermint_freeze",
+		"candy_jawbreaker", "candy_caramel_glide", "candy_triple_sprinkle", "candy_cane_combo_lock",
+		"candy_turbo_taffy", "candy_candy_comet", "candy_sugar_wings", "candy_berry_bonus",
+		"candy_star_stomp", "candy_marshmallow_float", "candy_caramel_time",
+		"puffle_magnet", "puffle_shield", "puffle_boost", "puffle_glide", "puffle_spring",
+		"puffle_berry", "puffle_freeze", "puffle_dash", "puffle_radio", "puffle_collector",
+		"puffle_rainbowDash", "puffle_crystalBooster", "puffle_giant", "puffle_doubleRewards",
+		"puffle_tripleXp", "puffle_rocket", "puffle_warp", "puffle_luckyStar",
+		"puffle_infiniteJump", "puffle_invisible", "puffle_megaCoin"
+	]
+	for i in range(imported_power_ids.size()):
+		var lane := [-2.35, 0.0, 2.35][i % 3]
+		var z := -11.5 - float(i) * 2.05
+		var y := 1.05 + (0.42 if i % 4 == 1 else 0.0)
+		_build_catalog_power_pickup(imported_power_ids[i], Vector3(lane, y, z))
+
+
 	# ---- coins & star coins ----
 	_coin_row(Vector3(0, 0.65, 1.5), Vector3(0, 0.65, -5.5), 5)
 	_coin_row(Vector3(1.2, 0.65, -6.5), Vector3(2.2, 0.65, -7.2), 2)
@@ -2707,6 +2728,41 @@ func _candy_item_visual() -> Node3D:
 		g.add_child(cone)
 	return g
 
+func _build_catalog_power_pickup(kind: String, at: Vector3) -> void:
+	var area := Area3D.new()
+	area.position = at
+	area.set_meta("kind", kind)
+	area.set_meta("state", "landed")
+	area.set_meta("base_y", at.y)
+	area.set_meta("phase", randf() * TAU)
+	area.add_to_group("power_item")
+	var shape := CollisionShape3D.new()
+	var sphere_shape := SphereShape3D.new()
+	sphere_shape.radius = 0.62
+	shape.shape = sphere_shape
+	area.add_child(shape)
+	var hue := float(abs(kind.hash()) % 360) / 360.0
+	var tint := Color.from_hsv(hue, 0.72, 1.0)
+	var orb := SBRUtil.sphere(0.34, SBRUtil.outlined_mat(tint, 0.012, 0.55))
+	var mat := orb.material_override as StandardMaterial3D
+	mat.emission_enabled = true
+	mat.emission = tint
+	mat.emission_energy_multiplier = 0.35
+	area.add_child(orb)
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.38
+	torus.outer_radius = 0.44
+	torus.rings = 18
+	torus.ring_segments = 8
+	ring.mesh = torus
+	ring.material_override = SBRUtil.mat(Color(1.0, 0.96, 0.82), 0.4, 0.4)
+	ring.rotation.x = 0.45
+	area.add_child(ring)
+	area.body_entered.connect(_on_power_item_body.bind(area))
+	add_child(area)
+	_power_items.append(area)
+
 func _on_power_item_body(body: Node3D, area: Area3D) -> void:
 	if not body.is_in_group("player"):
 		return
@@ -3774,6 +3830,10 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	for power_item in _power_items:
+		if is_instance_valid(power_item) and String(power_item.get_meta("state", "")) == "landed":
+			power_item.position.y = float(power_item.get_meta("base_y")) + sin(_t * 2.3 + float(power_item.get_meta("phase"))) * 0.10
+			power_item.rotation.y += delta * 1.8
 	for area in _pickups:
 		if is_instance_valid(area):
 			area.rotation.y += delta * 2.4
