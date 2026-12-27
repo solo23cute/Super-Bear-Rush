@@ -124,6 +124,18 @@ progress indicator before the gameplay HUD and player controls are enabled.
 Press Enter to start from a keyboard. The controls card documents movement,
 jumping and tuck-and-roll.
 
+The in-game pause menu has a separate Super Bear Rush identity: forest-green
+panels, warm wood/gold edging and scarf-red accents. Use the on-screen
+**PAUSE** button or press **Esc / P**. The pause panel offers resume, the
+Beardex/collection, world map and restart. The scene tree pauses during the
+menu, while the pause controls remain interactive.
+
+The broader requested systems (XP/profile persistence, egg hatching, source
+mini-games, full world exploration, houses, secrets and the expanded stage
+and boss catalogue) are tracked in
+[docs/ADVENTURE_EXPANSION_ROADMAP.md](docs/ADVENTURE_EXPANSION_ROADMAP.md).
+They are not being represented as finished by the current proof build.
+
 The title/loading overlays are intentionally skipped by the existing
 `-- --smoke` and `-- --capture` automation modes so those checks remain
 deterministic and the proof screenshots stay focused on the 3D world.
