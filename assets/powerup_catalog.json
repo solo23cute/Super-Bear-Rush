@@ -406,6 +406,104 @@
       "bear_name": "Bouncecap",
       "effect": "Higher springy jumps and bounce chaining",
       "status": "planned"
+    },
+    {
+      "id": "balloon_float",
+      "inspiration": "Power Balloon / Blimp Fruit",
+      "bear_name": "Puffberry Balloon",
+      "effect": "Inflate into a buoyant float form for controlled vertical movement",
+      "status": "planned"
+    },
+    {
+      "id": "p_acorn_flight",
+      "inspiration": "P-Acorn / P-Wing",
+      "bear_name": "Everglide Acorn",
+      "effect": "Extended flight/glide charge for a stage segment",
+      "status": "planned"
+    },
+    {
+      "id": "golden_flower",
+      "inspiration": "Gold Flower",
+      "bear_name": "Gilded Ember",
+      "effect": "Gold-flame shots that convert marked objects into bonus coins",
+      "status": "planned"
+    },
+    {
+      "id": "goomba_mask",
+      "inspiration": "Goomba Mask / enemy disguise power-ups",
+      "bear_name": "Mimic Hood",
+      "effect": "Disguise to bypass selected enemy patrols and interact with themed gates",
+      "status": "planned"
+    },
+    {
+      "id": "wonder_seed",
+      "inspiration": "Wonder Seed / Wonder effects",
+      "bear_name": "Wonder Seedling",
+      "effect": "Triggers a short stage-wide surprise event and changes routes or object behavior",
+      "status": "planned"
+    },
+    {
+      "id": "kart_mushroom",
+      "inspiration": "Mario Kart Mushroom / Triple Mushroom / Golden Mushroom",
+      "bear_name": "Turbo Berry",
+      "effect": "Short burst of acceleration with a trail and limited charges",
+      "status": "planned"
+    },
+    {
+      "id": "kart_shell",
+      "inspiration": "Mario Kart Green/Red/Blue Shell items",
+      "bear_name": "Acorn Seeker",
+      "effect": "Straight, homing or area-burst projectile variants for target challenges",
+      "status": "planned"
+    },
+    {
+      "id": "kart_bomb",
+      "inspiration": "Mario Kart Bob-omb",
+      "bear_name": "Boomberry",
+      "effect": "Place or toss a timed blast that breaks marked obstacles",
+      "status": "planned"
+    },
+    {
+      "id": "kart_bullet",
+      "inspiration": "Mario Kart Bullet Bill",
+      "bear_name": "Rocket Bear Rush",
+      "effect": "Brief guided high-speed dash along a safe course corridor",
+      "status": "planned"
+    },
+    {
+      "id": "kart_lightning",
+      "inspiration": "Mario Kart Lightning",
+      "bear_name": "Stormpaw Pulse",
+      "effect": "A short-range shockwave that slows or stuns nearby foes",
+      "status": "planned"
+    },
+    {
+      "id": "kart_plant",
+      "inspiration": "Mario Kart Piranha Plant",
+      "bear_name": "Snapjaw Sprout",
+      "effect": "Temporary companion plant that chomps nearby hazards and collects tokens",
+      "status": "planned"
+    },
+    {
+      "id": "kart_horn",
+      "inspiration": "Mario Kart Super Horn",
+      "bear_name": "Thunder Bell",
+      "effect": "Radial sound burst that clears projectiles and stuns nearby enemies",
+      "status": "planned"
+    },
+    {
+      "id": "kart_feather",
+      "inspiration": "Mario Kart Feather",
+      "bear_name": "Featherstep Charm",
+      "effect": "A precision hop/air-dodge for shortcuts and trick routes",
+      "status": "planned"
+    },
+    {
+      "id": "kart_coin",
+      "inspiration": "Mario Kart Coin item",
+      "bear_name": "Coin Cascade",
+      "effect": "Instant currency bonus and temporary coin-chain multiplier",
+      "status": "planned"
     }
   ],
   "fan_concept_families": [
