@@ -43,6 +43,7 @@ var _boss_fg: ColorRect
 var _arrival_panel: PanelContainer
 var _arrival_until := 0.0
 var _travels := 0
+var _cosmos_world_id := 1
 var caught_count := 0
 var buddy_type := ""
 var _seen_ids := {}
@@ -149,6 +150,7 @@ func _ready() -> void:
 		if cosmos_key.begins_with("spritehollow_"):
 			_register_cosmos_bloodline(int(cosmos_key.trim_prefix("spritehollow_")))
 	course = CourseScript.new()
+	course.call("set_cosmos_world_id", _cosmos_world_id)
 	add_child(course)
 	course.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_puffle_total = int(course.call("puffle_total"))
@@ -1668,7 +1670,8 @@ func _save_profile() -> void:
 		"companions": _companions,
 		"mastered_ids": _mastered_ids.keys(),
 		"extracted_spots": _extracted_spots.keys(),
-		"daily_lucky_day": _daily_lucky_day
+		"daily_lucky_day": _daily_lucky_day,
+		"cosmos_world_id": _cosmos_world_id
 	}
 	var file := FileAccess.open(PROFILE_SAVE_PATH, FileAccess.WRITE)
 	if file != null:
