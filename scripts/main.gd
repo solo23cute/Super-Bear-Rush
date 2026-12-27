@@ -1611,6 +1611,8 @@ func _load_profile() -> void:
 	var data: Dictionary = parsed
 	experience_points = maxi(0, int(data.get("experience_points", 0)))
 	player_level = maxi(1, int(data.get("player_level", 1)))
+	_travels = maxi(0, int(data.get("portal_travels", 0)))
+	_cosmos_world_id = posmod(int(data.get("cosmos_world_id", 1)) - 1, ArmyverseCosmosScript.WORLD_COUNT) + 1
 	coins = maxi(0, int(data.get("coins", 0)))
 	star_coins = maxi(0, int(data.get("star_coins", 0)))
 	eggs_collected = maxi(0, int(data.get("eggs_collected", 0)))
@@ -1644,6 +1646,7 @@ func _save_profile() -> void:
 		"mastered_ids": _mastered_ids.keys(),
 		"extracted_spots": _extracted_spots.keys(),
 		"daily_lucky_day": _daily_lucky_day,
+		"portal_travels": _travels,
 		"cosmos_world_id": _cosmos_world_id
 	}
 	var file := FileAccess.open(PROFILE_SAVE_PATH, FileAccess.WRITE)
@@ -1732,6 +1735,9 @@ func _on_dish_power_collected(dish_name: String) -> void:
 
 func _on_portal_traveled(galaxy_id: int, world_id: int, dish_id: int) -> void:
 	_travels += 1
+	# The course emits the destination before advancing its own ID.
+	# Persist the NEXT destination so a restart continues after this portal.
+	_cosmos_world_id = posmod(world_id, ArmyverseCosmosScript.WORLD_COUNT) + 1
 	var galaxy := ArmyverseCosmosScript.galaxy(galaxy_id)
 	var world := ArmyverseCosmosScript.world(world_id)
 	var dish := ArmyverseCosmosScript.dish(dish_id)
@@ -1767,6 +1773,7 @@ func _on_portal_traveled(galaxy_id: int, world_id: int, dish_id: int) -> void:
 	_arrival_until = Time.get_ticks_msec() / 1000.0 + 6.0
 	player.global_position = Vector3(0, 0.2, 3.2)
 	player.velocity = Vector3.ZERO
+	_save_profile()
 
 # ------------------------------------------------------------------ ROUND 9 panels
 func _panel_style() -> StyleBoxFlat:
@@ -2609,6 +2616,15 @@ func _run_smoke() -> void:
 			player.velocity.z = to_ring2.normalized().z * 5.0
 	print("SMOKE portal_travel=", _travels > trav_before and String(course.call("portal_state")) == "gone",
 		" travels=", _travels, " state=", course.call("portal_state"))
+	var expected_world_id := int(course.call("get_cosmos_world_id"))
+	var expected_travels := _travels
+	_cosmos_world_id = 1
+	_travels = 0
+	_load_profile()
+	var portal_progress_restored := _cosmos_world_id == expected_world_id and _travels == expected_travels
+	print("SMOKE portal_progress_restore=", portal_progress_restored,
+		" world=", _cosmos_world_id, " expected_world=", expected_world_id,
+		" travels=", _travels, " expected_travels=", expected_travels)
 	# flag-gated configuration: rebuild the portal in "flag" mode —
 	# dark until the flag is touched, then it lights and works.
 	# (The boss is finished off first if it somehow survived: its
