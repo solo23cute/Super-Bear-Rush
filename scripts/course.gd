@@ -1,6 +1,7 @@
 extends Node3D
 
 const PuffleModelFactoryScript := preload("res://scripts/puffle_model_factory.gd")
+const ArmyverseCosmosScript := preload("res://scripts/armyverse_cosmos.gd")
 ## Super Bear Run 3D proof — course builder.
 ## One continuous 3D-Land-style course, ~100 units long (the 2D game's
 ## levels are one ~16-unit screen): start plaza -> steps -> bridge over
@@ -3947,3 +3948,16 @@ func _process(delta: float) -> void:
 			s.position.y = float(s.get_meta("base_y")) + sin(_t * 1.8 + float(s.get_meta("phase"))) * 0.18
 	if _flag_cloth:
 		_flag_cloth.rotation.y = sin(_t * 2.6) * 0.10
+
+
+## Spawn a generated Puffle from any of the one million SpriteHollow bloodlines.
+func spawn_cosmos_bloodline(bloodline_id: int, at: Vector3) -> Node3D:
+	var data := ArmyverseCosmosScript.bloodline(bloodline_id)
+	return spawn_spritehollow_species(data, at)
+
+## Return a stable playable stage descriptor for a galaxy/world portal.
+func cosmos_world_stage(world_id: int) -> Dictionary:
+	var w := ArmyverseCosmosScript.world(world_id)
+	var d := ArmyverseCosmosScript.dish(int(w.get("dish_id", 1)))
+	w["dish_powerup"] = d
+	return w
