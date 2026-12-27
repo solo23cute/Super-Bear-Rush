@@ -568,9 +568,9 @@ func _on_companion_extracted(dex_id: String, spot: String) -> void:
 	# same found/total, once per hiding spot — never required
 	if not _extracted_spots.has(spot):
 		_extracted_spots[spot] = true
-	_save_progress()
 		puffles_found += 1
 		_update_hud()
+		_save_progress()
 	var e := dex_entry(dex_id)
 	_show_msg("EXTRACTED %s (%s)! BEARDEX STAMPED" % [String(e.get("name", "COMPANION")).to_upper(), String(e.get("finish", "")).to_upper()])
 	if _dex_panel != null and _dex_panel.visible:
