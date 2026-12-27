@@ -1,4 +1,7 @@
 extends Node3D
+
+const PuffleModelFactoryScript := preload("res://scripts/puffle_model_factory.gd")
+const ArmyverseCosmosScript := preload("res://scripts/armyverse_cosmos.gd")
 ## Super Bear Run 3D proof — course builder.
 ## One continuous 3D-Land-style course, ~100 units long (the 2D game's
 ## levels are one ~16-unit screen): start plaza -> steps -> bridge over
@@ -15,7 +18,8 @@ signal item_collected(kind: String)
 signal puffle_caught(type_id: String)
 signal boss_health_changed(hp: int, max_hp: int)
 signal boss_defeated
-signal portal_traveled
+signal portal_traveled(galaxy_id: int, world_id: int, dish_id: int)
+signal dish_power_collected(dish_name: String)
 # COMPANION PUFFLES (sprite rollout): extraction + glitch nest
 signal companion_extracted(dex_id: String, spot: String)
 signal companion_spooked(dex_id: String, spot: String)
@@ -118,6 +122,7 @@ var _buddy_mastered := false
 var _sparkle_cd := 5.0
 var _trail_cd := 0.0
 var _nest_pos := Vector3(7.4, 1.15, -44)
+var _cosmos_world_id := 1
 
 func _ready() -> void:
 	add_to_group("course")
@@ -392,6 +397,15 @@ func _make_item(kind: String, pos: Vector3) -> Area3D:
 			sm.emission_energy_multiplier = 0.7
 			star.material_override = sm
 			area.add_child(star)
+		"puffle_egg":
+			var shell := SBRUtil.sphere(0.34, SBRUtil.outlined_mat(Color(0.96, 0.87, 0.65), 0.012, 0.35), Vector3(0.82, 1.18, 0.82))
+			area.add_child(shell)
+			var band := SBRUtil.sphere(0.25, SBRUtil.outlined_mat(Color(0.97, 0.42, 0.68), 0.008, 0.5), Vector3(1.0, 0.42, 0.92))
+			band.position = Vector3(0, 0.02, 0.015)
+			area.add_child(band)
+			var fleck := SBRUtil.sphere(0.07, SBRUtil.mat(Color(1.0, 0.96, 0.78), 0.25, 0.9))
+			fleck.position = Vector3(0.10, 0.20, 0.24)
+			area.add_child(fleck)
 		"crystal_candy":
 			var cm := SBRUtil.mat(Color(0.55, 0.85, 0.98), 0.3, 0.8)
 			for off in [Vector3(0, 0.1, 0), Vector3(0.16, 0.02, 0.08), Vector3(-0.15, 0.0, -0.06)]:
@@ -437,6 +451,11 @@ func _build_items() -> void:
 	_make_item("honey_treat", Vector3(40.0, 0.5, -57.9)) # the lake dock
 	_make_item("honey_treat", Vector3(57.6, 0.6, -95.6)) # fortress courtyard
 	_make_item("crystal_candy", Vector3(-53.65, 0.3, -64.0)) # west pond shore
+	# Three discoverable Puffle eggs: tucked into a house, the Bear Den Keep,
+	# and the hill cave. They are carried to the pause-menu hatchery.
+	_make_item("puffle_egg", Vector3(46.1, 0.55, -53.0)) # house loft corner
+	_make_item("puffle_egg", Vector3(11.8, 0.55, -65.2)) # Bear Den Keep alcove
+	_make_item("puffle_egg", Vector3(-10.5, 0.55, -67.1)) # cave recess
 
 # ------------------------------------------------------------------ wild puffles (ROUND 9)
 ## Wild puffles roaming Rainbow Meadows (Solo: "you can see
@@ -720,16 +739,49 @@ func _crown_of_light() -> Node3D:
 	return root
 
 func _companion_visual(c: Dictionary, mastered: bool) -> Node3D:
-	var stem := String(c.get("mastered_model", "")) if mastered else String(c["model"])
-	if mastered and stem == "":
-		stem = String(c["model"])
-	var vis := _load_companion_model(stem)
+	var vis: Node3D = null
+	# SpriteHollow's 9,000 procedural species use one shared Candy Rush /
+	# Puffle Rush GLB archetype per family, with individual palette and rarity.
+	if c.has("species_id"):
+		var factory := PuffleModelFactoryScript.new()
+		vis = factory.build_for_species(
+			int(c.get("species_id", 1)),
+			int(c.get("family_id", -1)),
+			String(c.get("rarity", "common"))
+		)
 	if vis == null:
-		vis = _make_puffle_visual(c["body"], c["tuft"])
+		var stem := String(c.get("mastered_model", "")) if mastered else String(c.get("model", ""))
+		if mastered and stem == "":
+			stem = String(c.get("model", ""))
+		vis = _load_companion_model(stem)
+	if vis == null:
+		vis = _make_puffle_visual(c.get("body", Color(0.55, 0.72, 0.92)), c.get("tuft", Color(0.9, 0.9, 1.0)))
 		vis.position.y = 0.34
 	if mastered:
 		vis.add_child(_crown_of_light())
 	return vis
+
+## Runtime spawn hook for SpriteHollow's 300 families.
+func spawn_spritehollow_species(species_data: Dictionary, at: Vector3) -> Node3D:
+	var species_id := int(species_data.get("species_id", species_data.get("id", 1)))
+	var family_id := int(species_data.get("family_id", species_data.get("familyId", ((species_id - 1) % 300) + 1)))
+	var visual_data := species_data.duplicate(true)
+	visual_data["species_id"] = species_id
+	visual_data["family_id"] = family_id
+	var node := Node3D.new()
+	node.position = at
+	node.add_child(_companion_visual(visual_data, false))
+	node.add_to_group("wild_puffle")
+	var type_id := "spritehollow_%04d" % species_id
+	node.set_meta("type_id", type_id)
+	add_child(node)
+	_wilds.append({
+		"node": node, "id": type_id, "home": at, "ground_y": at.y,
+		"skittish": String(species_data.get("rarity", "common")) in ["mythic", "ancient", "divine", "cosmic", "celestial"],
+		"skill": String(species_data.get("ability", "cheer")), "fleeing": false,
+		"target": at, "wait": randf() * 2.0, "hop": randf() * TAU,
+	})
+	return node
 
 func _spawn_companion(c: Dictionary, generation: int) -> void:
 	var node := Node3D.new()
@@ -1062,6 +1114,27 @@ func _build_course() -> void:
 	_build_power_block("honey", Vector3(-3.4, 2.05, -62))
 	_build_power_block("ember", Vector3(3.6, 2.30, -66.5))
 	_build_power_block("candy", Vector3(-3.4, 5.65, -88))
+
+	# Source-audited Candy Rush + Puffle Rush power pickups. They are
+	# arranged as a visible alternating trail through the proof course.
+	var imported_power_ids := [
+		"candy_magnet", "candy_shield", "candy_double_score", "candy_double_coins",
+		"candy_super_jump", "candy_sugar_rush", "candy_candy_rain", "candy_peppermint_freeze",
+		"candy_jawbreaker", "candy_caramel_glide", "candy_triple_sprinkle", "candy_cane_combo_lock",
+		"candy_turbo_taffy", "candy_candy_comet", "candy_sugar_wings", "candy_berry_bonus",
+		"candy_star_stomp", "candy_marshmallow_float", "candy_caramel_time",
+		"puffle_magnet", "puffle_shield", "puffle_boost", "puffle_glide", "puffle_spring",
+		"puffle_berry", "puffle_freeze", "puffle_dash", "puffle_radio", "puffle_collector",
+		"puffle_rainbowDash", "puffle_crystalBooster", "puffle_giant", "puffle_doubleRewards",
+		"puffle_tripleXp", "puffle_rocket", "puffle_warp", "puffle_luckyStar",
+		"puffle_infiniteJump", "puffle_invisible", "puffle_megaCoin"
+	]
+	for i in range(imported_power_ids.size()):
+		var lane: float = -2.35 if i % 3 == 0 else (0.0 if i % 3 == 1 else 2.35)
+		var z := -11.5 - float(i) * 2.05
+		var y := 1.05 + (0.42 if i % 4 == 1 else 0.0)
+		_build_catalog_power_pickup(imported_power_ids[i], Vector3(lane, y, z))
+
 
 	# ---- coins & star coins ----
 	_coin_row(Vector3(0, 0.65, 1.5), Vector3(0, 0.65, -5.5), 5)
@@ -2565,6 +2638,50 @@ func _candy_item_visual() -> Node3D:
 		g.add_child(cone)
 	return g
 
+func _build_catalog_power_pickup(kind: String, at: Vector3) -> void:
+	var area := Area3D.new()
+	area.position = at
+	area.set_meta("kind", kind)
+	area.set_meta("state", "landed")
+	area.set_meta("base_y", at.y)
+	area.set_meta("phase", randf() * TAU)
+	area.add_to_group("power_item")
+	var shape := CollisionShape3D.new()
+	var sphere_shape := SphereShape3D.new()
+	sphere_shape.radius = 0.62
+	shape.shape = sphere_shape
+	area.add_child(shape)
+	var hue := float(abs(kind.hash()) % 360) / 360.0
+	var tint := Color.from_hsv(hue, 0.72, 1.0)
+	var orb := SBRUtil.sphere(0.34, SBRUtil.outlined_mat(tint, 0.012, 0.55))
+	var mat := orb.material_override as StandardMaterial3D
+	mat.emission_enabled = true
+	mat.emission = tint
+	mat.emission_energy_multiplier = 0.35
+	area.add_child(orb)
+	var ring := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.38
+	torus.outer_radius = 0.44
+	torus.rings = 18
+	torus.ring_segments = 8
+	ring.mesh = torus
+	ring.material_override = SBRUtil.mat(Color(1.0, 0.96, 0.82), 0.4, 0.4)
+	ring.rotation.x = 0.45
+	area.add_child(ring)
+	var label := Label3D.new()
+	label.text = kind.trim_prefix("candy_").trim_prefix("puffle_").replace("_", " ").to_upper()
+	label.font_size = 30
+	label.pixel_size = 0.0035
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.outline_size = 8
+	label.modulate = Color(1.0, 0.98, 0.84)
+	label.position = Vector3(0, 0.72, 0)
+	area.add_child(label)
+	area.body_entered.connect(_on_power_item_body.bind(area))
+	add_child(area)
+	_power_items.append(area)
+
 func _on_power_item_body(body: Node3D, area: Area3D) -> void:
 	if not body.is_in_group("player"):
 		return
@@ -2572,6 +2689,8 @@ func _on_power_item_body(body: Node3D, area: Area3D) -> void:
 		return
 	_power_items.erase(area)
 	emit_signal("power_collected", String(area.get_meta("kind")))
+	if area.has_meta("dish_name"):
+		emit_signal("dish_power_collected", String(area.get_meta("dish_name")))
 	area.queue_free()
 
 func _make_enemy(pos: Vector3, patrol_range: float, speed: float, phase: float) -> void:
@@ -3102,7 +3221,10 @@ func _on_portal_body(body: Node3D) -> void:
 	_portal_fx = null
 	_portal_halo = null
 	_portal_motes = null
-	emit_signal("portal_traveled")
+	var destination := ArmyverseCosmosScript.world(_cosmos_world_id)
+	var dish := ArmyverseCosmosScript.dish(int(destination.get("dish_id", 1)))
+	emit_signal("portal_traveled", int(destination["galaxy_id"]), int(destination["id"]), int(dish["id"]))
+	_cosmos_world_id = posmod(_cosmos_world_id, ArmyverseCosmosScript.WORLD_COUNT) + 1
 
 ## Capture staging only: light the portal without a boss kill
 ## (and drop the boss's gate, as its defeat would have done).
@@ -3632,12 +3754,25 @@ func _physics_process(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_t += delta
+	var bear := _player()
+	var active_power := String(bear.get("power")) if bear != null else ""
+	var magnet_active := active_power == "magnet"
+	for power_item in _power_items:
+		if is_instance_valid(power_item) and String(power_item.get_meta("state", "")) == "landed":
+			power_item.position.y = float(power_item.get_meta("base_y")) + sin(_t * 2.3 + float(power_item.get_meta("phase"))) * 0.10
+			power_item.rotation.y += delta * 1.8
 	for area in _pickups:
 		if is_instance_valid(area):
 			area.rotation.y += delta * 2.4
 			area.position.y = float(area.get_meta("base_y")) + sin(_t * 2.0 + float(area.get_meta("phase"))) * 0.09
+			if magnet_active and String(area.get_meta("kind", "")) == "coin":
+				var to_bear := bear.global_position - area.global_position
+				if to_bear.length() < 7.0 and to_bear.length() > 0.2:
+					area.global_position += to_bear.normalized() * minf(16.0 * delta, to_bear.length())
 	for e in _enemies:
 		if is_instance_valid(e):
+			if active_power == "peppermint_freeze":
+				continue
 			if e.has_meta("stun_until") and _t < float(e.get_meta("stun_until")):
 				e.scale = Vector3(1.15, 0.7, 1.15) # splashed: stunned flat
 				continue
@@ -3692,3 +3827,37 @@ func _process(delta: float) -> void:
 			s.position.y = float(s.get_meta("base_y")) + sin(_t * 1.8 + float(s.get_meta("phase"))) * 0.18
 	if _flag_cloth:
 		_flag_cloth.rotation.y = sin(_t * 2.6) * 0.10
+
+
+## Spawn a generated Puffle from any of the one million SpriteHollow bloodlines.
+func spawn_cosmos_bloodline(bloodline_id: int, at: Vector3) -> Node3D:
+	var data := ArmyverseCosmosScript.bloodline(bloodline_id)
+	return spawn_spritehollow_species(data, at)
+
+## Return a stable playable stage descriptor for a galaxy/world portal.
+func cosmos_world_stage(world_id: int) -> Dictionary:
+	var w := ArmyverseCosmosScript.world(world_id)
+	var d := ArmyverseCosmosScript.dish(int(w.get("dish_id", 1)))
+	w["dish_powerup"] = d
+	return w
+
+## Spawn one of SpriteHollow's 400 edible power-ups as a collectible orb.
+func spawn_cosmos_dish_powerup(dish_id: int, at: Vector3) -> void:
+	var dish := ArmyverseCosmosScript.dish(dish_id)
+	var effect := String(dish.get("effect", "magnet"))
+	var kind := "puffle_" + effect
+	if effect == "rainbow_dash":
+		kind = "puffle_rainbowDash"
+	elif effect == "double_rewards":
+		kind = "puffle_doubleRewards"
+	_build_catalog_power_pickup(kind, at)
+	if not _power_items.is_empty():
+		_power_items.back().set_meta("dish_id", dish_id)
+		_power_items.back().set_meta("dish_name", String(dish.get("name", "Cosmic Dish")))
+
+
+func set_cosmos_world_id(world_id: int) -> void:
+	_cosmos_world_id = posmod(maxi(world_id, 1) - 1, ArmyverseCosmosScript.WORLD_COUNT) + 1
+
+func get_cosmos_world_id() -> int:
+	return _cosmos_world_id

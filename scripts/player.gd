@@ -37,6 +37,7 @@ var _facing := 0.0 ## yaw; bear model faces +Z at yaw 0
 var _anim_t := 0.0
 var _coyote := 0.0
 var _jump_buffer := 0.0
+var _air_jumps_left := 0
 var _was_on_floor := true
 var _squash := 0.0 ## seconds left of landing squash
 
@@ -372,7 +373,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = move_toward(velocity.y, clampf((target_y - global_position.y) * 5.0, -2.4, 2.4), 26.0 * delta)
 		_coyote = 0.10
 	elif not is_on_floor():
-		velocity.y -= GRAVITY * delta
+		var gravity_scale := 0.42 if power == "bee" else 1.0
+		if power in ["wing", "cloud", "squirrel", "glide", "caramel_glide", "marshmallow_float", "sugar_wings"] and Input.is_action_pressed("jump") and velocity.y < 0.0:
+			gravity_scale = 0.30 # hold jump to glide / slow the fall
+		velocity.y -= GRAVITY * gravity_scale * delta
 		_coyote -= delta
 	else:
 		_coyote = 0.10
@@ -381,16 +385,28 @@ func _physics_process(delta: float) -> void:
 	if input_enabled and not celebrating:
 		if Input.is_action_just_pressed("jump"):
 			if rolling:
+				# Rock-form roll hop preserves momentum on uncurl.
 				set_rolling(false)
+				if power == "rock":
+					velocity.y = JUMP_VEL * 1.18
+					velocity.x *= 1.12
+					velocity.z *= 1.12
 				_jump_buffer = 0.0
 			else:
 				_jump_buffer = 0.10
 		else:
 			_jump_buffer -= delta
 		if _jump_buffer > 0.0 and _coyote > 0.0:
-			velocity.y = 7.5 if swimming else JUMP_VEL
+			var jump_scale := 1.35 if power in ["super_jump", "spring", "sugar_wings", "star_stomp"] else 1.0
+			velocity.y = (7.5 if swimming else JUMP_VEL) * jump_scale
 			_jump_buffer = 0.0
 			_coyote = 0.0
+			_air_jumps_left = 99 if power == "infinite_jump" else (1 if power in ["wing", "cloud", "bee", "squirrel", "glide", "caramel_glide", "marshmallow_float", "sugar_wings"] else 0)
+		elif _jump_buffer > 0.0 and _air_jumps_left > 0 and not swimming:
+			velocity.y = JUMP_VEL * (1.0 if _air_jumps_left == 99 else 0.82)
+			if _air_jumps_left < 99:
+				_air_jumps_left -= 1
+			_jump_buffer = 0.0
 		if power == "fire" and Input.is_action_just_pressed("toss"):
 			toss_fireball()
 		if Input.is_action_just_pressed("capture"):
@@ -401,7 +417,8 @@ func _physics_process(delta: float) -> void:
 	if rolling:
 		if dir.length() > 0.1:
 			_roll_idle = 0.0
-			var rt := dir * (ROLL_SPEED * (1.25 if boost_left > 0.0 else 1.0))
+			var roll_power := 1.35 if power == "rock" else 1.0
+			var rt := dir * (ROLL_SPEED * roll_power * (1.25 if boost_left > 0.0 else 1.0))
 			velocity.x = move_toward(velocity.x, rt.x, 30.0 * delta)
 			velocity.z = move_toward(velocity.z, rt.z, 30.0 * delta)
 		else:
@@ -418,6 +435,10 @@ func _physics_process(delta: float) -> void:
 		var target := dir * SPEED
 		if boost_left > 0.0:
 			target *= 1.45
+		if power in ["ice", "boost", "sugar_rush", "dash", "turbo_taffy", "candy_comet", "rainbowDash"]:
+			target *= 1.28
+		if power == "caramel_time":
+			target *= 0.82
 		if swimming:
 			target *= 0.55
 		if celebrating:
@@ -440,7 +461,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	_animate(delta, dir, now)
 	# timed power countdown + loose projectiles / splash droplets
-	if power == "honey":
+	if power_left > 0.0:
 		power_left -= delta
 		if power_left <= 0.0:
 			clear_power()
@@ -550,8 +571,8 @@ func apply_knockback(from_pos: Vector3) -> void:
 	var now := Time.get_ticks_msec() / 1000.0
 	if now < invuln_until:
 		return
-	if power == "honey":
-		return # Honey Star glow: fully invincible while it lasts
+	if power in ["honey", "invisible", "crystal", "cane_combo_lock"]:
+		return # timed protection / shield absorbs the hit
 	if power != "":
 		# a hit spends the current power instead of knocking the bear back
 		clear_power()
@@ -623,20 +644,30 @@ func toss_honey_orb() -> void:
 
 # ------------------------------------------------------------------- powers
 func power_display() -> String:
-	match power:
-		"big":
-			return "POWER: BIG BEAR"
-		"fire":
-			return "POWER: FIRE BEAR"
-		"honey":
-			return "POWER: HONEY GLOW"
-		"crystal":
-			return "POWER: CRYSTAL SHIELD"
-	return ""
+	if power == "":
+		return ""
+	var labels := {
+		"big":"BIG BEAR", "fire":"FIRE BEAR", "honey":"HONEY GLOW", "crystal":"CRYSTAL SHIELD",
+		"wing":"SKY WINGS", "cloud":"CLOUD HOPPER", "ice":"FROST DASH", "rock":"BOULDER ROLL",
+		"magnet":"MAGNET PAWS", "double_score":"DOUBLE SCORE", "double_coins":"DOUBLE COINS",
+		"super_jump":"GUMMY BOUNCE", "sugar_rush":"SUGAR RUSH", "peppermint_freeze":"MINT CHILL",
+		"caramel_glide":"CARAMEL GLIDE", "sugar_wings":"SUGAR WINGS", "star_stomp":"STAR STOMP",
+		"boost":"GALAXY BOOST", "spring":"JUMP PLUM", "freeze":"FREEZE TIME", "rocket":"ROCKET LAUNCH",
+		"warp":"GALAXY WARP", "infinite_jump":"INFINITE JUMP", "invisible":"GHOST BLOOM"
+	}
+	return "POWER: " + String(labels.get(power, power.replace("_", " ").to_upper()))
 
 func apply_power(kind: String) -> void:
-	power = kind
-	power_left = 12.0 if kind == "honey" else 0.0
+	var supported := ["big", "fire", "honey", "crystal", "wing", "cloud", "ice", "rock", "bubble", "boomerang", "cat", "propeller", "drill", "leaf", "bee", "squirrel", "magnet", "double_score", "double_coins", "super_jump", "sugar_rush", "candy_rain", "peppermint_freeze", "jawbreaker", "caramel_glide", "triple_sprinkle", "cane_combo_lock", "turbo_taffy", "candy_comet", "sugar_wings", "berry_bonus", "star_stomp", "marshmallow_float", "caramel_time", "boost", "glide", "spring", "berry", "freeze", "dash", "radio", "collector", "rainbowDash", "crystalBooster", "giant", "doubleRewards", "tripleXp", "rocket", "warp", "luckyStar", "infiniteJump", "invisible", "megaCoin"]
+	if not supported.has(kind):
+		return
+	var aliases := {"shield":"crystal", "giant":"big", "infiniteJump":"infinite_jump", "doubleRewards":"double_coins", "megaCoin":"double_coins", "rainbowDash":"sugar_rush", "crystalBooster":"double_score", "tripleXp":"triple_sprinkle", "collector":"magnet", "radio":"candy_rain", "berry":"rock", "rocket":"propeller", "dash":"ice", "freeze":"peppermint_freeze", "glide":"caramel_glide", "spring":"super_jump", "boost":"sugar_rush"}
+	power = String(aliases.get(kind, kind))
+	var durations := {"honey":12.0, "magnet":9.5, "double_score":10.0, "double_coins":10.0, "super_jump":10.0, "sugar_rush":6.5, "candy_rain":7.0, "peppermint_freeze":8.0, "jawbreaker":7.5, "caramel_glide":8.0, "triple_sprinkle":8.0, "cane_combo_lock":9.0, "turbo_taffy":6.0, "candy_comet":5.0, "sugar_wings":4.0, "berry_bonus":10.0, "star_stomp":7.0, "marshmallow_float":9.0, "caramel_time":7.5, "rock":12.0, "wing":12.0, "cloud":12.0, "ice":8.0, "propeller":6.0, "infinite_jump":9.0, "invisible":8.0, "warp":8.0, "luckyStar":10.0}
+	power_left = float(durations.get(power, 10.0))
+	_air_jumps_left = 0
+	if power == "invisible":
+		apply_shadow_veil(power_left)
 	_refresh_power_visuals()
 	emit_signal("power_changed", power_display())
 
@@ -656,7 +687,7 @@ func _refresh_power_visuals() -> void:
 		s.material_override = gear_mat
 	_flame_group.visible = power == "fire"
 	_glow_shell.visible = power == "honey"
-	_shield_shell.visible = power == "crystal"
+	_shield_shell.visible = power in ["crystal", "cane_combo_lock"]
 	_honey_light.visible = power == "honey"
 	_sparkles.emitting = power == "honey"
 	_power_scale_target = 1.45 if power == "big" else 1.0

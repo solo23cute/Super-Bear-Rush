@@ -113,6 +113,48 @@ proportions and colours are the reference for that model. The roll
 form is likewise a purpose-built **ball form** (sphere body, tucked
 belly patch, ears, scarf wrap), not the standing bear re-posed.
 
+## Opening screen and game entry
+
+The normal play launch now opens on a Super Bear Rush title screen over the
+3D start plaza. It uses the game's own bear/world presentation with a bright,
+rounded, candy-colour menu treatment inspired by the clarity and energy of
+Candy Rush (no Candy Rush assets or branding are copied). The menu includes
+**Start Adventure**, **How to Play**, and a short loading transition with a
+progress indicator before the gameplay HUD and player controls are enabled.
+Press Enter to start from a keyboard. The controls card documents movement,
+jumping and tuck-and-roll.
+
+The in-game pause menu has a separate Super Bear Rush identity: forest-green
+panels, warm wood/gold edging and scarf-red accents. Use the on-screen
+**PAUSE** button or press **Esc / P**. The pause panel offers resume, the
+Beardex/collection, world map and restart. The scene tree pauses during the
+menu, while the pause controls remain interactive.
+
+The same pause menu includes **Game Settings** with a working master-volume
+slider, plus the **Puffle Egg Hatchery**. Three mystery eggs are currently
+hidden in a house, the Bear Den Keep and the hill cave. Finding an egg adds it
+to the saved inventory; hatching uses a weighted companion pool, adds the new
+individual to the Beardex/companion collection, and awards XP. Duplicate
+species can still hatch as a new individual, supporting the existing bond and
+mastery system.
+
+The pause menu also opens two first-pass arcade activities: **Bear Den Plinko**
+(drop a paw-coin through the peg board for a coin payout and XP) and **Daily
+Lucky Drop** (choose one of three capsules once per calendar day). XP is
+awarded for collected coins, Star Coins, discoveries, catches, companion
+extractions, boss defeats and course completion. A versioned local profile
+stores the XP/level, currencies and current collection discoveries.
+
+The broader requested systems (XP/profile persistence, egg hatching, source
+mini-games, full world exploration, houses, secrets and the expanded stage
+and boss catalogue) are tracked in
+[docs/ADVENTURE_EXPANSION_ROADMAP.md](docs/ADVENTURE_EXPANSION_ROADMAP.md).
+They are not being represented as finished by the current proof build.
+
+The title/loading overlays are intentionally skipped by the existing
+`-- --smoke` and `-- --capture` automation modes so those checks remain
+deterministic and the proof screenshots stay focused on the 3D world.
+
 ## Run it
 
 - Godot 4.4.1: `~/workspace/tools/godot/Godot_v4.4.1-stable_linux.x86_64`

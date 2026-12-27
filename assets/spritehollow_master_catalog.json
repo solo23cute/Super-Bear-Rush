@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "title": "SpriteHollow Master Bestiary and Universe Index",
+  "source_repository": "https://github.com/solo23cute/SpriteHollow",
+  "source_commit": "8de72b97fd6c129200788a708a8bd1ca5df81d3f",
+  "verified_on": "2026-12-27",
+  "important": "SpriteHollow is not a 97-family roster. It contains multiple independent, overlapping collection systems. Do not sum their counts into one unique creature total without stable-ID reconciliation.",
+  "canonical_procedural_universe": {
+    "source": "src/data-puffle-universe.js",
+    "species_count": 9000,
+    "family_count": 300,
+    "structure": "30 elemental/root families x 10 habitat families; 30 species per family",
+    "species_ids": "0001-9000",
+    "rarity_bands": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+      "mythic",
+      "ancient",
+      "divine",
+      "cosmic",
+      "celestial"
+    ],
+    "egg_classes": 10,
+    "egg_finishes": [
+      "Classic",
+      "Iridescent",
+      "Prismatic"
+    ],
+    "notes": "Species are deterministic from their number. Hybrids occur at every seventh species except tri-brids, which occur every twenty-third."
+  },
+  "millionfold_cosmos": {
+    "source": "src/data-puffle-cosmos.js",
+    "bloodlines": 1000000,
+    "galaxies": 100,
+    "worlds": 10000,
+    "dishes": 400,
+    "notes": "Procedurally generated bloodlines, galaxies, worlds and dishes are separate dimensions; these are not one million individually stored Puffle models."
+  },
+  "additional_catalogues": [
+    {
+      "source": "src/sprite-puffles-data.js",
+      "name": "Sprite Puffles / Freebuff",
+      "species": 45,
+      "variants": 23,
+      "collectible_rows": 1035,
+      "families": "separate family registry",
+      "tiers": "separate rarity registry"
+    },
+    {
+      "source": "src/puffle-book-data.js",
+      "name": "Puffle and Squishy Puffle Book",
+      "families": 23,
+      "rarity_tiers": 12,
+      "generated_family_tier_entries": 276
+    },
+    {
+      "source": "src/data-animal-puffles.js",
+      "name": "Animal Puffle Encyclopedia",
+      "families": 51,
+      "rarity_tiers": 8,
+      "evolution_stages_per_family": 3,
+      "stage_records": 153
+    },
+    {
+      "source": "src/data-sprite-muffle-family.js",
+      "name": "Sprite Muffles",
+      "clans": 9,
+      "breeds": 27
+    },
+    {
+      "source": "src/data-sprite-ruffle-family.js",
+      "name": "Sprite Ruffles",
+      "families": 41,
+      "ranks": 9,
+      "notes": "Breed counts vary by rank; source generates rows from family/rank definitions."
+    },
+    {
+      "source": "src/data-sprite-puffle-family.js",
+      "name": "Sprite Puffle family",
+      "notes": "Large hand-authored and procedurally extended family/breed registry; retain all base, sibling, dusk, prism, relic and hybrid forms."
+    },
+    {
+      "source": "src/data-puffle-collection.js",
+      "name": "Puffle Collection chart",
+      "notes": "Separate 90-ish named chart species with rarity, element, palette and habitat."
+    },
+    {
+      "source": "src/data-puffle-archive.js",
+      "name": "Puffle Rarity Archive",
+      "rarity_tiers": 10,
+      "notes": "Elemental families and explicit evolution/form records."
+    },
+    {
+      "source": "src/data-mythical-puffles.js",
+      "name": "Mythical Sprite Puffles",
+      "themed_wings": 12,
+      "notes": "Epic through ultra-secret mythical wings."
+    },
+    {
+      "source": "src/data-events.js + src/data-events-extra.js",
+      "name": "Event and Admin Puffles",
+      "notes": "Event-only species, seasonal pools, admin rewards and hybrids."
+    },
+    {
+      "source": "src/data-custom-guardians.js",
+      "name": "Custom Guardians",
+      "notes": "Earned guardian species with biome affinity."
+    },
+    {
+      "source": "src/data-species-families.js",
+      "name": "Explicit Species Family Taxonomy",
+      "notes": "Canonical family claims across catalog systems; species can have multiple family claims."
+    },
+    {
+      "source": "src/data-biomes.js + src/data-biomes-extra.js + src/data-exotic-biomes.js",
+      "name": "Type, Extra and Exotic Biomes",
+      "notes": "Biome guardians, exotic/secret species, and biome-specific wild pools."
+    }
+  ],
+  "spritehollow_assets_and_indexes": {
+    "sprite_hollow_index": "assets/sprite_hollow_index.json",
+    "sprite_hollow_creature_sprites": "assets/sprite_hollow_creature_sprites.json",
+    "sprite_hollow_variant_sprites": "assets/sprite_hollow_variant_sprites.json",
+    "sprite_hollow_animations": "assets/sprite_hollow_animations.json",
+    "sprite_hollow_effects": "assets/sprite_hollow_effects.json",
+    "master_art": "assets/lumi/art/puffle-master-sheet.png",
+    "elemental_atlas": "assets/lumi/art/puffle-elemental-atlas.png"
+  },
+  "armyverse_integration_rules": [
+    "Preserve each source catalogue as a named collection with source IDs and provenance.",
+    "Keep the 9,000 numbered procedural Puffles addressable by number; do not store duplicate full rows if deterministic generation is available.",
+    "Represent millionfold bloodlines and 10,000 worlds as procedural indices, not a million duplicated creature models.",
+    "Reconcile overlaps using source-system plus stable source ID; never deduplicate only by display name.",
+    "All collection rows retain tier, family, stage, variant, event eligibility, habitat and source artwork references.",
+    "All creature catalogues become available through the Super Bear Rush Beast Tamer collection and familiar systems."
+  ]
+}

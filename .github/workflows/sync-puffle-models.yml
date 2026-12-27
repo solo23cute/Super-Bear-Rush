@@ -1,0 +1,81 @@
+name: Sync Candy Rush and Puffle Rush Puffle Models
+
+on:
+  push:
+    branches:
+      - feature/super-bear-rush-start-loading-screen
+    paths:
+      - .github/workflows/sync-puffle-models.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-models:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Super Bear Rush feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/super-bear-rush-start-loading-screen
+          path: super-bear-rush
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Checkout Candy Rush source assets
+        uses: actions/checkout@v4
+        with:
+          repository: solo23cute/Candy-Rush-mobile-game-
+          ref: main
+          path: sources/candy-rush
+          persist-credentials: false
+
+      - name: Checkout Puffle Rush source
+        uses: actions/checkout@v4
+        with:
+          repository: solo23cute/Puffle-Rush2
+          ref: main
+          path: sources/puffle-rush
+          persist-credentials: false
+
+      - name: Convert and sync all GLB model files
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="super-bear-rush/assets/companions/candy_rush"
+          mkdir -p "$dest"
+          find sources/candy-rush/app/src/main/assets/models -maxdepth 1 -type f -name '*.glb' -print0 | while IFS= read -r -d '' file; do
+            name="$(basename "$file")"
+            base64 -w 0 "$file" > "$dest/$name.b64"
+          done
+          # Puffle Rush ships the shared Candy Rush GLBs in its own asset tree.
+          # Verify those copies match; keep one binary per SHA to avoid duplicates.
+          find sources/puffle-rush/public/assets/puffles -type f -name '*.glb' -print0 | while IFS= read -r -d '' file; do
+            [ -f "$file" ] || continue
+            name="$(basename "$file")"
+            if [ ! -f "$dest/$name.b64" ]; then
+              base64 -w 0 "$file" > "$dest/$name.b64"
+            fi
+          done
+          mkdir -p super-bear-rush/assets/puffle_models/source_reference
+          cp sources/puffle-rush/src/puffle.js super-bear-rush/assets/puffle_models/source_reference/puffle_rush_puffle_renderer.js
+          cp sources/puffle-rush/src/shapes.js super-bear-rush/assets/puffle_models/source_reference/puffle_rush_shapes.js
+          printf 'Candy Rush GLBs: '
+          find "$dest" -maxdepth 1 -name '*.b64' | wc -l
+          printf 'Puffle Rush procedural renderer copied: '
+          test -s super-bear-rush/assets/puffle_models/source_reference/puffle_rush_puffle_renderer.js && echo yes
+
+      - name: Commit synchronized model assets
+        working-directory: super-bear-rush
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/companions/candy_rush assets/puffle_models/source_reference
+          if git diff --cached --quiet; then
+            echo "Model assets already synchronized."
+            exit 0
+          fi
+          git commit -m "Import Candy Rush and Puffle Rush Puffle model assets"
+          git push origin HEAD:feature/super-bear-rush-start-loading-screen

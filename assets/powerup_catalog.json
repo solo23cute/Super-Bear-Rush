@@ -1,0 +1,3041 @@
+{
+  "schema_version": 1,
+  "title": "Super Bear Rush power-up research and port catalogue",
+  "single_player_only": true,
+  "provenance_note": "Original Super Bear Rush names and implementations. Mario entries describe mechanic inspirations only; do not copy Nintendo names, characters, icons, sounds, models, or artwork. Community/fan concepts are a non-canonical inspiration pool, not an exhaustive licensed-game list.",
+  "existing_bear_powers": [
+    {
+      "id": "bear_berry",
+      "name": "Bear Berry",
+      "source": "Super Bear Rush existing",
+      "effect": "Grow larger; withstand one hit / break light barriers where supported",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "ember_bloom",
+      "name": "Ember Bloom",
+      "source": "Super Bear Rush existing",
+      "effect": "Fire aura and forward fire projectile",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "honey_star",
+      "name": "Honey Star",
+      "source": "Super Bear Rush existing",
+      "effect": "Timed golden glow and invulnerability",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "crystal_guard",
+      "name": "Crystal Guard",
+      "source": "Super Bear Rush existing",
+      "effect": "Absorb a hit with a shield bubble",
+      "status": "implemented_existing"
+    }
+  ],
+  "spritehollow_skills": [
+    {
+      "id": "puffle_cheer",
+      "name": "Companion Cheer",
+      "effect": "Temporary speed boost",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "puffle_splash",
+      "name": "Tidal Splash",
+      "effect": "Stun nearby foes",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "puffle_treasure",
+      "name": "Treasure Sense",
+      "effect": "Reveal or dig up bonus coins",
+      "status": "planned"
+    },
+    {
+      "id": "puffle_veil",
+      "name": "Shadow Veil",
+      "effect": "Temporary protection",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "puffle_shield",
+      "name": "Prism Ward",
+      "effect": "Protective shield",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "puffle_pollen",
+      "name": "Healing Pollen",
+      "effect": "Restore a heart",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "puffle_fire",
+      "name": "Flame Burst",
+      "effect": "Companion fire attack",
+      "status": "planned"
+    }
+  ],
+  "puffle_rush_mechanics": [
+    {
+      "id": "puffle_trail_surge",
+      "name": "Trail Surge",
+      "effect": "Temporary speed and trail effect",
+      "status": "planned"
+    },
+    {
+      "id": "puffle_board_dash",
+      "name": "Board Dash",
+      "effect": "Short controlled burst with board/trail cosmetic",
+      "status": "planned"
+    },
+    {
+      "id": "puffle_bounce",
+      "name": "Puffle Bounce",
+      "effect": "Spring launch from marked bounce surfaces",
+      "status": "planned"
+    },
+    {
+      "id": "puffle_dive",
+      "name": "Puffle Dive",
+      "effect": "Quick low slide/dive through course hazards",
+      "status": "planned"
+    }
+  ],
+  "candy_rush_mechanics": [
+    {
+      "id": "candy_chain",
+      "name": "Candy Chain",
+      "effect": "Chain collectible pickups for score and bonus multiplier",
+      "status": "planned"
+    },
+    {
+      "id": "sugar_rush",
+      "name": "Sugar Rush",
+      "effect": "Temporary acceleration",
+      "status": "planned"
+    },
+    {
+      "id": "gummy_bounce",
+      "name": "Gummy Bounce",
+      "effect": "Enhanced bounce from gummy surfaces",
+      "status": "planned"
+    },
+    {
+      "id": "rainbow_trail",
+      "name": "Rainbow Trail",
+      "effect": "Temporary collectible-attraction trail or score bonus",
+      "status": "planned"
+    },
+    {
+      "id": "candy_magnet",
+      "name": "Candy Magnet",
+      "effect": "Attract nearby candy collectibles",
+      "status": "planned"
+    },
+    {
+      "id": "lollipop_shield",
+      "name": "Lollipop Shield",
+      "effect": "Absorb one obstacle hit",
+      "status": "planned"
+    },
+    {
+      "id": "jelly_float",
+      "name": "Jelly Float",
+      "effect": "Slow fall and controlled glide",
+      "status": "planned"
+    },
+    {
+      "id": "choco_smash",
+      "name": "Choco Smash",
+      "effect": "Ground-pound shockwave",
+      "status": "planned"
+    },
+    {
+      "id": "sour_burst",
+      "name": "Sour Burst",
+      "effect": "Short-range area stun",
+      "status": "planned"
+    },
+    {
+      "id": "mint_phase",
+      "name": "Mint Phase",
+      "effect": "Briefly pass through designated candy gates",
+      "status": "planned"
+    },
+    {
+      "id": "taffy_grapple",
+      "name": "Taffy Grapple",
+      "effect": "Pull toward marked anchor points",
+      "status": "planned"
+    },
+    {
+      "id": "pop_rocket",
+      "name": "Pop Rocket",
+      "effect": "Vertical launch burst",
+      "status": "planned"
+    },
+    {
+      "id": "caramel_shell",
+      "name": "Caramel Shell",
+      "effect": "Curl into a rolling defensive shell",
+      "status": "planned"
+    },
+    {
+      "id": "prism_candy",
+      "name": "Prism Candy",
+      "effect": "Temporary elemental resistance and bonus chain value",
+      "status": "planned"
+    }
+  ],
+  "mario_mechanic_inspirations": [
+    {
+      "id": "mushroom_growth",
+      "inspiration": "Super Mushroom / Mega Mushroom",
+      "bear_name": "Giant Bear Berry",
+      "effect": "Grow, break marked barriers; short giant form",
+      "status": "existing_base_plus_planned_mega"
+    },
+    {
+      "id": "fire_projectile",
+      "inspiration": "Fire Flower",
+      "bear_name": "Ember Bloom",
+      "effect": "Launch fire shots",
+      "status": "implemented_existing"
+    },
+    {
+      "id": "ice_projectile",
+      "inspiration": "Ice Flower / Penguin Suit",
+      "bear_name": "Frostberry",
+      "effect": "Freeze targets and create temporary ice footholds",
+      "status": "planned"
+    },
+    {
+      "id": "tail_glide",
+      "inspiration": "Super Leaf / Tanooki Leaf / Cape Feather",
+      "bear_name": "Cedar Tail",
+      "effect": "Tail swipe, glide and slow descent",
+      "status": "movement_glide_partial"
+    },
+    {
+      "id": "frog_swim",
+      "inspiration": "Frog Suit",
+      "bear_name": "Rivercoat",
+      "effect": "Faster swimming and stronger water control",
+      "status": "planned"
+    },
+    {
+      "id": "hammer_throw",
+      "inspiration": "Hammer Suit / Builder Hammer",
+      "bear_name": "Den Builder Mitts",
+      "effect": "Throw short-range hammer arcs and break marked blocks",
+      "status": "planned"
+    },
+    {
+      "id": "boomerang",
+      "inspiration": "Boomerang Flower",
+      "bear_name": "Returning Acorn",
+      "effect": "Throw returning projectile that hits and collects",
+      "status": "planned"
+    },
+    {
+      "id": "propeller",
+      "inspiration": "Propeller Mushroom / Propeller Box",
+      "bear_name": "Whirligig Cap",
+      "effect": "Vertical spin launch and controlled descent",
+      "status": "planned"
+    },
+    {
+      "id": "mini_form",
+      "inspiration": "Mini Mushroom",
+      "bear_name": "Pocket Paws",
+      "effect": "Shrink to enter tiny passages and run across narrow paths",
+      "status": "planned"
+    },
+    {
+      "id": "shell_dash",
+      "inspiration": "Blue Shell / Koopa Shell",
+      "bear_name": "Caramel Shell",
+      "effect": "Curl, dash, deflect and bowl through breakable obstacles",
+      "status": "roll_base_plus_planned"
+    },
+    {
+      "id": "cloud_platform",
+      "inspiration": "Cloud Flower",
+      "bear_name": "Cloudberry",
+      "effect": "Create limited temporary cloud footholds",
+      "status": "planned"
+    },
+    {
+      "id": "bee_flight",
+      "inspiration": "Bee Mushroom",
+      "bear_name": "Honeywing Nectar",
+      "effect": "Short controlled flight and cling to marked surfaces",
+      "status": "movement_glide_partial"
+    },
+    {
+      "id": "ghost_phase",
+      "inspiration": "Boo Mushroom",
+      "bear_name": "Moonshade Pelt",
+      "effect": "Briefly phase through marked ghost gates",
+      "status": "planned"
+    },
+    {
+      "id": "rock_roll",
+      "inspiration": "Rock Mushroom",
+      "bear_name": "Boulder Berry",
+      "effect": "High-speed rolling form that smashes marked obstacles",
+      "status": "roll_power_partial"
+    },
+    {
+      "id": "drill_burrow",
+      "inspiration": "Spin Drill / Drill Mushroom",
+      "bear_name": "Burrow Bit",
+      "effect": "Drill through marked soft ground and emerge at a linked exit",
+      "status": "planned"
+    },
+    {
+      "id": "squirrel_glide",
+      "inspiration": "Flying Squirrel Suit / P-Acorn",
+      "bear_name": "Glider Cape",
+      "effect": "Midair boost, glide and one extra air jump",
+      "status": "movement_partial"
+    },
+    {
+      "id": "cat_climb",
+      "inspiration": "Super Bell / Lucky Bell",
+      "bear_name": "Cliffclaw Charm",
+      "effect": "Climb marked walls and pounce at targets",
+      "status": "planned"
+    },
+    {
+      "id": "bubble_burst",
+      "inspiration": "Bubble Flower",
+      "bear_name": "Bubblegum Bloom",
+      "effect": "Fire bubbles that trap or bounce off targets and surfaces",
+      "status": "planned"
+    },
+    {
+      "id": "superball",
+      "inspiration": "Superball Flower",
+      "bear_name": "Ricochet Berry",
+      "effect": "Bouncing shot that can collect items",
+      "status": "planned"
+    },
+    {
+      "id": "double_bear",
+      "inspiration": "Double Cherry",
+      "bear_name": "Echo Paw",
+      "effect": "Temporary bear echo that repeats a limited action for puzzles",
+      "status": "planned"
+    },
+    {
+      "id": "cannon_burst",
+      "inspiration": "Cannon Box",
+      "bear_name": "Acorn Cannon Pack",
+      "effect": "Aim and fire a controlled projectile burst",
+      "status": "planned"
+    },
+    {
+      "id": "light_beam",
+      "inspiration": "Light Box",
+      "bear_name": "Lantern Cub",
+      "effect": "Illuminate secrets and repel shadow creatures",
+      "status": "planned"
+    },
+    {
+      "id": "pow_shockwave",
+      "inspiration": "POW Block / Red POW Box",
+      "bear_name": "Thunder Paw",
+      "effect": "Ground-pound shockwave that stuns nearby enemies",
+      "status": "planned"
+    },
+    {
+      "id": "coin_box",
+      "inspiration": "Coin Box",
+      "bear_name": "Golden Acorn Satchel",
+      "effect": "Earn coins while moving for a limited duration",
+      "status": "planned"
+    },
+    {
+      "id": "invincibility",
+      "inspiration": "Super Star / Rainbow Star / Invincibility Leaf",
+      "bear_name": "Aurora Star",
+      "effect": "Short invulnerability burst with a distinct aura",
+      "status": "implemented_variant_existing"
+    },
+    {
+      "id": "flight_star",
+      "inspiration": "Red Star / Wing Cap",
+      "bear_name": "Skyfire Star",
+      "effect": "Brief free-flight window with steering",
+      "status": "planned"
+    },
+    {
+      "id": "super_crown",
+      "inspiration": "Super Crown",
+      "bear_name": "Royal Den Crest",
+      "effect": "Original temporary royal bear form with enhanced air recovery; no copied character transformation",
+      "status": "planned"
+    },
+    {
+      "id": "elephant_form",
+      "inspiration": "Elephant Fruit",
+      "bear_name": "Trunkberry Form",
+      "effect": "Heavy dash, water spray and obstacle interaction",
+      "status": "planned"
+    },
+    {
+      "id": "wonder_form",
+      "inspiration": "Wonder Flower event effects",
+      "bear_name": "Wonder Bloom",
+      "effect": "Temporary world-rule modifier such as altered gravity, moving platforms or collectible rain",
+      "status": "planned"
+    },
+    {
+      "id": "lucky_bell",
+      "inspiration": "Lucky Bell",
+      "bear_name": "Fortune Bell",
+      "effect": "Reward coins during a controlled falling spin",
+      "status": "planned"
+    },
+    {
+      "id": "spring_bounce",
+      "inspiration": "Spring Mushroom",
+      "bear_name": "Bouncecap",
+      "effect": "Higher springy jumps and bounce chaining",
+      "status": "planned"
+    },
+    {
+      "id": "balloon_float",
+      "inspiration": "Power Balloon / Blimp Fruit",
+      "bear_name": "Puffberry Balloon",
+      "effect": "Inflate into a buoyant float form for controlled vertical movement",
+      "status": "planned"
+    },
+    {
+      "id": "p_acorn_flight",
+      "inspiration": "P-Acorn / P-Wing",
+      "bear_name": "Everglide Acorn",
+      "effect": "Extended flight/glide charge for a stage segment",
+      "status": "planned"
+    },
+    {
+      "id": "golden_flower",
+      "inspiration": "Gold Flower",
+      "bear_name": "Gilded Ember",
+      "effect": "Gold-flame shots that convert marked objects into bonus coins",
+      "status": "planned"
+    },
+    {
+      "id": "goomba_mask",
+      "inspiration": "Goomba Mask / enemy disguise power-ups",
+      "bear_name": "Mimic Hood",
+      "effect": "Disguise to bypass selected enemy patrols and interact with themed gates",
+      "status": "planned"
+    },
+    {
+      "id": "wonder_seed",
+      "inspiration": "Wonder Seed / Wonder effects",
+      "bear_name": "Wonder Seedling",
+      "effect": "Triggers a short stage-wide surprise event and changes routes or object behavior",
+      "status": "planned"
+    },
+    {
+      "id": "kart_mushroom",
+      "inspiration": "Mario Kart Mushroom / Triple Mushroom / Golden Mushroom",
+      "bear_name": "Turbo Berry",
+      "effect": "Short burst of acceleration with a trail and limited charges",
+      "status": "planned"
+    },
+    {
+      "id": "kart_shell",
+      "inspiration": "Mario Kart Green/Red/Blue Shell items",
+      "bear_name": "Acorn Seeker",
+      "effect": "Straight, homing or area-burst projectile variants for target challenges",
+      "status": "planned"
+    },
+    {
+      "id": "kart_bomb",
+      "inspiration": "Mario Kart Bob-omb",
+      "bear_name": "Boomberry",
+      "effect": "Place or toss a timed blast that breaks marked obstacles",
+      "status": "planned"
+    },
+    {
+      "id": "kart_bullet",
+      "inspiration": "Mario Kart Bullet Bill",
+      "bear_name": "Rocket Bear Rush",
+      "effect": "Brief guided high-speed dash along a safe course corridor",
+      "status": "planned"
+    },
+    {
+      "id": "kart_lightning",
+      "inspiration": "Mario Kart Lightning",
+      "bear_name": "Stormpaw Pulse",
+      "effect": "A short-range shockwave that slows or stuns nearby foes",
+      "status": "planned"
+    },
+    {
+      "id": "kart_plant",
+      "inspiration": "Mario Kart Piranha Plant",
+      "bear_name": "Snapjaw Sprout",
+      "effect": "Temporary companion plant that chomps nearby hazards and collects tokens",
+      "status": "planned"
+    },
+    {
+      "id": "kart_horn",
+      "inspiration": "Mario Kart Super Horn",
+      "bear_name": "Thunder Bell",
+      "effect": "Radial sound burst that clears projectiles and stuns nearby enemies",
+      "status": "planned"
+    },
+    {
+      "id": "kart_feather",
+      "inspiration": "Mario Kart Feather",
+      "bear_name": "Featherstep Charm",
+      "effect": "A precision hop/air-dodge for shortcuts and trick routes",
+      "status": "planned"
+    },
+    {
+      "id": "kart_coin",
+      "inspiration": "Mario Kart Coin item",
+      "bear_name": "Coin Cascade",
+      "effect": "Instant currency bonus and temporary coin-chain multiplier",
+      "status": "planned"
+    }
+  ],
+  "fan_concept_families": [
+    {
+      "id": "fan_elemental",
+      "name": "Community elemental-form concepts",
+      "examples": [
+        "wind",
+        "lightning",
+        "water",
+        "earth",
+        "plant",
+        "shadow"
+      ],
+      "note": "Fan-made designs vary by creator; these are broad original concept families, not a canonical list."
+    },
+    {
+      "id": "fan_movement",
+      "name": "Community movement-form concepts",
+      "examples": [
+        "magnet pull",
+        "grapple swing",
+        "time slow",
+        "wall run",
+        "dash boots",
+        "hover board"
+      ],
+      "note": "Implement only when the movement fits the course and can be tested."
+    },
+    {
+      "id": "fan_world",
+      "name": "Community world-rule concepts",
+      "examples": [
+        "gravity flip",
+        "phase shift",
+        "portal step",
+        "size shift",
+        "weather control",
+        "temporary clone"
+      ],
+      "note": "Use original bear-themed art and effects."
+    }
+  ],
+  "current_implementation_note": "The player controller currently has a working tuck-and-roll ball form, faster roll movement, roll collision protection, and an expanded first pass of wing/cloud/bee/squirrel air-jump and glide behavior, ice speed, and rock-form roll strength. The remaining catalogue is research/design inventory, not a claim that every ability is already playable.",
+  "verified_source_catalogues": {
+    "spritehollow_companion_abilities": [
+      {
+        "id": "float",
+        "name": "Float",
+        "description": "Hovers a thumb above the floor, so hunger fades slower.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "sparkle",
+        "name": "Sparkle",
+        "description": "Leaves tiny sparks that keep the mood warm.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cute_blink",
+        "name": "Cute Blink",
+        "description": "Blinks slowly at you until your bond grows faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "tiny_jump",
+        "name": "Tiny Jump",
+        "description": "Hops in place, spending less energy than it looks.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "royal_glow",
+        "name": "Royal Glow",
+        "description": "Wears its light like a crown and learns faster for it.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "crown_spark",
+        "name": "Crown Spark",
+        "description": "A spark above the brow that makes every hello warmer.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "dark_dash",
+        "name": "Dark Dash",
+        "description": "Crosses the room in one shadow and gains XP doing it.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "shadow_blink",
+        "name": "Shadow Blink",
+        "description": "Vanishes for a blink and comes back calmer than it left.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "star_trail",
+        "name": "Star Trail",
+        "description": "Drags a line of stars that brightens every lesson.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "supernova",
+        "name": "Supernova",
+        "description": "Flare-ups that turn ordinary care into real progress.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "glitch_hop",
+        "name": "Glitch Hop",
+        "description": "Skips a frame between hops, so it spends less energy getting anywhere.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "patch_stitch",
+        "name": "Patch Stitch",
+        "description": "Re-stitches its own seams and sheds dust while it works.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "crystal_shield",
+        "name": "Crystal Shield",
+        "description": "A clear shell that keeps dust and grime off.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "gem_burst",
+        "name": "Gem Burst",
+        "description": "Sheds cut facets when it is happy to see you.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "lightning_dash",
+        "name": "Lightning Dash",
+        "description": "Runs on static and barely tires.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "thunder_wings",
+        "name": "Thunder Wings",
+        "description": "Wings that rumble softly and push it to learn faster.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "fire_trail",
+        "name": "Fire Trail",
+        "description": "Warm footprints that keep it fed longer.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "phoenix_jump",
+        "name": "Phoenix Jump",
+        "description": "Leaps and re-forms brighter every time.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ice_wings",
+        "name": "Ice Wings",
+        "description": "Cold wings that hold energy in longer.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "snow_burst",
+        "name": "Snow Burst",
+        "description": "A puff of clean snow that settles the dust.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "vine_heal",
+        "name": "Vine Heal",
+        "description": "Green threads that mend a mood quickly.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "leaf_storm",
+        "name": "Leaf Storm",
+        "description": "A swirl of leaves that keeps it cheerful.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "spooky_glow",
+        "name": "Spooky Glow",
+        "description": "A lantern glow that never quite goes out.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "treat_rush",
+        "name": "Treat Rush",
+        "description": "First to the snack bowl: 4 extra game coins and 2 extra on every pet.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "frost_gift",
+        "name": "Frost Gift",
+        "description": "Wraps small presents in window frost.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "jingle_dash",
+        "name": "Jingle Dash",
+        "description": "Runs on bells and never seems to tire.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "heart_aura",
+        "name": "Heart Aura",
+        "description": "Fills the room with pink haze: petting pays 3 extra coins and bonds 12% faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cupid_shot",
+        "name": "Cupid Shot",
+        "description": "A tiny arrow of affection that teaches fast.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "sunbeam",
+        "name": "Sunbeam",
+        "description": "Burns energy slower and banks 8 extra coins in daytime games.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "wave_dash",
+        "name": "Wave Dash",
+        "description": "Rides an invisible wave and works up less hunger.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "blossom_burst",
+        "name": "Blossom Burst",
+        "description": "Petals every time it is pleased.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "petal_dance",
+        "name": "Petal Dance",
+        "description": "Dances in a slow circle and stays close.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "neon_glow",
+        "name": "Neon Glow",
+        "description": "Buzzing outline that lights up the lesson.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "light_beam",
+        "name": "Light Beam",
+        "description": "Fires a clean line of light and keeps going.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "data_spike",
+        "name": "Data Spike",
+        "description": "Runs numbers in its head and learns faster.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cyber_cloak",
+        "name": "Cyber Cloak",
+        "description": "A mesh coat that sheds dust and rain.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "gold_rush",
+        "name": "Gold Rush",
+        "description": "Games pay 10 extra coins, and 3 more while the sun is up.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "gilded_aura",
+        "name": "Gilded Aura",
+        "description": "A warm gold halo that makes visits feel valuable.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "prism_cut",
+        "name": "Prism Cut",
+        "description": "Splits light into colour and turns it into 14 extra coins per game.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "hard_shine",
+        "name": "Hard Shine",
+        "description": "Nothing sticks to a surface that polished.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "rainbow_beam",
+        "name": "Rainbow Beam",
+        "description": "Bends a rainbow wherever it walks.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "color_burst",
+        "name": "Colour Burst",
+        "description": "A splash of new colour on every good day.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "crystal_shard",
+        "name": "Crystal Shard",
+        "description": "Keeps a splinter of home in its pocket and remembers you by it.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "glint_step",
+        "name": "Glint Step",
+        "description": "Each step leaves a fleck of light.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ember_breath",
+        "name": "Ember Breath",
+        "description": "Warm breath that keeps its belly full longer.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "wing_flap",
+        "name": "Wing Flap",
+        "description": "Flaps once and coasts on the lift.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cloud_hop",
+        "name": "Cloud Hop",
+        "description": "Hops between cushions of its own weather.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "fluff_puff",
+        "name": "Fluff Puff",
+        "description": "A puff of down that softens every landing.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "star_pounce",
+        "name": "Star Pounce",
+        "description": "Pounces at the first glint: 6 extra coins per game, 2 more at night.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "tail_glow",
+        "name": "Tail Glow",
+        "description": "A tail tip that lights the way home.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "spooky_wail",
+        "name": "Spooky Wail",
+        "description": "A long soft note that settles the room.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "phase_step",
+        "name": "Phase Step",
+        "description": "Steps through walls and saves its energy.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "void_purr",
+        "name": "Void Purr",
+        "description": "A purr from far away: night games pay 5 more and petting bonds 10% faster.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "comet_nap",
+        "name": "Comet Nap",
+        "description": "Sleeps in an orbit and wakes up rested.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "moon_glide",
+        "name": "Moon Glide",
+        "description": "Glides on moonlight and earns 8 extra coins in night games.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "night_eye",
+        "name": "Night Eye",
+        "description": "Sees in the dark and remembers every detail.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "static_peck",
+        "name": "Static Peck",
+        "description": "A tiny zap that sharpens its attention.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "thunder_cheep",
+        "name": "Thunder Cheep",
+        "description": "A cheep loud enough to scare off rain.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "dew_step",
+        "name": "Dew Step",
+        "description": "Leaves cool footprints that keep it fresh.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "moss_patch",
+        "name": "Moss Patch",
+        "description": "Grows a soft green patch to rest on.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "amber_spark",
+        "name": "Amber Spark",
+        "description": "A warm spark that keeps the mood steady.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "hush_wing",
+        "name": "Hush Wing",
+        "description": "Moves without a sound and never startles.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "tide_turn",
+        "name": "Tide Turn",
+        "description": "Turns with the tide and works up less hunger.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "pearl_gleam",
+        "name": "Pearl Gleam",
+        "description": "A pearl shine that pays 3 extra coins per game.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "dusk_veil",
+        "name": "Dusk Veil",
+        "description": "A soft veil that soothes after a long day.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "lark_song",
+        "name": "Lark Song",
+        "description": "Sings the room into a better mood.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "pebble_roll",
+        "name": "Pebble Roll",
+        "description": "Trundles along and barely tires.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "willow_sway",
+        "name": "Willow Sway",
+        "description": "Sways gently and keeps its coat tidy.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "moonbeam",
+        "name": "Moonbeam",
+        "description": "A narrow beam that pays 5 extra coins at night.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "sun_spot",
+        "name": "Sun Spot",
+        "description": "Finds the warmest patch and naps better there.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "frost_petal",
+        "name": "Frost Petal",
+        "description": "A cold petal that keeps dust from settling.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ember_dance",
+        "name": "Ember Dance",
+        "description": "Dances in place and stays cheerful.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "prism_shine",
+        "name": "Prism Shine",
+        "description": "Splits light and turns it into 4 game coins.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "reed_wave",
+        "name": "Reed Wave",
+        "description": "Bends with the wind and keeps steady.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "thistle_tuft",
+        "name": "Thistle Tuft",
+        "description": "A prickly tuft nobody can ignore.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "honey_drop",
+        "name": "Honey Drop",
+        "description": "Naps check-ins pay 4 extra coins.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cinder_puff",
+        "name": "Cinder Puff",
+        "description": "A puff of warm ash that softens every landing.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "star_leap",
+        "name": "Star Leap",
+        "description": "Leaps once and learns from the view.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "mist_step",
+        "name": "Mist Step",
+        "description": "Steps out of a little fog and back in.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "bloom_burst",
+        "name": "Bloom Burst",
+        "description": "Flowers open wherever it sits.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "spark_kick",
+        "name": "Spark Kick",
+        "description": "A static kick that sharpens the mind.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "glitter_hop",
+        "name": "Glitter Hop",
+        "description": "Hops in a trail of glitter, bonding faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cloud_drift",
+        "name": "Cloud Drift",
+        "description": "Drifts a thumb above the ground.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "twig_snaps",
+        "name": "Twig Snap",
+        "description": "Alert ears that hear you coming.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "night_lantern",
+        "name": "Night Lantern",
+        "description": "Lights the room and pays 4 extra night coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "day_glow",
+        "name": "Day Glow",
+        "description": "Brightens the morning: 4 extra day coins.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "petal_rain",
+        "name": "Petal Rain",
+        "description": "Petals fall and the coat stays clean.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "tide_belly",
+        "name": "Tide Belly",
+        "description": "A shell belly that holds food longer.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "wind_fluff",
+        "name": "Wind Fluff",
+        "description": "Fluff that cushions every nap.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "warm_paw",
+        "name": "Warm Paw",
+        "description": "Warm paws that bond 7% faster.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "honey_drizzle",
+        "name": "Honey Drizzle",
+        "description": "Check-ins pay 5 extra coins and joy fades 12% slower.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "helper_hive",
+        "name": "Hive Ledger",
+        "description": "Completed tasks pay 6 extra coins and gifts arrive 18% sooner.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "helper_mallow",
+        "name": "Mallow Hand",
+        "description": "Every pet pays 3 coins and builds 15% more bond.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "helper_pantry",
+        "name": "Wax Pantry",
+        "description": "Food holds longer and completed tasks pay 4 extra coins.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "smoke_veil",
+        "name": "Smoke Veil",
+        "description": "Smoked-honey haze: night games pay 5 coins and dust settles slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "shadow_melt",
+        "name": "Shadow Melt",
+        "description": "Melts into the dark: night games pay 4 and energy fades 15% slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "umbra_drizzle",
+        "name": "Umbra Drizzle",
+        "description": "A dark drizzle that keeps worry away and pays 3 coins per pet.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "shade_nap",
+        "name": "Shade Nap",
+        "description": "Sleeps where the light does not reach: hunger and joy fade 10% slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "dusk_drizzle",
+        "name": "Dusk Drizzle",
+        "description": "Gifts arrive 20% sooner and night games pay 3 coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "honey_shade",
+        "name": "Honey Shade",
+        "description": "Dark honey: night games pay 6 coins and XP gains 10%.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ember_shade",
+        "name": "Ember Shade",
+        "description": "A shadow that still smoulders: completed tasks pay 5 coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "mallow_shade",
+        "name": "Mallow Shade",
+        "description": "A soft shadow that bonds 12% faster and pays 2 coins per game.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "night_syrup",
+        "name": "Night Syrup",
+        "description": "Thick dark syrup: XP gains 12% and joy fades 10% slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "smoke_puff",
+        "name": "Smoke Puff",
+        "description": "A puff of smoke keeps the coat clean and tasks paying 3 coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_tiny_heal",
+        "name": "Tiny Heal",
+        "description": "Mends a scrape with a petal and a hum: bond builds 6% faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_pebble_hop",
+        "name": "Speed Hop",
+        "description": "Crosses a scree slope in three bounds and spends less energy.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_dew_step",
+        "name": "Dew Step",
+        "description": "Walks on dew without breaking it, so the coat stays clean.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_sun_warmth",
+        "name": "Sun Warmth",
+        "description": "Banks daylight: joy fades 7% slower.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_seed_toss",
+        "name": "Seed Toss",
+        "description": "Plants a seed where it lands, and snacks while it works.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_friendly_aura",
+        "name": "Friendly Aura",
+        "description": "Nobody feels alone within a hop: bond 8% faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_crystal_ward",
+        "name": "Crystal Ward",
+        "description": "Facets a blow into harmless light and keeps grime off.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_lightning_sprint",
+        "name": "Lightning Sprint",
+        "description": "Outruns its own echo on almost no energy.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_flame_puff",
+        "name": "Flame Puff",
+        "description": "A warm breath that keeps the belly full longer.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_ice_wall",
+        "name": "Ice Wall",
+        "description": "Raises clear ice that nothing dirty gets past.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_wave_crash",
+        "name": "Wave Crash",
+        "description": "Rides a wave into a tackle: 4 extra game coins.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_thorn_trap",
+        "name": "Thorn Trap",
+        "description": "Grows a thorn ring and feels very pleased about it.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_teleport_hop",
+        "name": "Teleport Hop",
+        "description": "Skips the space between heartbeats: night games pay 4.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_lunar_blessing",
+        "name": "Lunar Blessing",
+        "description": "A moonlit ward: joy fades slower and night pays 5.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_star_barrage",
+        "name": "Star Barrage",
+        "description": "A fistful of small stars that makes every lesson stick.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_dream_shield",
+        "name": "Dream Shield",
+        "description": "Wraps a sleeper in a soft wall and rests properly.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_invisibility",
+        "name": "Invisibility",
+        "description": "Steps out of sight: calm, and 5 coins at night.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_aurora_beam",
+        "name": "Aurora Beam",
+        "description": "A ribbon of light that follows its gaze and teaches fast.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_portal_creation",
+        "name": "Portal Creation",
+        "description": "Opens a door that was not there: 6 game coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_weather_control",
+        "name": "Weather Control",
+        "description": "Borrows a storm for a minute and learns from it.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_void_pulse",
+        "name": "Void Pulse",
+        "description": "A quiet pulse that clears a room and pays 6 at night.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_ancient_magic",
+        "name": "Ancient Magic",
+        "description": "Reads a rune older than the Hollow: XP 12%, tasks +4.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_spirit_summon",
+        "name": "Spirit Summon",
+        "description": "A leaf-spirit keeps it company, so bond grows 12% faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_freeze_time",
+        "name": "Freeze Time",
+        "description": "Holds a heartbeat still and saves the effort for later.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_supernova_burst",
+        "name": "Supernova Burst",
+        "description": "A small, careful star goes off: XP 14% and 8 game coins.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_earthquake_roar",
+        "name": "Earthquake Roar",
+        "description": "A shout the mountain repeats: tasks pay 6.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_tsunami_call",
+        "name": "Tsunami Call",
+        "description": "Asks the sea for one wave: spotless coat, 7 night coins.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_meteor_shower",
+        "name": "Meteor Shower",
+        "description": "Calls down warm stones: XP 12% and 9 game coins.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_solar_eclipse",
+        "name": "Solar Eclipse",
+        "description": "Turns the day down for a moment: day games pay 10.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_moonfall",
+        "name": "Moonfall",
+        "description": "Brings a little moon down: restful, and 9 night coins.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_gravity_shift",
+        "name": "Gravity Shift",
+        "description": "Decides which way is down: XP 14% and 10 game coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_create_species",
+        "name": "Create New Species",
+        "description": "Draws a creature and lets it stay: XP 16%, bond 14%, 12 coins.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_shadow_realm",
+        "name": "Shadow Realm Travel",
+        "description": "Walks the realm behind the walls: 12 night coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_instant_forest",
+        "name": "Instant Forest Growth",
+        "description": "A forest in a blink: fed, cheerful, and tasks pay 8.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_data_corruption",
+        "name": "Data Corruption",
+        "description": "Makes a rule stutter: XP 10% and 5 game coins.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_dimensional_tear",
+        "name": "Dimensional Tear",
+        "description": "Opens a seam that should not open: 7 night coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_spirit_possession",
+        "name": "Spirit Possession",
+        "description": "Borrows a body for a polite minute: 4 coins per pet.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_craft_boost",
+        "name": "Craft Boost",
+        "description": "Makes the next thing better: 5 game coins and tasks +4.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_hidden_treasure",
+        "name": "Hidden Treasure",
+        "description": "Knows when a wall is hiding something: 7 game coins.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_shield_dome",
+        "name": "Shield Dome",
+        "description": "A dome over everyone behind it, and nothing gets through.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_faster_learning",
+        "name": "Faster Learning",
+        "description": "Reads a page in the time it takes to turn it.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "star_dash",
+        "name": "Star Dash",
+        "description": "Dashes along a constellation line: energy fades 12% slower and night games pay 4 coins.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "flame_burst",
+        "name": "Flame Burst",
+        "description": "A burst of clan-fire: completed tasks pay 5 coins and hunger fades 10% slower.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "healing_bloom",
+        "name": "Healing Bloom",
+        "description": "A petal bloom that mends a mood: bond builds 14% faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "prism_shield",
+        "name": "Prism Shield",
+        "description": "A faceted shell keeps grime off and turns light into 4 game coins.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "shadow_slip",
+        "name": "Shadow Slip",
+        "description": "Slips through a shadow and comes back calm: joy fades 12% slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "splash_bounce",
+        "name": "Splash Bounce",
+        "description": "Bounces off springwater: energy fades 12% slower and pets pay 3 coins.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "bolt_rush",
+        "name": "Bolt Rush",
+        "description": "Runs the front edge of the storm: 6 game coins and XP gains 8%.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "aurora_blessing",
+        "name": "Aurora Blessing",
+        "description": "A ribbon of vale-light: joy fades 12% slower and night games pay 5.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "constellation_map",
+        "name": "Constellation Map",
+        "description": "Reads the sky for the way home: XP gains 8%.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ember_lantern",
+        "name": "Ember Lantern",
+        "description": "Carries a coal light: night games pay 5 coins.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "petal_ward",
+        "name": "Petal Ward",
+        "description": "Petals soften every landing, so joy fades 8% slower.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "gem_ledger",
+        "name": "Gem Ledger",
+        "description": "Keeps the hoard’s books: every game pays 4 extra coins.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "wisp_whisper",
+        "name": "Wisp Whisper",
+        "description": "The orbiting wisps carry worries away: joy fades 10% slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "spring_tide",
+        "name": "Spring Tide",
+        "description": "Rides the spring current: hunger fades 8% slower.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "storm_chase",
+        "name": "Storm Chase",
+        "description": "Chases the storm front and learns from it: XP gains 9%.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "prism_veil",
+        "name": "Prism Veil",
+        "description": "A veil of shifting colour: check-ins pay 4 coins and the mood lifts.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "lantern_gleam",
+        "name": "Lantern Gleam",
+        "description": "Holds the hearth light steady: night games pay 5 coins and joy fades 10% slower.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "hearthlight",
+        "name": "Hearthlight",
+        "description": "Banks the hearth for the whole clan: hunger fades 10% slower and tasks pay 4 coins.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "lantern_court",
+        "name": "Lantern Court",
+        "description": "Opens the court doors at dusk: XP gains 9% and every game pays 3 coins.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      }
+    ],
+    "puffle_rush_powerups": [
+      {
+        "id": "magnet",
+        "name": "Magmelon",
+        "color": "#ff7fbf",
+        "icon": "≈",
+        "duration_seconds": 9,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "shield",
+        "name": "Hollow Shield",
+        "color": "#7ee6ff",
+        "icon": "✧",
+        "duration_seconds": 14,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "boost",
+        "name": "Galaxy Boost",
+        "color": "#ffd34a",
+        "icon": "✦",
+        "duration_seconds": 10,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "glide",
+        "name": "Celestial Flight",
+        "color": "#bfa8ff",
+        "icon": "☁",
+        "duration_seconds": 5,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "spring",
+        "name": "Jump Plum",
+        "color": "#8ff0a8",
+        "icon": "⇧",
+        "duration_seconds": 12,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "berry",
+        "name": "Boomberry",
+        "color": "#ff7f8f",
+        "icon": "✹",
+        "duration_seconds": 0,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "freeze",
+        "name": "Freeze Time",
+        "color": "#8fd8ff",
+        "icon": "❄",
+        "duration_seconds": 4,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "dash",
+        "name": "Magma Dash",
+        "color": "#ff7a4a",
+        "icon": "»",
+        "duration_seconds": 6,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "radio",
+        "name": "Radio Burst",
+        "color": "#c6ff4a",
+        "icon": "☢",
+        "duration_seconds": 5,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "collector",
+        "name": "Crystal Collector",
+        "color": "#c6a8ff",
+        "icon": "◈",
+        "duration_seconds": 10,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "rainbowDash",
+        "name": "Rainbow Dash",
+        "color": "#ff8fc2",
+        "icon": "🌈",
+        "duration_seconds": 7,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "crystalBooster",
+        "name": "Crystal Booster",
+        "color": "#8ff0ff",
+        "icon": "◈",
+        "duration_seconds": 9,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "giant",
+        "name": "Giant Growth",
+        "color": "#8ff0a8",
+        "icon": "⬆",
+        "duration_seconds": 8,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "doubleRewards",
+        "name": "Double Rewards",
+        "color": "#ffd34a",
+        "icon": "×2",
+        "duration_seconds": 12,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "tripleXp",
+        "name": "Triple XP",
+        "color": "#bfa8ff",
+        "icon": "×3",
+        "duration_seconds": 12,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "rocket",
+        "name": "Rocket Launch",
+        "color": "#ff7a4a",
+        "icon": "➤",
+        "duration_seconds": 6,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "warp",
+        "name": "Galaxy Warp",
+        "color": "#a89aff",
+        "icon": "✧",
+        "duration_seconds": 8,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "luckyStar",
+        "name": "Lucky Star",
+        "color": "#fff3a8",
+        "icon": "★",
+        "duration_seconds": 10,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "infiniteJump",
+        "name": "Infinite Jump",
+        "color": "#c6ffd6",
+        "icon": "⇈",
+        "duration_seconds": 9,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "invisible",
+        "name": "Ghost Bloom",
+        "color": "#d8c8ff",
+        "icon": "◌",
+        "duration_seconds": 8,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "megaCoin",
+        "name": "Mega Coin",
+        "color": "#ffd34a",
+        "icon": "★",
+        "duration_seconds": 10,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      }
+    ],
+    "candy_rush_powerups": [
+      {
+        "id": "magnet",
+        "name": "CANDY MAGNET!",
+        "short_name": "MAGNET",
+        "duration_seconds": 9.5,
+        "accent": "0xFFFF3E8E",
+        "secondary": "0xFF5EE8FF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "shield",
+        "name": "BUBBLEGUM SHIELD!",
+        "short_name": "SHIELD",
+        "duration_seconds": 14,
+        "accent": "0xFFFF7AE0",
+        "secondary": "0xFF9DFBFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "double_score",
+        "name": "2X SUGAR FEVER!",
+        "short_name": "2X SUGAR",
+        "duration_seconds": 10,
+        "accent": "0xFFFFD84D",
+        "secondary": "0xFFFF8833",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "double_coins",
+        "name": "2X COINS!",
+        "short_name": "2X COINS",
+        "duration_seconds": 10,
+        "accent": "0xFFFFE94D",
+        "secondary": "0xFFFFB02E",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "super_jump",
+        "name": "GUMMY BOUNCE!",
+        "short_name": "BOUNCE+",
+        "duration_seconds": 10,
+        "accent": "0xFF6EF5A8",
+        "secondary": "0xFFFFF066",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "sugar_rush",
+        "name": "SUGAR RUSH!",
+        "short_name": "RUSH",
+        "duration_seconds": 6.5,
+        "accent": "0xFFFF4D9E",
+        "secondary": "0xFF6EFAFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "candy_rain",
+        "name": "CANDY RAIN!",
+        "short_name": "RAIN",
+        "duration_seconds": 7,
+        "accent": "0xFFB366FF",
+        "secondary": "0xFFFFD84D",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "peppermint_freeze",
+        "name": "MINT CHILL!",
+        "short_name": "CHILL",
+        "duration_seconds": 8,
+        "accent": "0xFF6BE8FF",
+        "secondary": "0xFFFFFFFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "jawbreaker",
+        "name": "JAWBREAKER CRUSH!",
+        "short_name": "CRUSH",
+        "duration_seconds": 7.5,
+        "accent": "0xFF3D7BFF",
+        "secondary": "0xFFE8F4FF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "caramel_glide",
+        "name": "CARAMEL GLIDE!",
+        "short_name": "GLIDE",
+        "duration_seconds": 8,
+        "accent": "0xFFFFB347",
+        "secondary": "0xFFFFF3C4",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "triple_sprinkle",
+        "name": "3X SPRINKLE FEVER!",
+        "short_name": "3X SPRINKLE",
+        "duration_seconds": 8,
+        "accent": "0xFFFF6FD8",
+        "secondary": "0xFFFFE066",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "cane_combo_lock",
+        "name": "CANE COMBO LOCK!",
+        "short_name": "COMBO LOCK",
+        "duration_seconds": 9,
+        "accent": "0xFFFF4D6D",
+        "secondary": "0xFFFFFFFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "turbo_taffy",
+        "name": "TAFFY TURBO!",
+        "short_name": "TURBO",
+        "duration_seconds": 6,
+        "accent": "0xFFFF9A3C",
+        "secondary": "0xFFFFF0A0",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "candy_comet",
+        "name": "CANDY COMET!",
+        "short_name": "COMET",
+        "duration_seconds": 5,
+        "accent": "0xFF7AF0FF",
+        "secondary": "0xFFFFFFFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "sugar_wings",
+        "name": "SUGAR WINGS!",
+        "short_name": "WINGS",
+        "duration_seconds": 4,
+        "accent": "0xFFB8F0FF",
+        "secondary": "0xFFFFD6F5",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "berry_bonus",
+        "name": "BERRY BONANZA!",
+        "short_name": "BERRY 3X",
+        "duration_seconds": 10,
+        "accent": "0xFFFF477E",
+        "secondary": "0xFFFFB0C8",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "star_stomp",
+        "name": "STAR STOMP!",
+        "short_name": "STOMP",
+        "duration_seconds": 7,
+        "accent": "0xFF9B7BFF",
+        "secondary": "0xFFFFF2A6",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "marshmallow_float",
+        "name": "MARSHMALLOW FLOAT!",
+        "short_name": "FLOAT",
+        "duration_seconds": 9,
+        "accent": "0xFFFFDDF2",
+        "secondary": "0xFFFFFFFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "caramel_time",
+        "name": "CARAMEL SLOWDOWN!",
+        "short_name": "SLOW-MO",
+        "duration_seconds": 7.5,
+        "accent": "0xFFB97842",
+        "secondary": "0xFFFFD49A",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      }
+    ]
+  },
+  "source_audit": {
+    "spritehollow": {
+      "repository": "solo23cute/SpriteHollow",
+      "file": "src/sprite-abilities.js",
+      "verified_ability_count": 164,
+      "note": "These are companion species abilities/passives and care/economy perks, not all runner pickups. Kept distinct from active bear power-ups."
+    },
+    "puffle_rush": {
+      "repository": "solo23cute/Puffle-Rush2",
+      "file": "src/hollow.js",
+      "verified_powerup_count": 21,
+      "note": "Exact POWERUPS constant copied into structured metadata. Trail and board cosmetics are not classified as active powers."
+    },
+    "candy_rush": {
+      "repository": "solo23cute/Candy-Rush-mobile-game-",
+      "file": "app/src/main/java/com/example/engine/CandyRushEngine.kt",
+      "verified_powerup_count": 19,
+      "note": "Exact PowerUpKind enum copied with original durations and UI labels. Source contains 19 active power-up kinds."
+    }
+  },
+  "mario_official_reference_index": [
+    {
+      "name": "Bee Mushroom",
+      "effect": "brief flight, cloud/flower traversal and cling",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Big Mushroom",
+      "effect": "giant form and break marked barriers",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Blimp Fruit",
+      "effect": "inflatable buoyant float form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Blue Shell",
+      "effect": "defensive shell dash and water mobility",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Boo Mushroom",
+      "effect": "phase through marked barriers",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Boomerang Flower",
+      "effect": "returning projectile that hits and collects",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Boost Star",
+      "effect": "temporary boost mode",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Bubble Flower",
+      "effect": "bubble projectiles that trap targets and act as bounce points",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Bulb Berry",
+      "effect": "reveal invisible platforms and secret surfaces",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Bullet Bill Mask",
+      "effect": "guided horizontal flight dash",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Buzzy Shell",
+      "effect": "overhead shell protection and block breaking",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Cannon Box",
+      "effect": "charged cannon shots that collect and break targets",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Cape Feather",
+      "effect": "speed-built flight, glide and tail-spin strike",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Carrot",
+      "effect": "floaty bunny jumps and descent control",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Cloud Flower",
+      "effect": "create temporary cloud platforms",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Coin Box",
+      "effect": "earn coins while moving for a limited charge",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Coin Rush Star",
+      "effect": "temporary high-speed coin-rich run",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Dash Pepper",
+      "effect": "very high-speed dash form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Double Cherry",
+      "effect": "temporary echo companion that repeats movement",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Drill Mushroom",
+      "effect": "burrow through tagged soft terrain and ceilings",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Dry Bones Shell",
+      "effect": "shell defense, ground-pound and hazard-surface traversal",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Elephant Fruit",
+      "effect": "heavy dash, trunk sweep and water spray",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Fire Flower",
+      "effect": "fire projectile",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Frog Suit",
+      "effect": "fast multi-directional swimming and stronger jumps",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Giga Bell",
+      "effect": "giant guardian form for boss encounters",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Gold Block",
+      "effect": "coin-generating armor/block",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Gold Flower",
+      "effect": "golden projectile that converts tagged targets into coins",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Goomba Mask",
+      "effect": "disguise to bypass selected patrols",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Goomba's Shoe",
+      "effect": "temporary stomping footwear for hazard traversal",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Green Shell",
+      "effect": "high-speed shell surf and enemy ram",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Hammer",
+      "effect": "temporary hammer swing",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Hammer Suit",
+      "effect": "repeatable hammer projectile and defensive crouch",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Ice Flower",
+      "effect": "ice projectile and freeze effect",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Ice Skate",
+      "effect": "fast controlled ice traversal",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Invincibility Bell",
+      "effect": "invulnerable climbing/cat-like form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Invincibility Leaf",
+      "effect": "glide form with temporary invulnerability",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Invincibility Mushroom",
+      "effect": "level-length defensive aura",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Jet Pot",
+      "effect": "horizontal flight and speed",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Lakitu's Cloud",
+      "effect": "temporary rideable cloud flight",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Light Box",
+      "effect": "reveal hidden objects and repel shadow foes",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Lucky Bell",
+      "effect": "coin-producing falling spin",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Luigi's Cap",
+      "effect": "character-identity/ability swap concept",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Mario's Cap",
+      "effect": "character-identity/ability swap concept",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Master Sword",
+      "effect": "crossover sword, shield, bomb and ranged tool set",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Mega Mushroom",
+      "effect": "giant destructive form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Mega Star",
+      "effect": "temporary giant/invincible star form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Metal Cap",
+      "effect": "heavy armor, underwater walking and hazard resistance",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Mini Mushroom",
+      "effect": "shrink to tiny passages and narrow surfaces",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Mystery Mushroom",
+      "effect": "random cosmetic/ability variant",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "P-Acorn",
+      "effect": "extended flight and repeated midair jumps",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "P-Wing",
+      "effect": "full-stage flight charge",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Pal Pill",
+      "effect": "temporary echo clones that damage nearby enemies",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Penguin Suit",
+      "effect": "belly slide, ice shots and improved swimming",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Power Balloon",
+      "effect": "buoyant float",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Power Flower",
+      "effect": "character-dependent multi-element form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Propeller Box",
+      "effect": "spin launch and controlled descent",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Propeller Mushroom",
+      "effect": "vertical spin launch, slow fall and dive",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Rainbow Star",
+      "effect": "temporary invulnerability and enemy clear",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Red POW Box",
+      "effect": "limited shockwave charges",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Red Star",
+      "effect": "free flight with steering",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Rock Mushroom",
+      "effect": "rolling form that smashes tagged obstacles",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "SMB2 Mushroom",
+      "effect": "lift and throw tagged objects/enemies",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Spin Drill",
+      "effect": "burrow through soft terrain to a connected exit",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Spiny Shell",
+      "effect": "overhead shell defense and block breaking",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Spring Mushroom",
+      "effect": "higher spring-loaded jumps",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Statue Leaf",
+      "effect": "glide plus temporary grounded invulnerable statue",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Acorn",
+      "effect": "glide, midair jump and wall cling",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Superball Flower",
+      "effect": "ricochet projectile that can collect",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Bell",
+      "effect": "wall climb, pounce and claw attacks",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Crown",
+      "effect": "temporary royal air recovery form; no copied character",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Flower Pot",
+      "effect": "rising flower projectile and midair flower-hop",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Hammer",
+      "effect": "break tagged hard blocks and build temporary platforms",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Leaf",
+      "effect": "glide, tail swipe and short powered flight",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Mushroom",
+      "effect": "growth and one-hit buffer",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Pickax",
+      "effect": "break barriers and pull hidden pickups",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Super Star",
+      "effect": "temporary invulnerability and speed",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Tanooki Suit",
+      "effect": "glide, tail swipe and statue form",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Vanish Cap",
+      "effect": "temporary phasing/intangibility",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Viking Helmet",
+      "effect": "heavy ground-pound shockwave and ceiling cling",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Wario's Cap",
+      "effect": "character-identity/ability swap concept",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Weird Mushroom",
+      "effect": "high jump and altered traction",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Wing",
+      "effect": "temporary flight",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Wing Cap",
+      "effect": "flight after launch/jump setup",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Wings",
+      "effect": "temporary flight/air recovery",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Yoshi",
+      "effect": "companion mount with flutter jump and item interactions",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    },
+    {
+      "name": "Yoshi's Wings",
+      "effect": "extended flight for one stage",
+      "bear_translation": "Original bear-themed ability with distinct assets and controls",
+      "status": "research_backlog"
+    }
+  ],
+  "mario_fan_concept_reference_index": [
+    {
+      "name": "Biddybud Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Bimushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Blooper Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Bob-Omb Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Bowser Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Brush Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Bulb Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Burning Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Cheep-Cheep Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Chicken Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Vitamin Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Draglet Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Earth Rock",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Frosty Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Gravity Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Magic Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Vine Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Volt Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "P-Leaf",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Clawshotter Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Cosmic Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Lakitu Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Laser Lens",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Liquid Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Mole Suit",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Octoboo Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Paper Cap",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Poison Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Random Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Shark Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Speed Mushroom",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Stopwatch Flower",
+      "source": "Tyrus Ward — Custom Mario Power Ups part 3 (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Blooper Mushroom",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Shadow Mushroom",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Koopa Clown Car",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Super Rock",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Grass Flower",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "FLUDD",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Chicken Suit",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Super Flame",
+      "source": "Manx Ninja Pig — What if Mario had MORE Custom POWER UPS? (community fan concept video)",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Time Suit",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Pocket Mushroom",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Pickaxe",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Anti-Goomba Flower",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Cloud Flower custom variant",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Bubble Flower custom port",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Blaster Flower",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    },
+    {
+      "name": "Smash Bros. Power-Up",
+      "source": "Community fan concept/mod repositories and discussions",
+      "status": "fan_concept_backlog"
+    }
+  ],
+  "research_notes": {
+    "official_source": "Super Mario Wiki, List of power-ups, checked 2026-12-27. The article indexes power-ups across 2D platformers, 3D platformers, Super Mario Maker styles, and related franchise titles; it also includes Wario/Toadette/Yoshi/crossover entries, so these are treated as inspiration references rather than all being direct Mario transformations.",
+    "official_url": "https://www.mariowiki.com/List_of_power-ups",
+    "fan_sources": [
+      "https://www.youtube.com/watch?v=NQBgfl-OB10",
+      "https://www.youtube.com/watch?v=KIXsfMs0heM",
+      "https://www.reddit.com/r/MarioMaker/comments/1gjn912/",
+      "https://forum.stabyourself.net/viewtopic.php?p=135100"
+    ],
+    "fan_note": "There is no canonical exhaustive list of custom Mario power-ups. Community creations are attributed by creator/source where available and are not represented as official Nintendo content. Use the mechanic idea only; create original bear names, art, models, audio and implementation."
+  }
+}
