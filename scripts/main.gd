@@ -168,8 +168,13 @@ func _ready() -> void:
 		_run_capture()
 	else:
 		_snap_camera(1.0)
-		player.set_physics_process(false)
-		_show_start_screen()
+		if get_tree().root.has_meta("start_directly") and bool(get_tree().root.get_meta("start_directly")):
+			get_tree().root.remove_meta("start_directly")
+			_hud_layer.visible = true
+			player.set_physics_process(true)
+		else:
+			player.set_physics_process(false)
+			_show_start_screen()
 
 ## The Beardex data: EVERY SpriteHollow puffle family, carried
 ## over from Solo's own collections as ported into Puffle Rush
@@ -865,6 +870,11 @@ func _pause_game() -> void:
 	restart.add_theme_font_size_override("font_size", 17)
 	restart.pressed.connect(_restart_adventure)
 	stack.add_child(restart)
+	var title_button := _make_menu_button("SAVE & RETURN TO TITLE")
+	title_button.custom_minimum_size = Vector2(300, 46)
+	title_button.add_theme_font_size_override("font_size", 17)
+	title_button.pressed.connect(_return_to_title)
+	stack.add_child(title_button)
 	var footer := Label.new()
 	footer.text = "ESC / P  •  BACK TO THE ADVENTURE"
 	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -1179,6 +1189,15 @@ func _resume_game() -> void:
 	_pause_layer = null
 
 func _restart_adventure() -> void:
+	_save_profile()
+	get_tree().root.set_meta("start_directly", true)
+	get_tree().paused = false
+	_paused = false
+	get_tree().reload_current_scene()
+
+func _return_to_title() -> void:
+	_save_profile()
+	get_tree().root.remove_meta("start_directly")
 	get_tree().paused = false
 	_paused = false
 	get_tree().reload_current_scene()
