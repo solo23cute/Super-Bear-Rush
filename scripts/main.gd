@@ -1420,7 +1420,27 @@ func _on_pickup(kind: String) -> void:
 	_update_hud()
 
 func _on_power_collected(item_kind: String) -> void:
-	var power: String = {"berry": "big", "honey": "honey", "ember": "fire", "candy": "crystal"}.get(item_kind, "")
+	var imported := {
+		"candy_magnet":"magnet", "candy_shield":"crystal", "candy_double_score":"double_score",
+		"candy_double_coins":"double_coins", "candy_super_jump":"super_jump", "candy_sugar_rush":"sugar_rush",
+		"candy_candy_rain":"candy_rain", "candy_peppermint_freeze":"peppermint_freeze",
+		"candy_jawbreaker":"jawbreaker", "candy_caramel_glide":"caramel_glide",
+		"candy_triple_sprinkle":"triple_sprinkle", "candy_cane_combo_lock":"cane_combo_lock",
+		"candy_turbo_taffy":"turbo_taffy", "candy_candy_comet":"candy_comet",
+		"candy_sugar_wings":"sugar_wings", "candy_berry_bonus":"berry_bonus",
+		"candy_star_stomp":"star_stomp", "candy_marshmallow_float":"marshmallow_float",
+		"candy_caramel_time":"caramel_time",
+		"puffle_magnet":"magnet", "puffle_shield":"crystal", "puffle_boost":"boost",
+		"puffle_glide":"glide", "puffle_spring":"spring", "puffle_berry":"berry",
+		"puffle_freeze":"freeze", "puffle_dash":"dash", "puffle_radio":"radio",
+		"puffle_collector":"collector", "puffle_rainbowDash":"rainbowDash",
+		"puffle_crystalBooster":"crystalBooster", "puffle_giant":"giant",
+		"puffle_doubleRewards":"doubleRewards", "puffle_tripleXp":"tripleXp",
+		"puffle_rocket":"rocket", "puffle_warp":"warp", "puffle_luckyStar":"luckyStar",
+		"puffle_infiniteJump":"infiniteJump", "puffle_invisible":"invisible", "puffle_megaCoin":"megaCoin",
+		"berry":"big", "honey":"honey", "ember":"fire", "candy":"crystal"
+	}
+	var power := String(imported.get(item_kind, ""))
 	if power != "":
 		player.call("apply_power", power)
 
