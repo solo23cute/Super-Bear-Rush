@@ -18,7 +18,7 @@ signal item_collected(kind: String)
 signal puffle_caught(type_id: String)
 signal boss_health_changed(hp: int, max_hp: int)
 signal boss_defeated
-signal portal_traveled
+signal portal_traveled(galaxy_id: int, world_id: int, dish_id: int)
 # COMPANION PUFFLES (sprite rollout): extraction + glitch nest
 signal companion_extracted(dex_id: String, spot: String)
 signal companion_spooked(dex_id: String, spot: String)
@@ -121,6 +121,7 @@ var _buddy_mastered := false
 var _sparkle_cd := 5.0
 var _trail_cd := 0.0
 var _nest_pos := Vector3(7.4, 1.15, -44)
+var _cosmos_world_id := 1
 
 func _ready() -> void:
 	add_to_group("course")
@@ -3345,7 +3346,10 @@ func _on_portal_body(body: Node3D) -> void:
 	_portal_fx = null
 	_portal_halo = null
 	_portal_motes = null
-	emit_signal("portal_traveled")
+	var destination := ArmyverseCosmosScript.world(_cosmos_world_id)
+	var dish := ArmyverseCosmosScript.dish(int(destination.get("dish_id", 1)))
+	emit_signal("portal_traveled", int(destination["galaxy_id"]), int(destination["id"]), int(dish["id"]))
+	_cosmos_world_id = posmod(_cosmos_world_id, ArmyverseCosmosScript.WORLD_COUNT) + 1
 
 ## Capture staging only: light the portal without a boss kill
 ## (and drop the boss's gate, as its defeat would have done).
