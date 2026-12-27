@@ -392,6 +392,15 @@ func _make_item(kind: String, pos: Vector3) -> Area3D:
 			sm.emission_energy_multiplier = 0.7
 			star.material_override = sm
 			area.add_child(star)
+		"puffle_egg":
+			var shell := SBRUtil.sphere(0.34, SBRUtil.outlined_mat(Color(0.96, 0.87, 0.65), 0.012, 0.35), Vector3(0.82, 1.18, 0.82))
+			area.add_child(shell)
+			var band := SBRUtil.sphere(0.25, SBRUtil.outlined_mat(Color(0.97, 0.42, 0.68), 0.008, 0.5), Vector3(1.0, 0.42, 0.92))
+			band.position = Vector3(0, 0.02, 0.015)
+			area.add_child(band)
+			var fleck := SBRUtil.sphere(0.07, SBRUtil.mat(Color(1.0, 0.96, 0.78), 0.25, 0.9))
+			fleck.position = Vector3(0.10, 0.20, 0.24)
+			area.add_child(fleck)
 		"crystal_candy":
 			var cm := SBRUtil.mat(Color(0.55, 0.85, 0.98), 0.3, 0.8)
 			for off in [Vector3(0, 0.1, 0), Vector3(0.16, 0.02, 0.08), Vector3(-0.15, 0.0, -0.06)]:
@@ -437,6 +446,11 @@ func _build_items() -> void:
 	_make_item("honey_treat", Vector3(40.0, 0.5, -57.9)) # the lake dock
 	_make_item("honey_treat", Vector3(57.6, 0.6, -95.6)) # fortress courtyard
 	_make_item("crystal_candy", Vector3(-53.65, 0.3, -64.0)) # west pond shore
+	# Three discoverable Puffle eggs: tucked into a house, the Bear Den Keep,
+	# and the hill cave. They are carried to the pause-menu hatchery.
+	_make_item("puffle_egg", Vector3(46.1, 0.55, -53.0)) # house loft corner
+	_make_item("puffle_egg", Vector3(11.8, 0.55, -65.2)) # Bear Den Keep alcove
+	_make_item("puffle_egg", Vector3(-10.5, 0.55, -67.1)) # cave recess
 
 # ------------------------------------------------------------------ wild puffles (ROUND 9)
 ## Wild puffles roaming Rainbow Meadows (Solo: "you can see
