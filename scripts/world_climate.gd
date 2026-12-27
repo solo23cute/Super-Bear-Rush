@@ -240,7 +240,7 @@ func _apply_visual_weather() -> void:
 	env.fog_enabled = true
 	env.fog_density = fog
 	env.ambient_light_color = ambient
- 	if _sun != null:
+	if _sun != null:
 		_sun.light_color = sun_color
 		_sun.light_energy = sun_energy
 	_configure_weather_particles()
