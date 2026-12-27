@@ -397,13 +397,15 @@ func _physics_process(delta: float) -> void:
 		else:
 			_jump_buffer -= delta
 		if _jump_buffer > 0.0 and _coyote > 0.0:
-			velocity.y = 7.5 if swimming else JUMP_VEL
+			var jump_scale := 1.35 if power in ["super_jump", "spring", "sugar_wings", "star_stomp"] else 1.0
+			velocity.y = (7.5 if swimming else JUMP_VEL) * jump_scale
 			_jump_buffer = 0.0
 			_coyote = 0.0
-			_air_jumps_left = 1 if power in ["wing", "cloud", "bee", "squirrel"] else 0
+			_air_jumps_left = 99 if power == "infinite_jump" else (1 if power in ["wing", "cloud", "bee", "squirrel", "glide", "caramel_glide", "marshmallow_float", "sugar_wings"] else 0)
 		elif _jump_buffer > 0.0 and _air_jumps_left > 0 and not swimming:
-			velocity.y = JUMP_VEL * 0.82
-			_air_jumps_left -= 1
+			velocity.y = JUMP_VEL * (1.0 if _air_jumps_left == 99 else 0.82)
+			if _air_jumps_left < 99:
+				_air_jumps_left -= 1
 			_jump_buffer = 0.0
 		if power == "fire" and Input.is_action_just_pressed("toss"):
 			toss_fireball()
@@ -642,40 +644,18 @@ func toss_honey_orb() -> void:
 
 # ------------------------------------------------------------------- powers
 func power_display() -> String:
-	match power:
-		"big":
-			return "POWER: BIG BEAR"
-		"fire":
-			return "POWER: FIRE BEAR"
-		"honey":
-			return "POWER: HONEY GLOW"
-		"crystal":
-			return "POWER: CRYSTAL SHIELD"
-		"wing":
-			return "POWER: SKY WINGS"
-		"cloud":
-			return "POWER: CLOUD HOPPER"
-		"ice":
-			return "POWER: FROST DASH"
-		"rock":
-			return "POWER: BOULDER ROLL"
-		"bubble":
-			return "POWER: BUBBLE BURST"
-		"boomerang":
-			return "POWER: RETURNING ORB"
-		"cat":
-			return "POWER: CLAW CLIMBER"
-		"propeller":
-			return "POWER: PROPELLER LIFT"
-		"drill":
-			return "POWER: TUNNEL DRILL"
-		"leaf":
-			return "POWER: TAIL GLIDER"
-		"bee":
-			return "POWER: HONEY WINGS"
-		"squirrel":
-			return "POWER: GLIDE SUIT"
-	return ""
+	if power == "":
+		return ""
+	var labels := {
+		"big":"BIG BEAR", "fire":"FIRE BEAR", "honey":"HONEY GLOW", "crystal":"CRYSTAL SHIELD",
+		"wing":"SKY WINGS", "cloud":"CLOUD HOPPER", "ice":"FROST DASH", "rock":"BOULDER ROLL",
+		"magnet":"MAGNET PAWS", "double_score":"DOUBLE SCORE", "double_coins":"DOUBLE COINS",
+		"super_jump":"GUMMY BOUNCE", "sugar_rush":"SUGAR RUSH", "peppermint_freeze":"MINT CHILL",
+		"caramel_glide":"CARAMEL GLIDE", "sugar_wings":"SUGAR WINGS", "star_stomp":"STAR STOMP",
+		"boost":"GALAXY BOOST", "spring":"JUMP PLUM", "freeze":"FREEZE TIME", "rocket":"ROCKET LAUNCH",
+		"warp":"GALAXY WARP", "infinite_jump":"INFINITE JUMP", "invisible":"GHOST BLOOM"
+	}
+	return "POWER: " + String(labels.get(power, power.replace("_", " ").to_upper()))
 
 func apply_power(kind: String) -> void:
 	var supported := ["big", "fire", "honey", "crystal", "wing", "cloud", "ice", "rock", "bubble", "boomerang", "cat", "propeller", "drill", "leaf", "bee", "squirrel", "magnet", "double_score", "double_coins", "super_jump", "sugar_rush", "candy_rain", "peppermint_freeze", "jawbreaker", "caramel_glide", "triple_sprinkle", "cane_combo_lock", "turbo_taffy", "candy_comet", "sugar_wings", "berry_bonus", "star_stomp", "marshmallow_float", "caramel_time", "boost", "glide", "spring", "berry", "freeze", "dash", "radio", "collector", "rainbowDash", "crystalBooster", "giant", "doubleRewards", "tripleXp", "rocket", "warp", "luckyStar", "infiniteJump", "invisible", "megaCoin"]
