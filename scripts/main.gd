@@ -1761,7 +1761,20 @@ func _on_portal_traveled(galaxy_id: int, world_id: int, dish_id: int) -> void:
 	var galaxy := ArmyverseCosmosScript.galaxy(galaxy_id)
 	var world := ArmyverseCosmosScript.world(world_id)
 	var dish := ArmyverseCosmosScript.dish(dish_id)
-	var bloodline_id := posmod(world_id * 97, ArmyverseCosmosScript.BLOODLINE_COUNT) + 1
+	var climate_key := "normal"
+	match String(world["element"]):
+		"star": climate_key = "fairy"
+		"moon": climate_key = "dark"
+		"crystal": climate_key = "rock"
+		"void": climate_key = "ghost"
+		"frost": climate_key = "ice"
+		"ember": climate_key = "fire"
+		"tide": climate_key = "water"
+		"grove": climate_key = "grass"
+		"storm": climate_key = "electric"
+		"prism": climate_key = "psychic"
+	set_overworld_biome(climate_key)
+	var bloodline_id := posmod((world_id - 1) * 10 + posmod(world_id - 1, 10), ArmyverseCosmosScript.BLOODLINE_COUNT) + 1
 	_register_cosmos_bloodline(bloodline_id)
 	if course != null and course.has_method("spawn_cosmos_bloodline"):
 		course.call("spawn_cosmos_bloodline", bloodline_id, Vector3(4.5, 0.35, -18.0))
