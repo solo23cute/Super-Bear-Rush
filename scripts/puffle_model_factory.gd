@@ -108,9 +108,61 @@ func _make_sprite_fallback(body_color: Color, accent_color: Color) -> Node3D:
 		_add_sphere(root, Vector3(eye_x, 0.09, 0.405), Vector3(0.09, 0.105, 0.055), Color(1, 1, 1))
 		_add_sphere(root, Vector3(eye_x, 0.085, 0.455), Vector3(0.043, 0.06, 0.025), Color(0.09, 0.07, 0.13))
 		_add_sphere(root, Vector3(eye_x - 0.014, 0.112, 0.477), Vector3(0.016, 0.018, 0.01), Color(1, 1, 1))
+	_add_sphere(root, Vector3(-0.25, -0.06, 0.34), Vector3(0.075, 0.045, 0.025), Color(1.0, 0.58, 0.68, 0.8))
+	_add_sphere(root, Vector3(0.25, -0.06, 0.34), Vector3(0.075, 0.045, 0.025), Color(1.0, 0.58, 0.68, 0.8))
 	_add_sphere(root, Vector3(0, -0.055, 0.46), Vector3(0.055, 0.035, 0.025), accent_color)
-	_add_sphere(root, Vector3(0, 0.48, 0), Vector3(0.09, 0.19, 0.09), accent_color)
+	_add_fur_fringe(root, body_color, accent_color)
+	_add_crystal_headpiece(root, accent_color)
 	return root
+
+func _add_fur_fringe(root: Node3D, body_color: Color, accent_color: Color) -> void:
+	var multi := MultiMesh.new()
+	var fluff_mesh := SphereMesh.new()
+	fluff_mesh.radius = 0.5
+	fluff_mesh.height = 1.0
+	fluff_mesh.radial_segments = 6
+	fluff_mesh.rings = 4
+	multi.mesh = fluff_mesh
+	multi.transform_format = MultiMesh.TRANSFORM_3D
+	var transforms: Array[Transform3D] = []
+	for i in range(84):
+		var yy := 1.0 - (float(i) / 83.0) * 2.0
+		var ring := sqrt(maxf(0.0, 1.0 - yy * yy))
+		var angle := float(i) * 2.399963
+		var direction := Vector3(cos(angle) * ring, yy, sin(angle) * ring).normalized()
+		if direction.z > 0.34 and direction.y > -0.5 and direction.y < 0.76:
+			continue
+		var position := direction * 0.465
+		var tint := body_color.lerp(accent_color, 0.18 if i % 5 == 0 else 0.08)
+		var scale_value := 0.075 if i % 4 == 0 else 0.058
+		transforms.append(Transform3D(Basis().scaled(Vector3.ONE * scale_value), position))
+	multi.instance_count = transforms.size()
+	for i in range(transforms.size()):
+		multi.set_instance_transform(i, transforms[i])
+	var fringe := MultiMeshInstance3D.new()
+	fringe.multimesh = multi
+	var material := StandardMaterial3D.new()
+	material.albedo_color = body_color.lerp(accent_color, 0.14)
+	material.roughness = 0.95
+	fringe.material_override = material
+	root.add_child(fringe)
+
+func _add_crystal_headpiece(root: Node3D, accent_color: Color) -> void:
+	var crystal := MeshInstance3D.new()
+	var gem := PrismMesh.new()
+	gem.size = Vector3(0.16, 0.24, 0.12)
+	crystal.mesh = gem
+	crystal.position = Vector3(0, 0.49, 0.02)
+	crystal.rotation.z = PI
+	var material := StandardMaterial3D.new()
+	material.albedo_color = accent_color
+	material.metallic = 0.22
+	material.roughness = 0.2
+	material.emission_enabled = true
+	material.emission = accent_color
+	material.emission_energy_multiplier = 0.24
+	crystal.material_override = material
+	root.add_child(crystal)
 
 func _add_sphere(parent: Node3D, at: Vector3, scale_value: Vector3, color: Color) -> void:
 	var node := MeshInstance3D.new()
