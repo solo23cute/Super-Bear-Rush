@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "title": "Super Bear Rush — Armyverse World Climate & Beast Tamer Catalog",
+  "source": {
+    "repository": "solo23cute/SpriteHollow",
+    "files": [
+      "src/data-biomes.js",
+      "src/data-tiers.js",
+      "src/data-species-families.js",
+      "src/data-animal-puffles.js",
+      "src/data-mythical-puffles.js",
+      "src/data-puffle-universe.js",
+      "src/data-puffle-cosmos.js",
+      "guide-weather.html"
+    ],
+    "weather_rules": "Sprite Hollow guide: real-time day phases, four seasons, climate presets, weather changes every three hours; weather pools vary by season and climate."
+  },
+  "design_status": "data foundation; gameplay/runtime integration remains to be implemented and smoke-tested",
+  "clock": {
+    "day_phases": [
+      "dawn",
+      "day",
+      "dusk",
+      "night"
+    ],
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "weather_change_interval_hours": 3,
+    "hemisphere_seasons": "Planet hemisphere can reverse seasonal phase."
+  },
+  "climate_profiles": {
+    "temperate": {
+      "seasons": {
+        "spring": [
+          "petal_rain",
+          "drizzle",
+          "clear"
+        ],
+        "summer": [
+          "clear",
+          "rain",
+          "thunderstorm"
+        ],
+        "autumn": [
+          "leaf_fall",
+          "fog",
+          "drizzle"
+        ],
+        "winter": [
+          "frost",
+          "snowfall",
+          "cold_rain"
+        ]
+      },
+      "temperature": "mild seasonal swing",
+      "effects": "Balanced weather; broadest habitat tolerance."
+    },
+    "tropical": {
+      "seasons": {
+        "spring": [
+          "downpour",
+          "thunderstorm",
+          "humid_mist"
+        ],
+        "summer": [
+          "heatwave",
+          "afternoon_storm",
+          "clear"
+        ],
+        "autumn": [
+          "monsoon_rain",
+          "fog",
+          "downpour"
+        ],
+        "winter": [
+          "warm_rain",
+          "mist",
+          "clear"
+        ]
+      },
+      "temperature": "warm year-round",
+      "effects": "Wet/dry season cycle; water and jungle species gain habitat comfort."
+    },
+    "arid": {
+      "seasons": {
+        "spring": [
+          "clear",
+          "wind",
+          "duststorm"
+        ],
+        "summer": [
+          "heatwave",
+          "duststorm",
+          "clear"
+        ],
+        "autumn": [
+          "wind",
+          "rare_rain",
+          "cool_night"
+        ],
+        "winter": [
+          "clear",
+          "cold_wind",
+          "frost_night"
+        ]
+      },
+      "temperature": "hot days, cool nights",
+      "effects": "Low precipitation; shade and water refuges matter for creature comfort."
+    },
+    "arctic": {
+      "seasons": {
+        "spring": [
+          "snowfall",
+          "ice_fog",
+          "frost"
+        ],
+        "summer": [
+          "clear",
+          "meltwater_mist",
+          "wind"
+        ],
+        "autumn": [
+          "sleet",
+          "aurora",
+          "frost"
+        ],
+        "winter": [
+          "blizzard",
+          "snowfall",
+          "polar_night"
+        ]
+      },
+      "temperature": "cold year-round",
+      "effects": "Snow and ice dominate; cold-adapted species thrive."
+    },
+    "highland": {
+      "seasons": {
+        "spring": [
+          "wind",
+          "rain",
+          "fog"
+        ],
+        "summer": [
+          "clear",
+          "thunderstorm",
+          "hail"
+        ],
+        "autumn": [
+          "fog",
+          "wind",
+          "cold_rain"
+        ],
+        "winter": [
+          "snowfall",
+          "frost",
+          "high_wind"
+        ]
+      },
+      "temperature": "cooler with elevation",
+      "effects": "Rapid local shifts; altitude, wind and exposure affect habitat comfort."
+    }
+  },
+  "weather_types": [
+    "clear",
+    "cloudy",
+    "drizzle",
+    "rain",
+    "downpour",
+    "thunderstorm",
+    "lightning",
+    "wind",
+    "fog",
+    "mist",
+    "heatwave",
+    "duststorm",
+    "snowfall",
+    "blizzard",
+    "frost",
+    "hail",
+    "ashfall",
+    "monsoon_rain",
+    "aurora",
+    "starfall",
+    "petal_rain",
+    "leaf_fall",
+    "ice_fog",
+    "shadow_mist",
+    "spore_haze",
+    "updraft",
+    "flash_flood"
+  ],
+  "spritehollow_type_biomes": [
+    {
+      "key": "normal",
+      "name": "Wildmeadow",
+      "habitat": "Normal",
+      "emoji": "🌾",
+      "climate": "temperate",
+      "weather_pool": [
+        "clear",
+        "cloudy",
+        "drizzle",
+        "rain",
+        "fog",
+        "wind"
+      ],
+      "puffle_habitat_affinity": [
+        "Bunny",
+        "Squirrel",
+        "Deer",
+        "Robin",
+        "Fox"
+      ],
+      "guardian": "Meadow Warden",
+      "environment_features": [
+        "wildflower fields",
+        "streams",
+        "oak groves"
+      ]
+    },
+    {
+      "key": "fire",
+      "name": "Cinder Caldera",
+      "habitat": "Fire",
+      "emoji": "🔥",
+      "climate": "arid",
+      "weather_pool": [
+        "heatwave",
+        "ashfall",
+        "wind",
+        "clear",
+        "duststorm",
+        "thunderstorm"
+      ],
+      "puffle_habitat_affinity": [
+        "Fire Dragon",
+        "Phoenix",
+        "Ember-aligned Puffles"
+      ],
+      "guardian": "Cinder Regent",
+      "environment_features": [
+        "lava tubes",
+        "basalt shelves",
+        "ember vents"
+      ]
+    },
+    {
+      "key": "water",
+      "name": "Azure Lagoon",
+      "habitat": "Water",
+      "emoji": "💧",
+      "climate": "tropical",
+      "weather_pool": [
+        "rain",
+        "downpour",
+        "thunderstorm",
+        "mist",
+        "clear",
+        "wind"
+      ],
+      "puffle_habitat_affinity": [
+        "Duck",
+        "Otter",
+        "Jellyfish",
+        "Water Dragon",
+        "Tide-aligned Puffles"
+      ],
+      "guardian": "Tidecaller",
+      "environment_features": [
+        "coral shallows",
+        "mangroves",
+        "tide pools"
+      ]
+    },
+    {
+      "key": "electric",
+      "name": "Static Spire",
+      "habitat": "Electric",
+      "emoji": "⚡",
+      "climate": "highland",
+      "weather_pool": [
+        "thunderstorm",
+        "lightning",
+        "wind",
+        "rain",
+        "fog",
+        "clear"
+      ],
+      "puffle_habitat_affinity": [
+        "Storm Dragon",
+        "electric and storm Puffles"
+      ],
+      "guardian": "Volt Warden",
+      "environment_features": [
+        "charged glass towers",
+        "copper bridges"
+      ]
+    },
+    {
+      "key": "grass",
+      "name": "Verdant Terrace",
+      "habitat": "Grass",
+      "emoji": "🍃",
+      "climate": "temperate",
+      "weather_pool": [
+        "drizzle",
+        "rain",
+        "clear",
+        "cloudy",
+        "fog",
+        "wind"
+      ],
+      "puffle_habitat_affinity": [
+        "Bunny",
+        "Squirrel",
+        "Deer",
+        "Butterfly",
+        "plant Puffles"
+      ],
+      "guardian": "Verdant Warden",
+      "environment_features": [
+        "terraced gardens",
+        "reeds",
+        "flower meadows"
+      ]
+    },
+    {
+      "key": "ice",
+      "name": "Frostglint Fjord",
+      "habitat": "Ice",
+      "emoji": "❄️",
+      "climate": "arctic",
+      "weather_pool": [
+        "snowfall",
+        "blizzard",
+        "frost",
+        "ice_fog",
+        "clear",
+        "wind"
+      ],
+      "puffle_habitat_affinity": [
+        "Ice Dragon",
+        "Cloud Sheep",
+        "arctic Puffles"
+      ],
+      "guardian": "Frost Sovereign",
+      "environment_features": [
+        "glacier caves",
+        "frozen fjords",
+        "aurora shelves"
+      ]
+    },
+    {
+      "key": "fighting",
+      "name": "Iron Dojo",
+      "habitat": "Fighting",
+      "emoji": "🥊",
+      "climate": "highland",
+      "weather_pool": [
+        "clear",
+        "wind",
+        "cloudy",
+        "rain",
+        "fog",
+        "heatwave"
+      ],
+      "puffle_habitat_affinity": [
+        "Wolf",
+        "Bear",
+        "Tiger",
+        "disciplined guardian Puffles"
+      ],
+      "guardian": "Iron Challenger",
+      "environment_features": [
+        "cliff dojos",
+        "mountain trails",
+        "training yards"
+      ]
+    },
+    {
+      "key": "poison",
+      "name": "Miasma Marsh",
+      "habitat": "Poison",
+      "emoji": "☠️",
+      "climate": "tropical",
+      "weather_pool": [
+        "mist",
+        "fog",
+        "drizzle",
+        "downpour",
+        "heatwave",
+        "spore_haze"
+      ],
+      "puffle_habitat_affinity": [
+        "toxin-resistant marsh and swamp Puffles"
+      ],
+      "guardian": "Miasma Alchemist",
+      "environment_features": [
+        "glowing bogs",
+        "reed tunnels",
+        "safe bubbling pools"
+      ]
+    },
+    {
+      "key": "ground",
+      "name": "Dustbadge Canyon",
+      "habitat": "Ground",
+      "emoji": "🏜️",
+      "climate": "arid",
+      "weather_pool": [
+        "clear",
+        "heatwave",
+        "duststorm",
+        "wind",
+        "rare_rain",
+        "flash_flood"
+      ],
+      "puffle_habitat_affinity": [
+        "Dune",
+        "burrow",
+        "rock and desert Puffles"
+      ],
+      "guardian": "Dune Architect",
+      "environment_features": [
+        "red canyons",
+        "buried rivers",
+        "sandstone caves"
+      ]
+    },
+    {
+      "key": "flying",
+      "name": "Cloudstep Aerie",
+      "habitat": "Flying",
+      "emoji": "🪽",
+      "climate": "highland",
+      "weather_pool": [
+        "wind",
+        "cloudy",
+        "fog",
+        "clear",
+        "thunderstorm",
+        "updraft"
+      ],
+      "puffle_habitat_affinity": [
+        "Cloud Sheep",
+        "Sylph",
+        "Griffin",
+        "winged Puffles"
+      ],
+      "guardian": "Sky Courier",
+      "environment_features": [
+        "high nests",
+        "rope bridges",
+        "updraft routes"
+      ]
+    },
+    {
+      "key": "psychic",
+      "name": "Mindveil Observatory",
+      "habitat": "Psychic",
+      "emoji": "🔮",
+      "climate": "temperate",
+      "weather_pool": [
+        "aurora_mist",
+        "fog",
+        "clear",
+        "starfall",
+        "wind",
+        "cloudy"
+      ],
+      "puffle_habitat_affinity": [
+        "dream",
+        "astral",
+        "psychic and cosmic Puffles"
+      ],
+      "guardian": "Mind Prism",
+      "environment_features": [
+        "floating observatories",
+        "lens gardens",
+        "quiet lakes"
+      ]
+    },
+    {
+      "key": "bug",
+      "name": "Honeyshell Hive",
+      "habitat": "Bug",
+      "emoji": "🐛",
+      "climate": "tropical",
+      "weather_pool": [
+        "drizzle",
+        "rain",
+        "downpour",
+        "fog",
+        "clear",
+        "wind"
+      ],
+      "puffle_habitat_affinity": [
+        "Bee",
+        "Butterfly",
+        "beetle and hive Puffles"
+      ],
+      "guardian": "Hive Curator",
+      "environment_features": [
+        "amber chambers",
+        "humming tunnels",
+        "leaf libraries"
+      ]
+    },
+    {
+      "key": "rock",
+      "name": "Granite Amphitheater",
+      "habitat": "Rock",
+      "emoji": "🪨",
+      "climate": "highland",
+      "weather_pool": [
+        "wind",
+        "fog",
+        "clear",
+        "rare_rain",
+        "hail",
+        "frost"
+      ],
+      "puffle_habitat_affinity": [
+        "Hedgehog",
+        "stone",
+        "crystal and mountain Puffles"
+      ],
+      "guardian": "Stone Sentinel",
+      "environment_features": [
+        "stone amphitheaters",
+        "geode caves",
+        "high ridges"
+      ]
+    },
+    {
+      "key": "ghost",
+      "name": "Wispveil Cemetery",
+      "habitat": "Ghost",
+      "emoji": "👻",
+      "climate": "temperate",
+      "weather_pool": [
+        "fog",
+        "mist",
+        "drizzle",
+        "moon_haze",
+        "clear",
+        "wind"
+      ],
+      "puffle_habitat_affinity": [
+        "ghost",
+        "spirit",
+        "shadow and lantern Puffles"
+      ],
+      "guardian": "Veil Keeper",
+      "environment_features": [
+        "candlelit ruins",
+        "soft fog gardens",
+        "echo halls"
+      ]
+    },
+    {
+      "key": "dragon",
+      "name": "Wyrmbone Peak",
+      "habitat": "Dragon",
+      "emoji": "🐉",
+      "climate": "highland",
+      "weather_pool": [
+        "wind",
+        "thunderstorm",
+        "heatwave",
+        "snowfall",
+        "clear",
+        "ashfall"
+      ],
+      "puffle_habitat_affinity": [
+        "all dragon families; fire",
+        "ice",
+        "storm",
+        "crystal",
+        "celestial",
+        "void"
+      ],
+      "guardian": "Wyrm Regent",
+      "environment_features": [
+        "ancient peaks",
+        "rib arches",
+        "hoard caverns"
+      ]
+    },
+    {
+      "key": "dark",
+      "name": "Moonshade Bazaar",
+      "habitat": "Dark",
+      "emoji": "🌑",
+      "climate": "arid",
+      "weather_pool": [
+        "moon_haze",
+        "fog",
+        "wind",
+        "clear",
+        "starfall",
+        "shadow_mist"
+      ],
+      "puffle_habitat_affinity": [
+        "night",
+        "shadow",
+        "void and dusk Puffles"
+      ],
+      "guardian": "Night Broker",
+      "environment_features": [
+        "moonlit markets",
+        "velvet dunes",
+        "hidden alleys"
+      ]
+    },
+    {
+      "key": "steel",
+      "name": "Alloy Foundry",
+      "habitat": "Steel",
+      "emoji": "⚙️",
+      "climate": "highland",
+      "weather_pool": [
+        "heatwave",
+        "ashfall",
+        "wind",
+        "thunderstorm",
+        "fog",
+        "clear"
+      ],
+      "puffle_habitat_affinity": [
+        "metal",
+        "machine",
+        "magnetic and forge Puffles"
+      ],
+      "guardian": "Alloy Guardian",
+      "environment_features": [
+        "heated foundries",
+        "polished catwalks",
+        "cooling halls"
+      ]
+    },
+    {
+      "key": "fairy",
+      "name": "Wishbloom Court",
+      "habitat": "Fairy",
+      "emoji": "✨",
+      "climate": "temperate",
+      "weather_pool": [
+        "petal_rain",
+        "clear",
+        "drizzle",
+        "aurora_mist",
+        "wind",
+        "glow_fog"
+      ],
+      "puffle_habitat_affinity": [
+        "Pixie",
+        "Fairy Queen",
+        "Sylph",
+        "Unicorn",
+        "Alicorn",
+        "Kirin"
+      ],
+      "guardian": "Wish Diplomat",
+      "environment_features": [
+        "giant flower courts",
+        "teacup gardens",
+        "wish groves"
+      ]
+    }
+  ],
+  "armyverse_planet_rule": {
+    "description": "Every Armyverse planet and subregion receives a deterministic climate profile, season, local weather pool, and habitat spawn table; planets can contain multiple biome regions rather than one global biome.",
+    "profile_assignment": "Use each planet's canonical element and biome tags first; otherwise derive a stable climate seed from planet_id so the same planet has consistent climate across sessions.",
+    "regional_variation": [
+      "coast",
+      "lowland",
+      "forest",
+      "desert",
+      "wetland",
+      "cave",
+      "mountain",
+      "sky_island",
+      "ruins",
+      "settlement"
+    ],
+    "weather_gameplay": [
+      "rain changes traction and water visibility",
+      "wind alters jump/glide arcs and flying routes",
+      "fog reduces sight distance and hides secret trails",
+      "heat and cold affect suitable Puffle comfort, never abruptly punish the player",
+      "storms create timed traversal hazards and rare storm-only encounters",
+      "seasonal changes alter vegetation, water level, snow cover, and collectible placement"
+    ]
+  },
+  "beast_tamer": {
+    "loop": [
+      "travel to an Armyverse planet",
+      "read its climate and habitat field guide",
+      "track signs, calls, nests, burrows, and weather windows",
+      "discover and befriend or catch Puffles using non-lethal bonding encounters",
+      "add the creature to the Beardex and companion roster",
+      "raise, feed, groom, train, evolve, and bond at the Den",
+      "equip one active familiar for journey support; additional companions can follow cosmetically or assist at habitat stations"
+    ],
+    "familiar_roles": [
+      "runner support",
+      "habitat scout",
+      "weather warning",
+      "secret-route finder",
+      "collectible magnet",
+      "healing and recovery",
+      "elemental traversal aid",
+      "crafting and den helper"
+    ],
+    "rules": [
+      "one primary familiar follows the bear in active 3D play",
+      "familiar skills are unlocked by bond and growth stage",
+      "species habitat affinity improves encounter odds and comfort",
+      "weather affinity can unlock special variants or encounters",
+      "all companions remain optional; no multiplayer or forced paywall progression"
+    ]
+  },
+  "rarity_and_growth": {
+    "source_tier_ladder": "SpriteHollow tier system: 1,000 computed tiers, ten age stages and ten rarity classes; animal Puffle encyclopedia separately defines eight rarity bands and 51 animal families with baby → sprite → guardian stages.",
+    "animal_puffle_tiers": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+      "mythic",
+      "secret",
+      "ultra_secret"
+    ],
+    "universe_rarity_bands": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+      "mythic",
+      "ancient",
+      "divine",
+      "cosmic",
+      "celestial"
+    ],
+    "age_stages": [
+      "Sparkling",
+      "Sprout",
+      "Budding",
+      "Youngling",
+      "Adolescent",
+      "Teen",
+      "Mature",
+      "Veteran",
+      "Elder",
+      "Ancient"
+    ],
+    "mythic_wings": "Import every named group and creature from the SpriteHollow mythical Puffle source data.",
+    "special_categories": [
+      "exotic biome guardians",
+      "special exotic species",
+      "secret unlock Puffles",
+      "mythical Puffles",
+      "animal Puffle families",
+      "cosmic and universe families",
+      "hybrid and evolved forms",
+      "unique First Puff / divine-age special"
+    ],
+    "millionfold_cosmos": "Use SpriteHollow's deterministic generators for its 1,000,000 family names and 10,000 generated worlds as expandable codex content, not as millions of pre-instantiated runtime nodes."
+  },
+  "existing_super_bear_rush_rosters": {
+    "beardex_entries": 591,
+    "companion_chapter_entries": 160,
+    "provenance": "Existing Super Bear Rush branch assets; reconcile IDs and duplicates against SpriteHollow source rosters before adding further records."
+  }
+}
