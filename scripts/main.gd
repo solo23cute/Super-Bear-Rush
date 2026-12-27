@@ -624,29 +624,29 @@ func _show_start_screen() -> void:
 	card_style.border_color = Color(0.42, 0.78, 0.94)
 	card_style.set_border_width_all(3)
 	card_style.set_corner_radius_all(18)
-	card_style.content_margin_all = 18
+	card_style.set_content_margin_all(18)
 	controls_card.add_theme_stylebox_override("panel", card_style)
+	var controls_stack := VBoxContainer.new()
+	controls_stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	controls_stack.add_theme_constant_override("separation", 12)
+	controls_card.add_child(controls_stack)
 	var controls_text := Label.new()
-	controls_text.text = "MOVE  —  WASD / ARROW KEYS\nJUMP  —  SPACE\nTUCK & ROLL  —  SHIFT / K\nSPECIAL ACTIONS  —  FOLLOW THE ON-SCREEN PROMPTS"
+	controls_text.text = "MOVE  —  WASD / ARROW KEYS\\nJUMP  —  SPACE\\nTUCK & ROLL  —  SHIFT / K\\nSPECIAL ACTIONS  —  FOLLOW THE ON-SCREEN PROMPTS"
 	controls_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	controls_text.add_theme_font_size_override("font_size", 18)
 	controls_text.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))
-	controls_card.add_child(controls_text)
-	root.add_child(controls_card)
-	controls.set_meta("controls_card", controls_card)
+	controls_stack.add_child(controls_text)
 	var close_controls := _make_menu_button("BACK")
 	close_controls.custom_minimum_size = Vector2(150, 42)
 	close_controls.add_theme_font_size_override("font_size", 17)
-	close_controls.position = Vector2(565, 625)
 	close_controls.pressed.connect(func(): controls_card.visible = false)
-	root.add_child(close_controls)
+	controls_stack.add_child(close_controls)
+	root.add_child(controls_card)
 
 func _show_controls_card() -> void:
 	if _start_layer == null:
 		return
-	var controls := _start_layer.get_node_or_null("Control/PanelContainer/VBoxContainer/HowToPlay")
-	# The named card is found by its stable name; it is an optional overlay.
 	var card := _start_layer.find_child("ControlsCard", true, false)
 	if card != null:
 		card.visible = true
@@ -675,7 +675,7 @@ func _start_adventure() -> void:
 	style.border_color = Color(1.0, 0.72, 0.22)
 	style.set_border_width_all(4)
 	style.set_corner_radius_all(28)
-	style.content_margin_all = 28
+	style.set_content_margin_all(28)
 	panel.add_theme_stylebox_override("panel", style)
 	root.add_child(panel)
 	var stack := VBoxContainer.new()
