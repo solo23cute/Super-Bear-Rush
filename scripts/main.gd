@@ -109,6 +109,8 @@ var _loading_layer: CanvasLayer
 var _menu_active := false
 var _paused := false
 var _pause_layer: CanvasLayer
+var _minigame_layer: CanvasLayer
+var _daily_lucky_day := ""
 
 # checkpoint z thresholds -> respawn point (checked in order)
 var _checkpoints := [
@@ -837,6 +839,16 @@ func _pause_game() -> void:
 		_resume_game()
 		_toggle_worlds())
 	stack.add_child(worlds)
+	var plinko := _make_menu_button("PLINKO ARCADE")
+	plinko.custom_minimum_size = Vector2(300, 48)
+	plinko.add_theme_font_size_override("font_size", 18)
+	plinko.pressed.connect(_open_plinko)
+	stack.add_child(plinko)
+	var lucky := _make_menu_button("DAILY LUCKY DROP")
+	lucky.custom_minimum_size = Vector2(300, 48)
+	lucky.add_theme_font_size_override("font_size", 18)
+	lucky.pressed.connect(_open_lucky_drop)
+	stack.add_child(lucky)
 	var restart := _make_menu_button("RESTART ADVENTURE")
 	restart.custom_minimum_size = Vector2(300, 48)
 	restart.add_theme_font_size_override("font_size", 17)
@@ -848,6 +860,176 @@ func _pause_game() -> void:
 	footer.add_theme_font_size_override("font_size", 15)
 	footer.add_theme_color_override("font_color", Color(0.82, 0.86, 0.76))
 	stack.add_child(footer)
+
+
+# ---------------------------------------------------------- MINI-GAME ARCADE
+# These are native Godot activities, not embedded web/Android runtimes.
+func _make_minigame_shell(title_text: String) -> VBoxContainer:
+	if is_instance_valid(_minigame_layer):
+		_minigame_layer.queue_free()
+	_minigame_layer = CanvasLayer.new()
+	_minigame_layer.layer = 40
+	_minigame_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_minigame_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.process_mode = Node.PROCESS_MODE_ALWAYS
+	_minigame_layer.add_child(root)
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.015, 0.025, 0.02, 0.88)
+	root.add_child(shade)
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-310, -300)
+	panel.size = Vector2(620, 600)
+	panel.add_theme_stylebox_override("panel", _panel_style())
+	root.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.add_theme_constant_override("separation", 12)
+	panel.add_child(stack)
+	var title := Label.new()
+	title.text = title_text
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 34)
+	title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.38))
+	stack.add_child(title)
+	return stack
+
+func _close_minigame() -> void:
+	if is_instance_valid(_minigame_layer):
+		_minigame_layer.queue_free()
+	_minigame_layer = null
+
+func _open_plinko() -> void:
+	var stack := _make_minigame_shell("BEAR DEN PLINKO")
+	var instructions := Label.new()
+	instructions.text = "DROP A PAW-COIN THROUGH THE PEGS. WHERE IT LANDS SETS YOUR PRIZE!"
+	instructions.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	instructions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	instructions.add_theme_color_override("font_color", Color(0.96, 0.91, 0.78))
+	stack.add_child(instructions)
+	var board := Control.new()
+	board.custom_minimum_size = Vector2(440, 300)
+	board.size = Vector2(440, 300)
+	var board_style := Panel.new()
+	board_style.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var board_bg := StyleBoxFlat.new()
+	board_bg.bg_color = Color(0.08, 0.13, 0.10)
+	board_bg.border_color = Color(0.76, 0.57, 0.31)
+	board_bg.set_border_width_all(3)
+	board_bg.set_corner_radius_all(12)
+	board.add_theme_stylebox_override("panel", board_bg)
+	board.add_child(board_style)
+	for row in range(7):
+		for col in range(5):
+			var peg := Label.new()
+			peg.text = "◆"
+			peg.add_theme_font_size_override("font_size", 16)
+			peg.add_theme_color_override("font_color", Color(0.93, 0.75, 0.43))
+			peg.position = Vector2(42 + col * 76 + (row % 2) * 18, 8 + row * 35)
+			board.add_child(peg)
+	var ball := ColorRect.new()
+	ball.color = Color(1.0, 0.35, 0.26)
+	ball.size = Vector2(18, 18)
+	ball.position = Vector2(211, 0)
+	ball.visible = false
+	board.add_child(ball)
+	stack.add_child(board)
+	var bins := Label.new()
+	bins.text = "10 COINS     20 COINS     50 COINS     20 COINS     10 COINS"
+	bins.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bins.add_theme_font_size_override("font_size", 16)
+	bins.add_theme_color_override("font_color", Color(1.0, 0.85, 0.45))
+	stack.add_child(bins)
+	var payout := Label.new()
+	payout.text = "YOUR PRIZE WILL APPEAR HERE"
+	payout.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	payout.add_theme_font_size_override("font_size", 18)
+	payout.add_theme_color_override("font_color", Color(0.92, 0.96, 0.84))
+	stack.add_child(payout)
+	var drop := _make_menu_button("DROP PAW-COIN")
+	drop.custom_minimum_size = Vector2(270, 50)
+	drop.pressed.connect(func(): _drop_plinko_ball(ball, payout, drop))
+	stack.add_child(drop)
+	var close := _make_menu_button("BACK TO PAUSE MENU")
+	close.custom_minimum_size = Vector2(270, 44)
+	close.add_theme_font_size_override("font_size", 17)
+	close.pressed.connect(_close_minigame)
+	stack.add_child(close)
+
+func _drop_plinko_ball(ball: ColorRect, payout: Label, drop: Button) -> void:
+	if drop.disabled:
+		return
+	drop.disabled = true
+	ball.visible = true
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var x := 211.0
+	for row in range(7):
+		x = clampf(x + rng.randf_range(-31.0, 31.0), 12.0, 410.0)
+		ball.position = Vector2(x, 10.0 + row * 35.0)
+		await get_tree().create_timer(0.09, true).timeout
+	var bin := clampi(int(x / 88.0), 0, 4)
+	var rewards := [10, 20, 50, 20, 10]
+	var reward: int = rewards[bin]
+	coins += reward
+	_grant_xp(15, "Plinko played")
+	_update_hud()
+	_save_profile()
+	payout.text = "PAW-COIN LANDED IN BIN %d — +%d COINS AND +15 XP!" % [bin + 1, reward]
+	ball.visible = false
+	drop.disabled = false
+
+func _open_lucky_drop() -> void:
+	var stack := _make_minigame_shell("DAILY LUCKY DROP")
+	var today := Time.get_date_string_from_system()
+	var status := Label.new()
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.add_theme_font_size_override("font_size", 19)
+	status.add_theme_color_override("font_color", Color(0.96, 0.91, 0.78))
+	if _daily_lucky_day == today:
+		status.text = "YOU ALREADY OPENED TODAY'S DROP. COME BACK TOMORROW!"
+	else:
+		status.text = "PICK ONE OF THREE MYSTERY CAPSULES. ONE FREE PICK EACH DAY!"
+	stack.add_child(status)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 12)
+	stack.add_child(row)
+	var choices: Array[Button] = []
+	for i in range(3):
+		var capsule := _make_menu_button(["SUN CAPSULE", "STAR CAPSULE", "MOON CAPSULE"][i])
+		capsule.custom_minimum_size = Vector2(170, 110)
+		capsule.add_theme_font_size_override("font_size", 18)
+		capsule.disabled = _daily_lucky_day == today
+		capsule.pressed.connect(func(): _claim_lucky_drop(i, status, choices))
+		row.add_child(capsule)
+		choices.append(capsule)
+	var close := _make_menu_button("BACK TO PAUSE MENU")
+	close.custom_minimum_size = Vector2(270, 48)
+	close.pressed.connect(_close_minigame)
+	stack.add_child(close)
+
+func _claim_lucky_drop(choice: int, status: Label, choices: Array[Button]) -> void:
+	var today := Time.get_date_string_from_system()
+	if _daily_lucky_day == today:
+		status.text = "TODAY'S DROP HAS ALREADY BEEN CLAIMED."
+		return
+	_daily_lucky_day = today
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var reward := [30, 45, 60, 90][rng.randi_range(0, 3)]
+	coins += reward
+	_grant_xp(40, "Daily Lucky Drop")
+	_update_hud()
+	_save_profile()
+	for capsule in choices:
+		capsule.disabled = true
+	status.text = "CAPSULE %d CONTAINED %d COINS AND 40 XP! SEE YOU TOMORROW." % [choice + 1, reward]
+
 
 func _resume_game() -> void:
 	if not _paused:
@@ -1044,6 +1226,7 @@ func _load_profile() -> void:
 		_mastered_ids[String(id)] = true
 	for spot in data.get("extracted_spots", []):
 		_extracted_spots[String(spot)] = true
+	_daily_lucky_day = String(data.get("daily_lucky_day", ""))
 	var saved_companions = data.get("companions", [])
 	if saved_companions is Array:
 		_companions = saved_companions.duplicate(true)
@@ -1061,7 +1244,8 @@ func _save_profile() -> void:
 		"caught_ids": _caught_ids.keys(),
 		"companions": _companions,
 		"mastered_ids": _mastered_ids.keys(),
-		"extracted_spots": _extracted_spots.keys()
+		"extracted_spots": _extracted_spots.keys(),
+		"daily_lucky_day": _daily_lucky_day
 	}
 	var file := FileAccess.open(PROFILE_SAVE_PATH, FileAccess.WRITE)
 	if file != null:
