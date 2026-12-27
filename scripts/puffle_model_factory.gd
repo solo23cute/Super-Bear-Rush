@@ -17,6 +17,19 @@ func _init() -> void:
 		_registry = parsed
 		_family_assignments = _registry.get("family_assignments", [])
 
+func validate_model_library() -> Dictionary:
+	var missing: Array[String] = []
+	var model_ids: Dictionary = {}
+	for family in _family_assignments:
+		var model_id := String(family.get("model_id", ""))
+		model_ids[model_id] = true
+	for model_id in model_ids:
+		var path := MODEL_ROOT + String(model_id) + ".glb"
+		if not ResourceLoader.exists(path) or not (load(path) is PackedScene):
+			missing.append(path)
+	return {"ok": _family_assignments.size() == 300 and missing.is_empty(),
+		"families": _family_assignments.size(), "models": model_ids.size(), "missing": missing}
+
 func build_for_species(species_id: int, family_id: int = -1, rarity: String = "common") -> Node3D:
 	var safe_id := clampi(species_id, 1, 1000000)
 	var resolved_family := family_id if family_id > 0 else ((safe_id - 1) % 300) + 1
