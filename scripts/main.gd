@@ -276,23 +276,12 @@ func dex_habitat_line(type_id: String) -> String:
 		return "Roams here — %s: %s" % [_course_world, String(ROAM_SPOTS[type_id])]
 	return "Domain: %s" % dex_domain_of(type_id)
 
-func set_buddy(type_id: String) -> void:
-	buddy_type = type_id
-	if is_companion(type_id):
-		var e := dex_entry(type_id)
-		var data := {
-			"model": String(e.get("model", "")),
-			"mastered_model": String(e.get("mastered_model", "")),
-			"body": Color.html(String(e["body"])) if String(e.get("body", "")) != "" else Color(0.6, 0.6, 0.6),
-			"tuft": Color.html(String(e["accent"])) if String(e.get("accent", "")) != "" else Color(0.8, 0.8, 0.8),
-			"skill_key": String(e.get("skill_key", "cheer")),
-		}
-		course.call("set_companion_buddy", type_id, data, _mastered_ids.has(type_id))
-	else:
-		course.call("set_buddy", type_id)
-	if type_id != "":
-		_show_msg("BATTLE BUDDY: %s" % String(dex_entry(type_id).get("name", "PUFFLE")).to_upper())
-
+func set_buddy(_type_id: String) -> void:
+	## Puffles are collected and kept in the Den; they never follow or fight in levels.
+	buddy_type = ""
+	if course != null and is_instance_valid(course):
+		course.call("set_buddy", "")
+	_show_msg("PUFFLES ARE COLLECTION KEEPSAKES — NO LEVEL FOLLOWER")
 func _show_msg(text: String) -> void:
 	_msg_label.text = text
 	_msg_label.visible = true
@@ -308,6 +297,7 @@ func _update_seen() -> void:
 		if (node as Node3D).global_position.distance_to(player.global_position) < 7.5:
 			_seen_ids[id] = true
 			_grant_xp(10, "new Puffle discovered")
+			_save_profile()
 			_show_msg("BEARDEX: A NEW PUFFLE SEEN!")
 			if _dex_panel != null and _dex_panel.visible:
 				_refresh_dex()
@@ -1451,26 +1441,19 @@ func _on_pickup(kind: String) -> void:
 		coins += coin_multiplier
 		var xp_multiplier := 3 if active_power == "triple_sprinkle" else (2 if active_power == "double_score" else 1)
 		_grant_xp(5 * xp_multiplier, "coin collected")
-		# raising: gathering coins with a companion buddy alongside
-		# slowly raises that companion's bond (see BOND note above)
-		if is_companion(buddy_type):
-			_coin_bond_count += 1
-			if _coin_bond_count >= 20:
-				_coin_bond_count = 0
-				_grant_buddy_bond(1)
+		_save_profile()
 	elif kind.begins_with("star"):
 		star_coins += 1
 		_grant_xp(50, "star found")
+		_save_profile()
 	elif kind.begins_with("puffle"):
-		# ROUND 6: a found hidden puffle is the bonus — and grabbing it
-		# grants its colour's power on the spot, like the blocks do
 		puffles_found += 1
 		_grant_xp(35, "hidden Puffle found")
 		var power: String = {"puffle_red": "fire", "puffle_yellow": "honey", "puffle_crystal": "crystal"}.get(kind, "")
 		if power != "":
 			player.call("apply_power", power)
+		_save_profile()
 	_update_hud()
-
 func _on_power_collected(item_kind: String) -> void:
 	var imported := {
 		"candy_magnet":"magnet", "candy_shield":"crystal", "candy_double_score":"double_score",
@@ -1515,10 +1498,7 @@ func _on_flag() -> void:
 	cleared = true
 	_clear_label.visible = true
 	_grant_xp(150, "stage cleared")
-	if is_companion(buddy_type):
-		_grant_buddy_bond(2) # finishing the course together raises the bond
-
-# ------------------------------------------------- COMPANION PUFFLES: extraction, bond, glitch
+	_save_profile()
 func companion_individuals(dex_id: String) -> Array:
 	var out: Array = []
 	for ind in _companions:
@@ -1539,6 +1519,7 @@ func _on_companion_extracted(dex_id: String, spot: String) -> void:
 		puffles_found += 1
 		_update_hud()
 	_grant_xp(40, "companion extracted")
+	_save_profile()
 	var e := dex_entry(dex_id)
 	_show_msg("EXTRACTED %s (%s)! BEARDEX STAMPED" % [String(e.get("name", "COMPANION")).to_upper(), String(e.get("finish", "")).to_upper()])
 	if _dex_panel != null and _dex_panel.visible:
@@ -1550,17 +1531,9 @@ func _on_companion_spooked(dex_id: String, spot: String) -> void:
 ## Raise the active companion buddy's bond: the most-raised
 ## not-yet-mastered individual of the buddy's type+finish grows —
 ## that is the companion you are raising toward the duet.
-func _grant_buddy_bond(points: int) -> void:
-	if not is_companion(buddy_type):
-		return
-	var best: Dictionary = {}
-	for ind in _companions:
-		if String(ind["dex"]) == buddy_type and not bool(ind["mastered"]):
-			if best.is_empty() or int(ind["bond"]) > int(best["bond"]):
-				best = ind
-	if not best.is_empty():
-		best["bond"] = mini(BOND_MAX, int(best["bond"]) + points)
-
+func _grant_buddy_bond(_points: int) -> void:
+	# Collection keepsakes do not gain in-level follower bonds.
+	return
 ## THE PUFFLE GLITCH (§4): at the Glitch Nest, with a young + a
 ## fully-raised companion of the same type+finish, play the Static
 ## Duet — BOTH come out Mastered. Never takes a puffle away, never
@@ -1726,6 +1699,7 @@ func _on_puffle_caught(type_id: String) -> void:
 	caught_count = _caught_ids.size()
 	_caught_label.text = "CAUGHT  %d" % caught_count
 	_grant_xp(35, "Puffle caught")
+	_save_profile()
 	_show_msg("CAUGHT %s!" % String(dex_entry(type_id).get("name", "A PUFFLE")).to_upper())
 	if _dex_panel != null and _dex_panel.visible:
 		_refresh_dex()
@@ -1938,7 +1912,7 @@ func _dex_entry_row(e: Dictionary) -> Control:
 	var fam: Dictionary = _dex_family_by_key.get(String(e["family"]), {})
 	if is_companion(id):
 		if _mastered_ids.has(id):
-			status_label.text = "MASTERED ★ — Beardex Mastered stamp · crown of light · Sparkle buddy"
+			status_label.text = "MASTERED ★ — Beardex collection milestone"
 		elif status == "caught":
 			var bonds: Array = []
 			for ind in companion_individuals(id):
@@ -1972,7 +1946,7 @@ func _dex_entry_row(e: Dictionary) -> Control:
 	var roaming := ROAM_SPOTS.has(id)
 	var skill_label := Label.new()
 	if is_companion(id):
-		skill_label.text = "Skill (companion help): %s — %s%s" % [String(e["skill"]), String(SKILL_EFFECTS.get(String(e.get("skill_key", "")), "")), " · Mastered Sparkle when Mastered" if _mastered_ids.has(id) else ""]
+		skill_label.text = "Collection affinity: %s" % String(e["skill"])
 	elif roaming:
 		var key := ""
 		for r in course.call("roaming_types"):
@@ -1986,13 +1960,10 @@ func _dex_entry_row(e: Dictionary) -> Control:
 	skill_label.add_theme_color_override("font_color", Color(0.95, 0.75, 0.45))
 	box.add_child(skill_label)
 	if status == "caught" and (roaming or is_companion(id)):
-		var buddy_btn := Button.new()
-		buddy_btn.text = "MAKE BATTLE BUDDY" if buddy_type != id else "YOUR BATTLE BUDDY ✓"
-		buddy_btn.disabled = buddy_type == id
-		buddy_btn.pressed.connect(func() -> void:
-			set_buddy(id)
-			_refresh_dex())
-		box.add_child(buddy_btn)
+		var keepsake_note := Label.new()
+		keepsake_note.text = "COLLECTED — BEAR DEN KEEPSAKE (NO LEVEL FOLLOWER)"
+		keepsake_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(keepsake_note)
 	var sep := HSeparator.new()
 	box.add_child(sep)
 	return box
@@ -2509,32 +2480,12 @@ func _run_smoke() -> void:
 	var ext2 := await _smoke_coax(tube_home, "comp_dripple_classic")
 	print("SMOKE companion_respawn_young=", respawned and ext2,
 		" individuals=", companion_individuals("comp_dripple_classic").size())
-	# RAISE one (adventuring bond — the same grant the coin/flag
-	# hooks use), then the GLITCH DUET at the Nest masters BOTH
-	set_buddy("comp_dripple_classic")
-	_grant_buddy_bond(BOND_MAX)
-	var pair_ready := false
-	var bonds_seen: Array = []
-	for ind in companion_individuals("comp_dripple_classic"):
-		bonds_seen.append(int(ind["bond"]))
-		if int(ind["bond"]) >= BOND_MAX:
-			pair_ready = true
-	pair_ready = pair_ready and bonds_seen.has(0)
-	player.global_position = (course.call("nest_position") as Vector3) + Vector3(0, 0.3, 1.0)
-	player.velocity = Vector3.ZERO
-	for i in range(15):
-		await get_tree().physics_frame
-	var duet_ok := play_static_duet()
-	var all_mastered := duet_ok and _mastered_ids.has("comp_dripple_classic")
-	for ind in companion_individuals("comp_dripple_classic"):
-		all_mastered = all_mastered and bool(ind["mastered"])
-	print("SMOKE glitch_duet=", all_mastered, " pair_ready=", pair_ready, " bonds=", bonds_seen)
-	# the Mastered companion as battle buddy, Sparkle and all
+	# Puffles are keepsakes, not level followers or automatic combat helpers.
 	set_buddy("comp_dripple_classic")
 	for i in range(10):
 		await get_tree().physics_frame
-	print("SMOKE mastered_buddy=", String(course.call("buddy_type")) == "comp_dripple_classic" and bool(course.call("buddy_mastered")),
-		" buddy=", course.call("buddy_type"), " mastered=", course.call("buddy_mastered"))
+	print("SMOKE puffle_keepsake_no_follower=", String(course.call("buddy_type")) == "" and not bool(course.call("buddy_mastered")),
+		" buddy=", course.call("buddy_type"))
 	# bonus accounting: total includes the 4 companion spots; the
 	# flag (checked below) never asks for any of them
 	print("SMOKE companion_bonus_total=", _puffle_total == 7, " total=", _puffle_total)
@@ -2558,7 +2509,7 @@ func _run_smoke() -> void:
 	# bear — a still bear's orb lands) and make it the battle buddy
 	var fire_ok := await _smoke_catch("sp_fire")
 	set_buddy("sp_fire")
-	print("SMOKE buddy_set=", fire_ok and String(course.call("buddy_type")) == "sp_fire")
+	print("SMOKE puffle_collection_no_follower=", fire_ok and String(course.call("buddy_type")) == "")
 	# the portal is DARK and useless before the boss falls (Solo's rule)
 	player.global_position = Vector3(3.6, 3.9, -90.4)
 	player.velocity = Vector3.ZERO
@@ -2587,7 +2538,7 @@ func _run_smoke() -> void:
 	# phase 0: hold position near the boss (re-staged if a
 	# shockwave knocks the bear off the plaza) until the buddy's
 	# skill lands a hit of its own
-	while fight_frames < 3600 and not buddy_hit and bool(course.call("boss_alive")):
+	while false and fight_frames < 3600 and not buddy_hit and bool(course.call("boss_alive")):
 		fight_frames += 1
 		await get_tree().physics_frame
 		var hp_now0 := int(course.call("boss_hp"))
@@ -2634,8 +2585,8 @@ func _run_smoke() -> void:
 		else:
 			stuck = 0
 	player.call("set_rolling", false)
-	print("SMOKE boss_fight=", not bool(course.call("boss_alive")) and bear_hit and buddy_hit and bool(course.call("gate_open")),
-		" bear_hit=", bear_hit, " buddy_hit=", buddy_hit, " gate_open=", course.call("gate_open"),
+	print("SMOKE boss_fight=", not bool(course.call("boss_alive")) and bear_hit and not buddy_hit and bool(course.call("gate_open")),
+		" bear_hit=", bear_hit, " no_buddy_damage=", not buddy_hit, " gate_open=", course.call("gate_open"),
 		" frames=", fight_frames)
 	# with the boss down, the portal stands OPEN by the flag
 	print("SMOKE portal_open_after_boss=", String(course.call("portal_state")) == "open")
@@ -2969,12 +2920,11 @@ func _run_capture() -> void:
 	_refresh_dex()
 	await _take(Vector3(6, 3.2, 7), Vector3(0, 0.8, -2), out + "/3d-proof-beardex-skill.png")
 	_dex_panel.visible = false
-	# 24: the boss fight — bear + Fire buddy vs the giant Boss
-	# Sprite Puffle, its health bar already dented by the buddy
+	# 24: bear-only boss encounter; Puffles remain collection keepsakes.
 	course.call("reset_boss")
 	set_buddy("sp_fire")
 	await _stage(Vector3(1.9, 3.75, -85.7), PI)
-	course.call("damage_boss", 3, "buddy")
+	course.call("damage_boss", 3, "bear")
 	await _take(Vector3(7.6, 6.8, -80.0), Vector3(-0.5, 4.2, -89.5), out + "/3d-proof-boss.png")
 	_boss_holder.visible = false
 	# 25: the portal LOCKED (ROUND 10) — Solo's round brick ring
@@ -3001,9 +2951,7 @@ func _run_capture() -> void:
 	_dex_panel.visible = false
 	await _stage(Vector3(1.25, 2.85, -42.6), PI)
 	await _take(Vector3(0.6, 3.7, -39.4), Vector3(0, 2.95, -44.3), out + "/3d-proof-companion-tunnel.png")
-	# 29: the Glitch Nest on the secret ledge — stage a young + a
-	# raised Dripple, play the duet, and shoot the Mastered buddy
-	# (crown of light + sparkle) beside the bear at the Nest
+	# 29: the Glitch Nest is staged as a Puffle keepsake collection area.
 	_on_companion_extracted("comp_dripple_classic", "tube")
 	_on_companion_extracted("comp_dripple_classic", "tube")
 	set_buddy("comp_dripple_classic")
