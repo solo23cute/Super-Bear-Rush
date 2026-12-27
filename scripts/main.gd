@@ -1737,6 +1737,17 @@ func _on_portal_traveled(galaxy_id: int, world_id: int, dish_id: int) -> void:
 	var world := ArmyverseCosmosScript.world(world_id)
 	var dish := ArmyverseCosmosScript.dish(dish_id)
 	var bloodline_id := posmod(world_id * 97, ArmyverseCosmosScript.BLOODLINE_COUNT) + 1
+	var bloodline := ArmyverseCosmosScript.bloodline(bloodline_id)
+	var family_key := "cosmos_%03d" % int(bloodline["family_id"])
+	if not _dex_family_by_key.has(family_key):
+		var cosmos_family := {"key": family_key, "name": "Cosmos Family %03d" % int(bloodline["family_id"]), "domain": String(galaxy["name"]), "element": String(bloodline["element"])}
+		_dex_families.append(cosmos_family)
+		_dex_family_by_key[family_key] = cosmos_family
+	var bloodline_dex_id := "spritehollow_%04d" % bloodline_id
+	if not _dex_by_id.has(bloodline_dex_id):
+		var bloodline_entry := {"id": bloodline_dex_id, "name": String(bloodline["name"]), "family": family_key, "rarity": String(bloodline["rarity"]), "domain": String(galaxy["name"]), "model": String(bloodline["model_id"]), "element": String(bloodline["element"]), "bloodline_id": bloodline_id, "companion": true}
+		_dex_entries.append(bloodline_entry)
+		_dex_by_id[bloodline_dex_id] = bloodline_entry
 	if course != null and course.has_method("spawn_cosmos_bloodline"):
 		course.call("spawn_cosmos_bloodline", bloodline_id, Vector3(4.5, 0.35, -18.0))
 	# The proof's stand-in for the full world hop: a named arrival
@@ -1790,6 +1801,9 @@ func _build_worlds_panel(layer: CanvasLayer) -> void:
 	title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
 	v.add_child(title)
 	var lines: Array = []
+	for galaxy_id in range(1, ArmyverseCosmosScript.GALAXY_COUNT + 1):
+		var galaxy := ArmyverseCosmosScript.galaxy(galaxy_id)
+		lines.append("• %s — Worlds %d–%d · 100 playable stages" % [String(galaxy["name"]), int(galaxy["world_start"]), int(galaxy["world_end"])])
 	for w in _world_names:
 		var wn := String(w)
 		if wn == _course_world:
