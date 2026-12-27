@@ -781,8 +781,8 @@ func _pause_game() -> void:
 	root.add_child(shade)
 	var panel := PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_CENTER)
-	panel.position = Vector2(-300, -325)
-	panel.size = Vector2(600, 650)
+	panel.position = Vector2(-300, -345)
+	panel.size = Vector2(600, 690)
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color(0.12, 0.17, 0.12, 0.98)
 	panel_style.border_color = Color(0.88, 0.67, 0.34)
@@ -849,6 +849,11 @@ func _pause_game() -> void:
 	lucky.add_theme_font_size_override("font_size", 18)
 	lucky.pressed.connect(_open_lucky_drop)
 	stack.add_child(lucky)
+	var settings := _make_menu_button("GAME SETTINGS")
+	settings.custom_minimum_size = Vector2(260, 44)
+	settings.add_theme_font_size_override("font_size", 17)
+	settings.pressed.connect(_open_settings)
+	stack.add_child(settings)
 	var restart := _make_menu_button("RESTART ADVENTURE")
 	restart.custom_minimum_size = Vector2(300, 48)
 	restart.add_theme_font_size_override("font_size", 17)
@@ -901,6 +906,43 @@ func _close_minigame() -> void:
 	if is_instance_valid(_minigame_layer):
 		_minigame_layer.queue_free()
 	_minigame_layer = null
+
+
+func _open_settings() -> void:
+	var stack := _make_minigame_shell("BEAR DEN SETTINGS")
+	var heading := Label.new()
+	heading.text = "MASTER AUDIO"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 22)
+	heading.add_theme_color_override("font_color", Color(0.96, 0.91, 0.78))
+	stack.add_child(heading)
+	var bus := AudioServer.get_bus_index("Master")
+	var volume := HSlider.new()
+	volume.custom_minimum_size = Vector2(440, 42)
+	volume.min_value = 0
+	volume.max_value = 100
+	volume.step = 1
+	volume.value = db_to_linear(AudioServer.get_bus_volume_db(bus)) * 100.0 if bus >= 0 else 100.0
+	volume.value_changed.connect(_set_master_volume)
+	stack.add_child(volume)
+	var hint := Label.new()
+	hint.text = "Adjust the game's master sound level. Music and sound effects will follow this control as they are added."
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.add_theme_color_override("font_color", Color(0.86, 0.88, 0.78))
+	stack.add_child(hint)
+	var close := _make_menu_button("BACK TO PAUSE MENU")
+	close.custom_minimum_size = Vector2(270, 48)
+	close.pressed.connect(_close_minigame)
+	stack.add_child(close)
+
+func _set_master_volume(value: float) -> void:
+	var bus := AudioServer.get_bus_index("Master")
+	if bus < 0:
+		return
+	AudioServer.set_bus_mute(bus, value <= 0.0)
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(value / 100.0, 0.0001)))
+
 
 func _open_plinko() -> void:
 	var stack := _make_minigame_shell("BEAR DEN PLINKO")
