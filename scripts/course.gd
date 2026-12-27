@@ -1220,7 +1220,7 @@ func _build_course() -> void:
 		"puffle_infiniteJump", "puffle_invisible", "puffle_megaCoin"
 	]
 	for i in range(imported_power_ids.size()):
-		var lane := [-2.35, 0.0, 2.35][i % 3]
+		var lane: float = -2.35 if i % 3 == 0 else (0.0 if i % 3 == 1 else 2.35)
 		var z := -11.5 - float(i) * 2.05
 		var y := 1.05 + (0.42 if i % 4 == 1 else 0.0)
 		_build_catalog_power_pickup(imported_power_ids[i], Vector3(lane, y, z))
