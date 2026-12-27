@@ -5,7 +5,7 @@
     "https://github.com/solo23cute/Puffle-Rush2",
     "https://github.com/solo23cute/SpriteHollow"
   ],
-  "description": "Visual model assignment for SpriteHollow's 300 procedural families and 9,000 species. Models are imported from the Candy Rush GLB asset set, which Puffle Rush also mirrors/uses. Family-specific accent colours, elemental mapping, rarity finishes and small scale/headpiece variations distinguish the 300 families while reusing optimized base meshes. Species records remain deterministic and do not create 9,000 separate mesh files.",
+  "description": "Visual model assignment for SpriteHollow's 300 procedural families and 9,000 species. Models are imported from the Candy Rush GLB asset set, which Puffle Rush also mirrors/uses. Family-specific accent colours, elemental mapping, rarity finishes and small scale/headpiece variations distinguish the 300 families while reusing optimized base meshes. Species records remain deterministic and do not create 9,000 separate mesh files. Added the Puffle Rush donut-shaped creature model as a distinct Candy-family visual base.",
   "imported_models": {
     "puffle_new.glb": {
       "path": "res://assets/puffles/models/puffle_new.glb",
@@ -60,6 +60,12 @@
       "kind": "Galaxy ram Puffle",
       "candy": "app/src/main/assets/models/galaxy_ram.glb",
       "puffle": "Puffle Rush uses same model family in its source art pipeline"
+    },
+    "donut_sphere.glb": {
+      "path": "res://assets/puffles/models/donut_sphere.glb",
+      "kind": "Donut-shaped Puffle",
+      "candy": "app/src/main/assets/models/donut_sphere.glb",
+      "puffle": "public/assets/puffles/original-candy-rush/models/donut_sphere.glb"
     }
   },
   "family_model_assignments": [
@@ -1750,7 +1756,7 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Nebula",
-      "model": "fluffy_creature2.glb",
+      "model": "donut_sphere.glb",
       "accent": "#ff9ec4",
       "accent2": "#fff0b8",
       "model_variant": 2
@@ -1762,7 +1768,7 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Tundra",
-      "model": "cute_penguin.glb",
+      "model": "donut_sphere.glb",
       "accent": "#ff9ec4",
       "accent2": "#fff0b8",
       "model_variant": 0
@@ -1774,7 +1780,7 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Cavern",
-      "model": "crystal_creature2.glb",
+      "model": "donut_sphere.glb",
       "accent": "#ff9ec4",
       "accent2": "#fff0b8",
       "model_variant": 1
@@ -1786,7 +1792,7 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Citadel",
-      "model": "fluffy_creature2.glb",
+      "model": "donut_sphere.glb",
       "accent": "#ff9ec4",
       "accent2": "#fff0b8",
       "model_variant": 2
@@ -1798,7 +1804,7 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Reef",
-      "model": "fluffy_creature2.glb",
+      "model": "donut_sphere.glb",
       "accent": "#ff9ec4",
       "accent2": "#fff0b8",
       "model_variant": 0
@@ -1810,7 +1816,7 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Grove",
-      "model": "fluffy_creature2.glb",
+      "model": "donut_sphere.glb",
       "accent": "#ff9ec4",
       "accent2": "#fff0b8",
       "model_variant": 1
@@ -1822,7 +1828,7 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Volcano",
-      "model": "puffle_new.glb",
+      "model": "donut_sphere.glb",
       "accent": "#ff9ec4",
       "accent2": "#fff0b8",
       "model_variant": 2
@@ -1834,7 +1840,7 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Temple",
-      "model": "fluffy_creature2.glb",
+      "model": "donut_sphere.glb",
       "accent": "#ff9ec4",
       "accent2": "#fff0b8",
       "model_variant": 0
@@ -1846,7 +1852,7 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Isles",
-      "model": "fluffy_creature2.glb",
+      "model": "donut_sphere.glb",
       "accent": "#ff9ec4",
       "accent2": "#fff0b8",
       "model_variant": 1
@@ -1858,7 +1864,7 @@
       "root": "Candy",
       "element": "candy",
       "habitat": "Void",
-      "model": "galaxy_ram.glb",
+      "model": "donut_sphere.glb",
       "accent": "#ff9ec4",
       "accent2": "#fff0b8",
       "model_variant": 2
