@@ -99,6 +99,10 @@ var _respawn := Vector3(0, 0.2, 3.2)
 var _capture_mode := false
 var _smoke_mode := false
 var _out_dir := ""
+var _hud_layer: CanvasLayer
+var _start_layer: CanvasLayer
+var _loading_layer: CanvasLayer
+var _menu_active := false
 
 # checkpoint z thresholds -> respawn point (checked in order)
 var _checkpoints := [
@@ -149,6 +153,8 @@ func _ready() -> void:
 		_run_capture()
 	else:
 		_snap_camera(1.0)
+		player.set_physics_process(false)
+		_show_start_screen()
 
 ## The Beardex data: EVERY SpriteHollow puffle family, carried
 ## over from Solo's own collections as ported into Puffle Rush
@@ -346,6 +352,7 @@ func _build_environment() -> void:
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
+	_hud_layer = layer
 	add_child(layer)
 	var style := LabelSettings.new()
 	style.font_size = 34
@@ -474,6 +481,242 @@ func _build_hud() -> void:
 	_clear_label.position = Vector2(400, 250)
 	_clear_label.visible = false
 	layer.add_child(_clear_label)
+
+
+## Opening flow: a bright, candy-colour title treatment built from
+## Super Bear Rush's own world and bear. The title screen is an overlay
+## on the live 3D start plaza; the gameplay HUD stays hidden until Start.
+func _make_menu_button(label_text: String) -> Button:
+	var button := Button.new()
+	button.text = label_text
+	button.custom_minimum_size = Vector2(300, 62)
+	button.add_theme_font_size_override("font_size", 25)
+	button.add_theme_color_override("font_color", Color(0.20, 0.10, 0.04))
+	button.add_theme_color_override("font_hover_color", Color(0.12, 0.07, 0.03))
+	button.add_theme_color_override("font_pressed_color", Color(0.12, 0.07, 0.03))
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(1.0, 0.78, 0.20)
+	normal.border_color = Color(0.48, 0.22, 0.06)
+	normal.set_border_width_all(3)
+	normal.set_corner_radius_all(22)
+	normal.shadow_color = Color(0.08, 0.04, 0.02, 0.55)
+	normal.shadow_size = 7
+	normal.content_margin_left = 18
+	normal.content_margin_right = 18
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(1.0, 0.88, 0.38)
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color(0.94, 0.58, 0.13)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("focus", hover)
+	return button
+
+func _show_start_screen() -> void:
+	_menu_active = true
+	_hud_layer.visible = false
+	_start_layer = CanvasLayer.new()
+	_start_layer.layer = 10
+	add_child(_start_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_start_layer.add_child(root)
+
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.035, 0.055, 0.10, 0.58)
+	root.add_child(shade)
+
+	# Soft glowing colour accents frame the logo without hiding the 3D
+	# meadow, mountains, or the bear standing in the start plaza.
+	var glow := ColorRect.new()
+	glow.position = Vector2(0, 0)
+	glow.size = Vector2(1280, 12)
+	glow.color = Color(1.0, 0.48, 0.18, 0.95)
+	root.add_child(glow)
+	var glow2 := ColorRect.new()
+	glow2.position = Vector2(0, 12)
+	glow2.size = Vector2(1280, 5)
+	glow2.color = Color(1.0, 0.83, 0.25, 0.9)
+	root.add_child(glow2)
+
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-365, -285)
+	panel.size = Vector2(730, 570)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.10, 0.15, 0.20, 0.92)
+	panel_style.border_color = Color(1.0, 0.72, 0.22, 0.98)
+	panel_style.set_border_width_all(5)
+	panel_style.set_corner_radius_all(34)
+	panel_style.shadow_color = Color(0.02, 0.02, 0.04, 0.65)
+	panel_style.shadow_size = 18
+	panel_style.content_margin_left = 38
+	panel_style.content_margin_right = 38
+	panel_style.content_margin_top = 28
+	panel_style.content_margin_bottom = 28
+	panel.add_theme_stylebox_override("panel", panel_style)
+	root.add_child(panel)
+
+	var stack := VBoxContainer.new()
+	stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.add_theme_constant_override("separation", 13)
+	panel.add_child(stack)
+
+	var eyebrow := Label.new()
+	eyebrow.text = "WELCOME TO THE BEAR DEN"
+	eyebrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	eyebrow.add_theme_font_size_override("font_size", 20)
+	eyebrow.add_theme_color_override("font_color", Color(0.74, 0.91, 1.0))
+	stack.add_child(eyebrow)
+
+	var title := Label.new()
+	title.text = "SUPER BEAR RUSH"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 58)
+	title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.24))
+	title.add_theme_color_override("font_shadow_color", Color(0.28, 0.08, 0.02, 0.95))
+	title.add_theme_constant_override("shadow_offset_x", 3)
+	title.add_theme_constant_override("shadow_offset_y", 5)
+	title.add_theme_constant_override("outline_size", 8)
+	title.add_theme_color_override("font_outline_color", Color(0.24, 0.10, 0.04))
+	stack.add_child(title)
+
+	var subtitle := Label.new()
+	subtitle.text = "EXPLORE • DISCOVER • ROLL INTO ADVENTURE"
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.add_theme_font_size_override("font_size", 18)
+	subtitle.add_theme_color_override("font_color", Color(1.0, 0.91, 0.77))
+	stack.add_child(subtitle)
+
+	var divider := ColorRect.new()
+	divider.custom_minimum_size = Vector2(520, 3)
+	divider.color = Color(1.0, 0.68, 0.20, 0.9)
+	stack.add_child(divider)
+
+	var start := _make_menu_button("START ADVENTURE")
+	start.custom_minimum_size = Vector2(330, 72)
+	start.pressed.connect(_start_adventure)
+	stack.add_child(start)
+
+	var controls := _make_menu_button("HOW TO PLAY")
+	controls.custom_minimum_size = Vector2(270, 54)
+	controls.add_theme_font_size_override("font_size", 21)
+	controls.pressed.connect(_show_controls_card)
+	stack.add_child(controls)
+
+	var footer := Label.new()
+	footer.text = "A BIG WORLD. A LITTLE BEAR. A HUGE ADVENTURE."
+	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	footer.add_theme_font_size_override("font_size", 15)
+	footer.add_theme_color_override("font_color", Color(0.82, 0.87, 0.91))
+	stack.add_child(footer)
+
+	var controls_card := PanelContainer.new()
+	controls_card.name = "ControlsCard"
+	controls_card.set_anchors_preset(Control.PRESET_CENTER)
+	controls_card.position = Vector2(-245, 125)
+	controls_card.size = Vector2(490, 190)
+	controls_card.visible = false
+	var card_style := StyleBoxFlat.new()
+	card_style.bg_color = Color(0.07, 0.10, 0.15, 0.97)
+	card_style.border_color = Color(0.42, 0.78, 0.94)
+	card_style.set_border_width_all(3)
+	card_style.set_corner_radius_all(18)
+	card_style.content_margin_all = 18
+	controls_card.add_theme_stylebox_override("panel", card_style)
+	var controls_text := Label.new()
+	controls_text.text = "MOVE  —  WASD / ARROW KEYS\nJUMP  —  SPACE\nTUCK & ROLL  —  SHIFT / K\nSPECIAL ACTIONS  —  FOLLOW THE ON-SCREEN PROMPTS"
+	controls_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	controls_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	controls_text.add_theme_font_size_override("font_size", 18)
+	controls_text.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))
+	controls_card.add_child(controls_text)
+	root.add_child(controls_card)
+	controls.set_meta("controls_card", controls_card)
+	var close_controls := _make_menu_button("BACK")
+	close_controls.custom_minimum_size = Vector2(150, 42)
+	close_controls.add_theme_font_size_override("font_size", 17)
+	close_controls.position = Vector2(565, 625)
+	close_controls.pressed.connect(func(): controls_card.visible = false)
+	root.add_child(close_controls)
+
+func _show_controls_card() -> void:
+	if _start_layer == null:
+		return
+	var controls := _start_layer.get_node_or_null("Control/PanelContainer/VBoxContainer/HowToPlay")
+	# The named card is found by its stable name; it is an optional overlay.
+	var card := _start_layer.find_child("ControlsCard", true, false)
+	if card != null:
+		card.visible = true
+
+func _start_adventure() -> void:
+	if not _menu_active:
+		return
+	_menu_active = false
+	_start_layer.visible = false
+	_loading_layer = CanvasLayer.new()
+	_loading_layer.layer = 20
+	add_child(_loading_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_loading_layer.add_child(root)
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.035, 0.055, 0.10, 0.88)
+	root.add_child(shade)
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-280, -115)
+	panel.size = Vector2(560, 230)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.10, 0.15, 0.20, 0.98)
+	style.border_color = Color(1.0, 0.72, 0.22)
+	style.set_border_width_all(4)
+	style.set_corner_radius_all(28)
+	style.content_margin_all = 28
+	panel.add_theme_stylebox_override("panel", style)
+	root.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.add_theme_constant_override("separation", 20)
+	panel.add_child(stack)
+	var heading := Label.new()
+	heading.text = "GETTING THE DEN READY..."
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 29)
+	heading.add_theme_color_override("font_color", Color(1.0, 0.82, 0.24))
+	stack.add_child(heading)
+	var progress := ProgressBar.new()
+	progress.custom_minimum_size = Vector2(470, 28)
+	progress.min_value = 0
+	progress.max_value = 100
+	progress.value = 8
+	stack.add_child(progress)
+	var tip := Label.new()
+	tip.text = "TIP: ROLLING CAN HELP YOU BREAK THROUGH ENEMIES."
+	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tip.add_theme_font_size_override("font_size", 15)
+	tip.add_theme_color_override("font_color", Color(0.90, 0.94, 1.0))
+	stack.add_child(tip)
+	for step in range(1, 6):
+		await get_tree().create_timer(0.12).timeout
+		if is_instance_valid(progress):
+			progress.value = step * 20
+	_hud_layer.visible = true
+	player.set_physics_process(true)
+	if is_instance_valid(_loading_layer):
+		_loading_layer.queue_free()
+	if is_instance_valid(_start_layer):
+		_start_layer.queue_free()
+	_start_layer = null
+	_loading_layer = null
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _menu_active and event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
+			_start_adventure()
 
 func _on_pickup(kind: String) -> void:
 	if kind == "coin" or kind == "stomp":
