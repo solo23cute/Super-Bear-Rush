@@ -7,10 +7,12 @@ extends Node3D
 
 const PlayerScript := preload("res://scripts/player.gd")
 const CourseScript := preload("res://scripts/course.gd")
+const ClimateScript := preload("res://scripts/world_climate.gd")
 
 var player: CharacterBody3D
 var course: Node3D
 var camera: Camera3D
+var _climate_director: Node
 var coins := 0
 var star_coins := 0
 var eggs_collected := 0
@@ -133,6 +135,10 @@ func _ready() -> void:
 		elif a.begins_with("--out="):
 			_out_dir = a.trim_prefix("--out=")
 	_build_environment()
+	_climate_director = ClimateScript.new()
+	_climate_director.name = "ArmyverseClimateDirector"
+	add_child(_climate_director)
+	_climate_director.call("set_biome", "normal")
 	_load_beardex()
 	_load_profile()
 	course = CourseScript.new()
@@ -295,6 +301,11 @@ func _update_seen() -> void:
 			_show_msg("BEARDEX: A NEW PUFFLE SEEN!")
 			if _dex_panel != null and _dex_panel.visible:
 				_refresh_dex()
+
+## Called by future planet/region portals when the player enters a new habitat.
+func set_overworld_biome(biome_key: String) -> void:
+	if _climate_director != null and is_instance_valid(_climate_director):
+		_climate_director.call("set_biome", biome_key)
 
 func _build_environment() -> void:
 	# ROUND 2 light & shadow pass (Solo: "too greeny, too lighty — no dark
