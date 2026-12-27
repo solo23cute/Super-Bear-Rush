@@ -9,7 +9,8 @@ The current project is explicitly a proof slice, not a finished full game. It al
 - Coins, three Star Coins, power blocks and four power effects, tuck-and-roll combat, swimming, health, enemies and a boss encounter.
 - A Beardex data layer for 591 base entries in 96 families plus a 160-entry companion chapter; wild Puffles can be seen/caught or companion Puffles extracted.
 - Companion bonding/mastering and a SpriteHollow-skill-inspired battle buddy layer.
-- A title/loading flow and a Super Bear Rush-specific pause overlay are in the current feature branch. The first XP/profile save foundation, Bear Den Plinko, once-per-day Lucky Drop, a master-volume settings slider, and a first Puffle egg/hatch loop are also implemented in that branch. Three eggs are placed in the current proof course (house, Bear Den Keep and hill cave).
+- A title/loading flow and a Super Bear Rush-specific pause overlay are in the current feature branch, including Save & Return to Title and Save & Quit confirmation from both title and pause menus. The first XP/profile save foundation, Bear Den Plinko, once-per-day Lucky Drop, a master-volume settings slider, and a first Puffle egg/hatch loop are also implemented in that branch. Three eggs are placed in the current proof course (house, Bear Den Keep and hill cave).
+- A first Den care prototype is available from the pause menu: individual companions have saved hunger, energy, cleanliness, mood, growth-stage and sickness fields, with Feed, Rest, Play, Clean and Treat actions. Older companion saves receive default care data when opened. This is a first care-loop foundation, not the full SpriteHollow needs simulation, evolution or home/decor system.
 
 Known proof limitations must not be mistaken for finished content: the current portal returns to the meadow rather than loading a separate world; there is only one playable course slice; the collection and companion state is not yet a complete cross-session save; the proof does not yet contain the full requested world/level catalogue or all minigames.
 
@@ -52,7 +53,7 @@ Port the *gameplay families and content breadth* while keeping Super Bear Rush's
 ## Delivery order
 
 ### Phase A — safe playable foundation
-- Finish title/loading and pause flow; add resume/restart/return-to-title/settings navigation.
+- [x] First title/loading and pause flow with resume/restart/return-to-title, save-aware Quit Game confirmation, Bear Dex/world map navigation and master-volume settings.
 - [x] Add first versioned local profile save for XP, level, coins, Star Coins, Puffle seen/caught state, companion individuals, mastery and extraction spots.
 - [ ] Extend the profile with full stage/world unlocks, egg inventory/hatch state, settings, achievements and migration tests.
 - [ ] Add XP/profile automated round-trip and level-threshold tests.
@@ -60,6 +61,7 @@ Port the *gameplay families and content breadth* while keeping Super Bear Rush's
 
 ### Phase B — collection and rewards
 - [x] Add a first egg inventory/hatch loop with three hidden egg pickups and weighted companion outcomes.
+- [x] Add a first saved Den-care prototype with individual needs, mood, sickness/treatment and simple growth-stage feedback.
 - [ ] Expand egg placement across all regions and stages; add hatch animations, egg types, variant/evolution chains, duplicate rewards and den display.
 - [ ] Complete collection pages and companion abilities.
 - Add Plinko and Lucky Drop as independent, testable activities with deterministic reward tests and daily-claim protection.
