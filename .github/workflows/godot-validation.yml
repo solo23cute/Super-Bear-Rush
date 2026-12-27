@@ -6,10 +6,28 @@ on:
       - main
       - "fix/**"
       - "feature/**"
+    paths:
+      - 'assets/**'
+      - 'scenes/**'
+      - 'scripts/**'
+      - 'project.godot'
+      - 'tools/verify_models.py'
+      - '.github/workflows/godot-validation.yml'
   pull_request:
     branches:
       - main
+    paths:
+      - 'assets/**'
+      - 'scenes/**'
+      - 'scripts/**'
+      - 'project.godot'
+      - 'tools/verify_models.py'
+      - '.github/workflows/godot-validation.yml'
   workflow_dispatch:
+
+concurrency:
+  group: godot-validation-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   validate:
