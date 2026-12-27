@@ -20,7 +20,7 @@ Planned roll upgrades:
 
 ## Power families
 
-The machine-readable catalogue lives in `assets/powerup_catalog.json`. It records provenance, bear-facing names, effects and implementation status.
+The machine-readable catalogue lives in `assets/powerup_catalog.json`. It records provenance, bear-facing names, effects and implementation status. A direct audit of the source repositories added **19 Candy Rush active power-ups**, **21 Puffle Rush active power-ups**, and **164 SpriteHollow companion abilities**. SpriteHollow's 164 entries are companion passives/skills and care/economy perks, not all active runner pickups; the catalogue preserves that distinction.
 
 ### Already present in the project
 - Bear Berry / growth form
@@ -37,10 +37,11 @@ The machine-readable catalogue lives in `assets/powerup_catalog.json`. It record
   
 These are controller-side abilities. They are not all yet represented by collectible pickups, unique models, complete animations, or stage placements. The catalogue's status fields deliberately distinguish existing, partial and planned work.
 
-### Source-game systems to complete
-- SpriteHollow: Treasure Sense, companion Flame Burst, all individual companion skills and evolved/elemental variants.
-- Puffle Rush: trail surge, board dash, bounce and dive moves, course challenges and cosmetic trail unlocks.
-- Candy Rush: candy-chain scoring, Sugar Rush, Gummy Bounce, Candy Magnet, Lollipop Shield, Jelly Float, Choco Smash, Sour Burst, Mint Phase, Taffy Grapple, Pop Rocket, Caramel Shell and Prism Candy. The source game's exact fourteen power-up definitions still need a source-asset/code audit before their names are treated as verified.
+### Source-game systems now audited and partially integrated
+- **Candy Rush:** the exact 19 `PowerUpKind` entries are imported from `CandyRushEngine.kt`, including Candy Magnet, Bubblegum Shield, Double Score, Double Coins, Gummy Bounce, Sugar Rush, Candy Rain, Mint Chill, Jawbreaker Crush, Caramel Glide, Triple Sprinkle Fever, Cane Combo Lock, Taffy Turbo, Candy Comet, Sugar Wings, Berry Bonanza, Star Stomp, Marshmallow Float and Caramel Slowdown.
+- **Puffle Rush:** the exact 21 `POWERUPS` entries are imported from `Puffle-Rush2/src/hollow.js`, including Magmelon, Hollow Shield, Galaxy Boost, Celestial Flight, Jump Plum, Boomberry, Freeze Time, Magma Dash, Radio Burst, Crystal Collector, Rainbow Dash, Crystal Booster, Giant Growth, Double Rewards, Triple XP, Rocket Launch, Galaxy Warp, Lucky Star, Infinite Jump, Ghost Bloom and Mega Coin.
+- **SpriteHollow:** all 164 entries from `src/sprite-abilities.js` are imported with their IDs, names, blurbs and aura types. These are companion passive/skill abilities, not a single set of runner power pickups; they need to be assigned to individual companion species and surfaced as companion-assisted abilities.
+- Puffle Rush trails and boards remain cosmetics/movement equipment and are not misclassified as temporary power-ups.
 
 ### Mario mechanic inspirations translated into original bear powers
 Growth/mega size; fire; ice; tail glide; cape/glide; frog-like swimming; hammer; boomerang; propeller lift; mini-size passages; shell dash; cloud platforms; bee-like hover/cling; ghost phasing; rock rolling; drill burrowing; squirrel glide; cat-like climbing/pounce; bubble attacks; ricochet shots; temporary echoes; cannon shots; light/secret reveal; ground-pound shockwaves; coin-generating gear; invulnerability; temporary flight; royal recovery form; heavy trunk-like dash/water spray; temporary world-rule changes; lucky coin spin; spring bounce.
@@ -58,4 +59,4 @@ The complete mapping and IDs are in the JSON catalogue. Some abilities require n
 
 ## Validation truth
 
-A catalogue entry is not proof of a playable feature. The latest controller changes are committed on the open feature branch; they still require the pending Godot smoke workflow to pass. No Android APK, physical-device test, merge or release is claimed by this document.
+A catalogue entry is not proof of a playable feature. The current proof course now contains 40 collectible pickups (19 Candy Rush + 21 Puffle Rush), and the player controller accepts their source IDs through a mapping layer. Shared behavior already wired includes timed movement buffs, extra jumps/glide, shields, magnet attraction, coin/XP multipliers and temporary enemy freeze. Several source powers still resolve to shared approximations rather than their full original bespoke behavior; unique projectile, world-warp, stomp, collector, animation and VFX implementations remain incomplete. The latest changes are committed on the open feature branch and require the Godot smoke workflow to pass. No Android APK, physical-device test, merge or release is claimed by this document.
