@@ -1067,7 +1067,8 @@ func _ensure_companion_care(individual: Dictionary) -> void:
 			"energy": 75,
 			"cleanliness": 75,
 			"mood": 70,
-			"growth": 0
+			"growth": 0,
+			"sick": false
 		}
 
 func _open_den_care() -> void:
@@ -1111,10 +1112,7 @@ func _open_den_care() -> void:
 			body.add_child(name)
 			var stats := Label.new()
 			stats.name = "CareStats"
-			stats.text = "Hunger %d%%   Energy %d%%   Clean %d%%   Mood %d%%   Growth %d%%" % [
-				int(care_data.get("hunger", 75)), int(care_data.get("energy", 75)),
-				int(care_data.get("cleanliness", 75)), int(care_data.get("mood", 70)),
-				int(care_data.get("growth", 0))]
+			stats.text = _companion_care_summary(care_data)
 			stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			stats.add_theme_font_size_override("font_size", 14)
 			body.add_child(stats)
@@ -1141,10 +1139,23 @@ func _open_den_care() -> void:
 			clean.add_theme_font_size_override("font_size", 14)
 			clean.pressed.connect(func(): _care_for_companion(index, "clean", stats))
 			actions.add_child(clean)
+			var treat := _make_menu_button("TREAT")
+			treat.custom_minimum_size = Vector2(92, 38)
+			treat.add_theme_font_size_override("font_size", 13)
+			treat.pressed.connect(func(): _care_for_companion(index, "treat", stats))
+			actions.add_child(treat)
 	var close := _make_menu_button("BACK TO PAUSE MENU")
 	close.custom_minimum_size = Vector2(270, 46)
 	close.pressed.connect(_close_minigame)
 	stack.add_child(close)
+
+func _companion_care_summary(care_data: Dictionary) -> String:
+	var growth := int(care_data.get("growth", 0))
+	var stage := "BABY" if growth < 25 else ("YOUNG" if growth < 60 else ("ADULT" if growth < 90 else "ELDER"))
+	var health := "SICK — needs care" if bool(care_data.get("sick", false)) else "HEALTHY"
+	return "%s  ·  %s\nHunger %d%%   Energy %d%%   Clean %d%%   Mood %d%%   Growth %d%%" % [
+		health, stage, int(care_data.get("hunger", 75)), int(care_data.get("energy", 75)),
+		int(care_data.get("cleanliness", 75)), int(care_data.get("mood", 70)), growth]
 
 func _care_for_companion(index: int, action: String, stats: Label) -> void:
 	if index < 0 or index >= _companions.size():
@@ -1166,10 +1177,13 @@ func _care_for_companion(index: int, action: String, stats: Label) -> void:
 		"clean":
 			care_data["cleanliness"] = 100
 			care_data["mood"] = mini(100, int(care_data.get("mood", 70)) + 5)
-	stats.text = "Hunger %d%%   Energy %d%%   Clean %d%%   Mood %d%%   Growth %d%%" % [
-		int(care_data.get("hunger", 75)), int(care_data.get("energy", 75)),
-		int(care_data.get("cleanliness", 75)), int(care_data.get("mood", 70)),
-		int(care_data.get("growth", 0))]
+		"treat":
+			care_data["sick"] = false
+			care_data["hunger"] = mini(100, int(care_data.get("hunger", 75)) + 10)
+			care_data["cleanliness"] = mini(100, int(care_data.get("cleanliness", 75)) + 10)
+	if int(care_data.get("hunger", 75)) <= 5 or int(care_data.get("cleanliness", 75)) <= 5:
+		care_data["sick"] = true
+	stats.text = _companion_care_summary(care_data)
 	_save_profile()
 
 
