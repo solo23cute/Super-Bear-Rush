@@ -547,5 +547,1724 @@
       "note": "Use original bear-themed art and effects."
     }
   ],
-  "current_implementation_note": "The player controller currently has a working tuck-and-roll ball form, faster roll movement, roll collision protection, and an expanded first pass of wing/cloud/bee/squirrel air-jump and glide behavior, ice speed, and rock-form roll strength. The remaining catalogue is research/design inventory, not a claim that every ability is already playable."
+  "current_implementation_note": "The player controller currently has a working tuck-and-roll ball form, faster roll movement, roll collision protection, and an expanded first pass of wing/cloud/bee/squirrel air-jump and glide behavior, ice speed, and rock-form roll strength. The remaining catalogue is research/design inventory, not a claim that every ability is already playable.",
+  "verified_source_catalogues": {
+    "spritehollow_companion_abilities": [
+      {
+        "id": "float",
+        "name": "Float",
+        "description": "Hovers a thumb above the floor, so hunger fades slower.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "sparkle",
+        "name": "Sparkle",
+        "description": "Leaves tiny sparks that keep the mood warm.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cute_blink",
+        "name": "Cute Blink",
+        "description": "Blinks slowly at you until your bond grows faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "tiny_jump",
+        "name": "Tiny Jump",
+        "description": "Hops in place, spending less energy than it looks.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "royal_glow",
+        "name": "Royal Glow",
+        "description": "Wears its light like a crown and learns faster for it.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "crown_spark",
+        "name": "Crown Spark",
+        "description": "A spark above the brow that makes every hello warmer.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "dark_dash",
+        "name": "Dark Dash",
+        "description": "Crosses the room in one shadow and gains XP doing it.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "shadow_blink",
+        "name": "Shadow Blink",
+        "description": "Vanishes for a blink and comes back calmer than it left.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "star_trail",
+        "name": "Star Trail",
+        "description": "Drags a line of stars that brightens every lesson.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "supernova",
+        "name": "Supernova",
+        "description": "Flare-ups that turn ordinary care into real progress.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "glitch_hop",
+        "name": "Glitch Hop",
+        "description": "Skips a frame between hops, so it spends less energy getting anywhere.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "patch_stitch",
+        "name": "Patch Stitch",
+        "description": "Re-stitches its own seams and sheds dust while it works.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "crystal_shield",
+        "name": "Crystal Shield",
+        "description": "A clear shell that keeps dust and grime off.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "gem_burst",
+        "name": "Gem Burst",
+        "description": "Sheds cut facets when it is happy to see you.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "lightning_dash",
+        "name": "Lightning Dash",
+        "description": "Runs on static and barely tires.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "thunder_wings",
+        "name": "Thunder Wings",
+        "description": "Wings that rumble softly and push it to learn faster.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "fire_trail",
+        "name": "Fire Trail",
+        "description": "Warm footprints that keep it fed longer.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "phoenix_jump",
+        "name": "Phoenix Jump",
+        "description": "Leaps and re-forms brighter every time.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ice_wings",
+        "name": "Ice Wings",
+        "description": "Cold wings that hold energy in longer.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "snow_burst",
+        "name": "Snow Burst",
+        "description": "A puff of clean snow that settles the dust.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "vine_heal",
+        "name": "Vine Heal",
+        "description": "Green threads that mend a mood quickly.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "leaf_storm",
+        "name": "Leaf Storm",
+        "description": "A swirl of leaves that keeps it cheerful.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "spooky_glow",
+        "name": "Spooky Glow",
+        "description": "A lantern glow that never quite goes out.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "treat_rush",
+        "name": "Treat Rush",
+        "description": "First to the snack bowl: 4 extra game coins and 2 extra on every pet.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "frost_gift",
+        "name": "Frost Gift",
+        "description": "Wraps small presents in window frost.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "jingle_dash",
+        "name": "Jingle Dash",
+        "description": "Runs on bells and never seems to tire.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "heart_aura",
+        "name": "Heart Aura",
+        "description": "Fills the room with pink haze: petting pays 3 extra coins and bonds 12% faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cupid_shot",
+        "name": "Cupid Shot",
+        "description": "A tiny arrow of affection that teaches fast.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "sunbeam",
+        "name": "Sunbeam",
+        "description": "Burns energy slower and banks 8 extra coins in daytime games.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "wave_dash",
+        "name": "Wave Dash",
+        "description": "Rides an invisible wave and works up less hunger.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "blossom_burst",
+        "name": "Blossom Burst",
+        "description": "Petals every time it is pleased.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "petal_dance",
+        "name": "Petal Dance",
+        "description": "Dances in a slow circle and stays close.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "neon_glow",
+        "name": "Neon Glow",
+        "description": "Buzzing outline that lights up the lesson.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "light_beam",
+        "name": "Light Beam",
+        "description": "Fires a clean line of light and keeps going.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "data_spike",
+        "name": "Data Spike",
+        "description": "Runs numbers in its head and learns faster.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cyber_cloak",
+        "name": "Cyber Cloak",
+        "description": "A mesh coat that sheds dust and rain.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "gold_rush",
+        "name": "Gold Rush",
+        "description": "Games pay 10 extra coins, and 3 more while the sun is up.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "gilded_aura",
+        "name": "Gilded Aura",
+        "description": "A warm gold halo that makes visits feel valuable.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "prism_cut",
+        "name": "Prism Cut",
+        "description": "Splits light into colour and turns it into 14 extra coins per game.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "hard_shine",
+        "name": "Hard Shine",
+        "description": "Nothing sticks to a surface that polished.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "rainbow_beam",
+        "name": "Rainbow Beam",
+        "description": "Bends a rainbow wherever it walks.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "color_burst",
+        "name": "Colour Burst",
+        "description": "A splash of new colour on every good day.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "crystal_shard",
+        "name": "Crystal Shard",
+        "description": "Keeps a splinter of home in its pocket and remembers you by it.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "glint_step",
+        "name": "Glint Step",
+        "description": "Each step leaves a fleck of light.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ember_breath",
+        "name": "Ember Breath",
+        "description": "Warm breath that keeps its belly full longer.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "wing_flap",
+        "name": "Wing Flap",
+        "description": "Flaps once and coasts on the lift.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cloud_hop",
+        "name": "Cloud Hop",
+        "description": "Hops between cushions of its own weather.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "fluff_puff",
+        "name": "Fluff Puff",
+        "description": "A puff of down that softens every landing.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "star_pounce",
+        "name": "Star Pounce",
+        "description": "Pounces at the first glint: 6 extra coins per game, 2 more at night.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "tail_glow",
+        "name": "Tail Glow",
+        "description": "A tail tip that lights the way home.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "spooky_wail",
+        "name": "Spooky Wail",
+        "description": "A long soft note that settles the room.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "phase_step",
+        "name": "Phase Step",
+        "description": "Steps through walls and saves its energy.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "void_purr",
+        "name": "Void Purr",
+        "description": "A purr from far away: night games pay 5 more and petting bonds 10% faster.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "comet_nap",
+        "name": "Comet Nap",
+        "description": "Sleeps in an orbit and wakes up rested.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "moon_glide",
+        "name": "Moon Glide",
+        "description": "Glides on moonlight and earns 8 extra coins in night games.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "night_eye",
+        "name": "Night Eye",
+        "description": "Sees in the dark and remembers every detail.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "static_peck",
+        "name": "Static Peck",
+        "description": "A tiny zap that sharpens its attention.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "thunder_cheep",
+        "name": "Thunder Cheep",
+        "description": "A cheep loud enough to scare off rain.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "dew_step",
+        "name": "Dew Step",
+        "description": "Leaves cool footprints that keep it fresh.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "moss_patch",
+        "name": "Moss Patch",
+        "description": "Grows a soft green patch to rest on.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "amber_spark",
+        "name": "Amber Spark",
+        "description": "A warm spark that keeps the mood steady.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "hush_wing",
+        "name": "Hush Wing",
+        "description": "Moves without a sound and never startles.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "tide_turn",
+        "name": "Tide Turn",
+        "description": "Turns with the tide and works up less hunger.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "pearl_gleam",
+        "name": "Pearl Gleam",
+        "description": "A pearl shine that pays 3 extra coins per game.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "dusk_veil",
+        "name": "Dusk Veil",
+        "description": "A soft veil that soothes after a long day.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "lark_song",
+        "name": "Lark Song",
+        "description": "Sings the room into a better mood.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "pebble_roll",
+        "name": "Pebble Roll",
+        "description": "Trundles along and barely tires.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "willow_sway",
+        "name": "Willow Sway",
+        "description": "Sways gently and keeps its coat tidy.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "moonbeam",
+        "name": "Moonbeam",
+        "description": "A narrow beam that pays 5 extra coins at night.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "sun_spot",
+        "name": "Sun Spot",
+        "description": "Finds the warmest patch and naps better there.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "frost_petal",
+        "name": "Frost Petal",
+        "description": "A cold petal that keeps dust from settling.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ember_dance",
+        "name": "Ember Dance",
+        "description": "Dances in place and stays cheerful.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "prism_shine",
+        "name": "Prism Shine",
+        "description": "Splits light and turns it into 4 game coins.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "reed_wave",
+        "name": "Reed Wave",
+        "description": "Bends with the wind and keeps steady.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "thistle_tuft",
+        "name": "Thistle Tuft",
+        "description": "A prickly tuft nobody can ignore.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "honey_drop",
+        "name": "Honey Drop",
+        "description": "Naps check-ins pay 4 extra coins.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cinder_puff",
+        "name": "Cinder Puff",
+        "description": "A puff of warm ash that softens every landing.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "star_leap",
+        "name": "Star Leap",
+        "description": "Leaps once and learns from the view.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "mist_step",
+        "name": "Mist Step",
+        "description": "Steps out of a little fog and back in.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "bloom_burst",
+        "name": "Bloom Burst",
+        "description": "Flowers open wherever it sits.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "spark_kick",
+        "name": "Spark Kick",
+        "description": "A static kick that sharpens the mind.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "glitter_hop",
+        "name": "Glitter Hop",
+        "description": "Hops in a trail of glitter, bonding faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "cloud_drift",
+        "name": "Cloud Drift",
+        "description": "Drifts a thumb above the ground.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "twig_snaps",
+        "name": "Twig Snap",
+        "description": "Alert ears that hear you coming.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "night_lantern",
+        "name": "Night Lantern",
+        "description": "Lights the room and pays 4 extra night coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "day_glow",
+        "name": "Day Glow",
+        "description": "Brightens the morning: 4 extra day coins.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "petal_rain",
+        "name": "Petal Rain",
+        "description": "Petals fall and the coat stays clean.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "tide_belly",
+        "name": "Tide Belly",
+        "description": "A shell belly that holds food longer.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "wind_fluff",
+        "name": "Wind Fluff",
+        "description": "Fluff that cushions every nap.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "warm_paw",
+        "name": "Warm Paw",
+        "description": "Warm paws that bond 7% faster.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "honey_drizzle",
+        "name": "Honey Drizzle",
+        "description": "Check-ins pay 5 extra coins and joy fades 12% slower.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "helper_hive",
+        "name": "Hive Ledger",
+        "description": "Completed tasks pay 6 extra coins and gifts arrive 18% sooner.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "helper_mallow",
+        "name": "Mallow Hand",
+        "description": "Every pet pays 3 coins and builds 15% more bond.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "helper_pantry",
+        "name": "Wax Pantry",
+        "description": "Food holds longer and completed tasks pay 4 extra coins.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "smoke_veil",
+        "name": "Smoke Veil",
+        "description": "Smoked-honey haze: night games pay 5 coins and dust settles slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "shadow_melt",
+        "name": "Shadow Melt",
+        "description": "Melts into the dark: night games pay 4 and energy fades 15% slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "umbra_drizzle",
+        "name": "Umbra Drizzle",
+        "description": "A dark drizzle that keeps worry away and pays 3 coins per pet.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "shade_nap",
+        "name": "Shade Nap",
+        "description": "Sleeps where the light does not reach: hunger and joy fade 10% slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "dusk_drizzle",
+        "name": "Dusk Drizzle",
+        "description": "Gifts arrive 20% sooner and night games pay 3 coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "honey_shade",
+        "name": "Honey Shade",
+        "description": "Dark honey: night games pay 6 coins and XP gains 10%.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ember_shade",
+        "name": "Ember Shade",
+        "description": "A shadow that still smoulders: completed tasks pay 5 coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "mallow_shade",
+        "name": "Mallow Shade",
+        "description": "A soft shadow that bonds 12% faster and pays 2 coins per game.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "night_syrup",
+        "name": "Night Syrup",
+        "description": "Thick dark syrup: XP gains 12% and joy fades 10% slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "smoke_puff",
+        "name": "Smoke Puff",
+        "description": "A puff of smoke keeps the coat clean and tasks paying 3 coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_tiny_heal",
+        "name": "Tiny Heal",
+        "description": "Mends a scrape with a petal and a hum: bond builds 6% faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_pebble_hop",
+        "name": "Speed Hop",
+        "description": "Crosses a scree slope in three bounds and spends less energy.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_dew_step",
+        "name": "Dew Step",
+        "description": "Walks on dew without breaking it, so the coat stays clean.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_sun_warmth",
+        "name": "Sun Warmth",
+        "description": "Banks daylight: joy fades 7% slower.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_seed_toss",
+        "name": "Seed Toss",
+        "description": "Plants a seed where it lands, and snacks while it works.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_friendly_aura",
+        "name": "Friendly Aura",
+        "description": "Nobody feels alone within a hop: bond 8% faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_crystal_ward",
+        "name": "Crystal Ward",
+        "description": "Facets a blow into harmless light and keeps grime off.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_lightning_sprint",
+        "name": "Lightning Sprint",
+        "description": "Outruns its own echo on almost no energy.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_flame_puff",
+        "name": "Flame Puff",
+        "description": "A warm breath that keeps the belly full longer.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_ice_wall",
+        "name": "Ice Wall",
+        "description": "Raises clear ice that nothing dirty gets past.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_wave_crash",
+        "name": "Wave Crash",
+        "description": "Rides a wave into a tackle: 4 extra game coins.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_thorn_trap",
+        "name": "Thorn Trap",
+        "description": "Grows a thorn ring and feels very pleased about it.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_teleport_hop",
+        "name": "Teleport Hop",
+        "description": "Skips the space between heartbeats: night games pay 4.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_lunar_blessing",
+        "name": "Lunar Blessing",
+        "description": "A moonlit ward: joy fades slower and night pays 5.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_star_barrage",
+        "name": "Star Barrage",
+        "description": "A fistful of small stars that makes every lesson stick.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_dream_shield",
+        "name": "Dream Shield",
+        "description": "Wraps a sleeper in a soft wall and rests properly.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_invisibility",
+        "name": "Invisibility",
+        "description": "Steps out of sight: calm, and 5 coins at night.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_aurora_beam",
+        "name": "Aurora Beam",
+        "description": "A ribbon of light that follows its gaze and teaches fast.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_portal_creation",
+        "name": "Portal Creation",
+        "description": "Opens a door that was not there: 6 game coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_weather_control",
+        "name": "Weather Control",
+        "description": "Borrows a storm for a minute and learns from it.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_void_pulse",
+        "name": "Void Pulse",
+        "description": "A quiet pulse that clears a room and pays 6 at night.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_ancient_magic",
+        "name": "Ancient Magic",
+        "description": "Reads a rune older than the Hollow: XP 12%, tasks +4.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_spirit_summon",
+        "name": "Spirit Summon",
+        "description": "A leaf-spirit keeps it company, so bond grows 12% faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_freeze_time",
+        "name": "Freeze Time",
+        "description": "Holds a heartbeat still and saves the effort for later.",
+        "aura": "snowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_supernova_burst",
+        "name": "Supernova Burst",
+        "description": "A small, careful star goes off: XP 14% and 8 game coins.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_earthquake_roar",
+        "name": "Earthquake Roar",
+        "description": "A shout the mountain repeats: tasks pay 6.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_tsunami_call",
+        "name": "Tsunami Call",
+        "description": "Asks the sea for one wave: spotless coat, 7 night coins.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_meteor_shower",
+        "name": "Meteor Shower",
+        "description": "Calls down warm stones: XP 12% and 9 game coins.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_solar_eclipse",
+        "name": "Solar Eclipse",
+        "description": "Turns the day down for a moment: day games pay 10.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_moonfall",
+        "name": "Moonfall",
+        "description": "Brings a little moon down: restful, and 9 night coins.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_gravity_shift",
+        "name": "Gravity Shift",
+        "description": "Decides which way is down: XP 14% and 10 game coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_create_species",
+        "name": "Create New Species",
+        "description": "Draws a creature and lets it stay: XP 16%, bond 14%, 12 coins.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_shadow_realm",
+        "name": "Shadow Realm Travel",
+        "description": "Walks the realm behind the walls: 12 night coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_instant_forest",
+        "name": "Instant Forest Growth",
+        "description": "A forest in a blink: fed, cheerful, and tasks pay 8.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_data_corruption",
+        "name": "Data Corruption",
+        "description": "Makes a rule stutter: XP 10% and 5 game coins.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_dimensional_tear",
+        "name": "Dimensional Tear",
+        "description": "Opens a seam that should not open: 7 night coins.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_spirit_possession",
+        "name": "Spirit Possession",
+        "description": "Borrows a body for a polite minute: 4 coins per pet.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_craft_boost",
+        "name": "Craft Boost",
+        "description": "Makes the next thing better: 5 game coins and tasks +4.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_hidden_treasure",
+        "name": "Hidden Treasure",
+        "description": "Knows when a wall is hiding something: 7 game coins.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_shield_dome",
+        "name": "Shield Dome",
+        "description": "A dome over everyone behind it, and nothing gets through.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ruffle_faster_learning",
+        "name": "Faster Learning",
+        "description": "Reads a page in the time it takes to turn it.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "star_dash",
+        "name": "Star Dash",
+        "description": "Dashes along a constellation line: energy fades 12% slower and night games pay 4 coins.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "flame_burst",
+        "name": "Flame Burst",
+        "description": "A burst of clan-fire: completed tasks pay 5 coins and hunger fades 10% slower.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "healing_bloom",
+        "name": "Healing Bloom",
+        "description": "A petal bloom that mends a mood: bond builds 14% faster.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "prism_shield",
+        "name": "Prism Shield",
+        "description": "A faceted shell keeps grime off and turns light into 4 game coins.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "shadow_slip",
+        "name": "Shadow Slip",
+        "description": "Slips through a shadow and comes back calm: joy fades 12% slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "splash_bounce",
+        "name": "Splash Bounce",
+        "description": "Bounces off springwater: energy fades 12% slower and pets pay 3 coins.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "bolt_rush",
+        "name": "Bolt Rush",
+        "description": "Runs the front edge of the storm: 6 game coins and XP gains 8%.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "aurora_blessing",
+        "name": "Aurora Blessing",
+        "description": "A ribbon of vale-light: joy fades 12% slower and night games pay 5.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "constellation_map",
+        "name": "Constellation Map",
+        "description": "Reads the sky for the way home: XP gains 8%.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "ember_lantern",
+        "name": "Ember Lantern",
+        "description": "Carries a coal light: night games pay 5 coins.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "petal_ward",
+        "name": "Petal Ward",
+        "description": "Petals soften every landing, so joy fades 8% slower.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "gem_ledger",
+        "name": "Gem Ledger",
+        "description": "Keeps the hoard’s books: every game pays 4 extra coins.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "wisp_whisper",
+        "name": "Wisp Whisper",
+        "description": "The orbiting wisps carry worries away: joy fades 10% slower.",
+        "aura": "shadowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "spring_tide",
+        "name": "Spring Tide",
+        "description": "Rides the spring current: hunger fades 8% slower.",
+        "aura": "trailEffect",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "storm_chase",
+        "name": "Storm Chase",
+        "description": "Chases the storm front and learns from it: XP gains 9%.",
+        "aura": "lightningAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "prism_veil",
+        "name": "Prism Veil",
+        "description": "A veil of shifting colour: check-ins pay 4 coins and the mood lifts.",
+        "aura": "rainbowAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "lantern_gleam",
+        "name": "Lantern Gleam",
+        "description": "Holds the hearth light steady: night games pay 5 coins and joy fades 10% slower.",
+        "aura": "fireAura",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "hearthlight",
+        "name": "Hearthlight",
+        "description": "Banks the hearth for the whole clan: hunger fades 10% slower and tasks pay 4 coins.",
+        "aura": "sparkles",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      },
+      {
+        "id": "lantern_court",
+        "name": "Lantern Court",
+        "description": "Opens the court doors at dusk: XP gains 9% and every game pays 3 coins.",
+        "aura": "wingGlow",
+        "source": "SpriteHollow src/sprite-abilities.js",
+        "role": "companion_passive"
+      }
+    ],
+    "puffle_rush_powerups": [
+      {
+        "id": "magnet",
+        "name": "Magmelon",
+        "color": "#ff7fbf",
+        "icon": "≈",
+        "duration_seconds": 9,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "shield",
+        "name": "Hollow Shield",
+        "color": "#7ee6ff",
+        "icon": "✧",
+        "duration_seconds": 14,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "boost",
+        "name": "Galaxy Boost",
+        "color": "#ffd34a",
+        "icon": "✦",
+        "duration_seconds": 10,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "glide",
+        "name": "Celestial Flight",
+        "color": "#bfa8ff",
+        "icon": "☁",
+        "duration_seconds": 5,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "spring",
+        "name": "Jump Plum",
+        "color": "#8ff0a8",
+        "icon": "⇧",
+        "duration_seconds": 12,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "berry",
+        "name": "Boomberry",
+        "color": "#ff7f8f",
+        "icon": "✹",
+        "duration_seconds": 0,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "freeze",
+        "name": "Freeze Time",
+        "color": "#8fd8ff",
+        "icon": "❄",
+        "duration_seconds": 4,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "dash",
+        "name": "Magma Dash",
+        "color": "#ff7a4a",
+        "icon": "»",
+        "duration_seconds": 6,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "radio",
+        "name": "Radio Burst",
+        "color": "#c6ff4a",
+        "icon": "☢",
+        "duration_seconds": 5,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "collector",
+        "name": "Crystal Collector",
+        "color": "#c6a8ff",
+        "icon": "◈",
+        "duration_seconds": 10,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "rainbowDash",
+        "name": "Rainbow Dash",
+        "color": "#ff8fc2",
+        "icon": "🌈",
+        "duration_seconds": 7,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "crystalBooster",
+        "name": "Crystal Booster",
+        "color": "#8ff0ff",
+        "icon": "◈",
+        "duration_seconds": 9,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "giant",
+        "name": "Giant Growth",
+        "color": "#8ff0a8",
+        "icon": "⬆",
+        "duration_seconds": 8,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "doubleRewards",
+        "name": "Double Rewards",
+        "color": "#ffd34a",
+        "icon": "×2",
+        "duration_seconds": 12,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "tripleXp",
+        "name": "Triple XP",
+        "color": "#bfa8ff",
+        "icon": "×3",
+        "duration_seconds": 12,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "rocket",
+        "name": "Rocket Launch",
+        "color": "#ff7a4a",
+        "icon": "➤",
+        "duration_seconds": 6,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "warp",
+        "name": "Galaxy Warp",
+        "color": "#a89aff",
+        "icon": "✧",
+        "duration_seconds": 8,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "luckyStar",
+        "name": "Lucky Star",
+        "color": "#fff3a8",
+        "icon": "★",
+        "duration_seconds": 10,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "infiniteJump",
+        "name": "Infinite Jump",
+        "color": "#c6ffd6",
+        "icon": "⇈",
+        "duration_seconds": 9,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "invisible",
+        "name": "Ghost Bloom",
+        "color": "#d8c8ff",
+        "icon": "◌",
+        "duration_seconds": 8,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "megaCoin",
+        "name": "Mega Coin",
+        "color": "#ffd34a",
+        "icon": "★",
+        "duration_seconds": 10,
+        "source": "Puffle Rush2 src/hollow.js POWERUPS",
+        "status": "catalogued_not_yet_all_playable"
+      }
+    ],
+    "candy_rush_powerups": [
+      {
+        "id": "magnet",
+        "name": "CANDY MAGNET!",
+        "short_name": "MAGNET",
+        "duration_seconds": 9.5,
+        "accent": "0xFFFF3E8E",
+        "secondary": "0xFF5EE8FF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "shield",
+        "name": "BUBBLEGUM SHIELD!",
+        "short_name": "SHIELD",
+        "duration_seconds": 14,
+        "accent": "0xFFFF7AE0",
+        "secondary": "0xFF9DFBFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "double_score",
+        "name": "2X SUGAR FEVER!",
+        "short_name": "2X SUGAR",
+        "duration_seconds": 10,
+        "accent": "0xFFFFD84D",
+        "secondary": "0xFFFF8833",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "double_coins",
+        "name": "2X COINS!",
+        "short_name": "2X COINS",
+        "duration_seconds": 10,
+        "accent": "0xFFFFE94D",
+        "secondary": "0xFFFFB02E",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "super_jump",
+        "name": "GUMMY BOUNCE!",
+        "short_name": "BOUNCE+",
+        "duration_seconds": 10,
+        "accent": "0xFF6EF5A8",
+        "secondary": "0xFFFFF066",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "sugar_rush",
+        "name": "SUGAR RUSH!",
+        "short_name": "RUSH",
+        "duration_seconds": 6.5,
+        "accent": "0xFFFF4D9E",
+        "secondary": "0xFF6EFAFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "candy_rain",
+        "name": "CANDY RAIN!",
+        "short_name": "RAIN",
+        "duration_seconds": 7,
+        "accent": "0xFFB366FF",
+        "secondary": "0xFFFFD84D",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "peppermint_freeze",
+        "name": "MINT CHILL!",
+        "short_name": "CHILL",
+        "duration_seconds": 8,
+        "accent": "0xFF6BE8FF",
+        "secondary": "0xFFFFFFFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "jawbreaker",
+        "name": "JAWBREAKER CRUSH!",
+        "short_name": "CRUSH",
+        "duration_seconds": 7.5,
+        "accent": "0xFF3D7BFF",
+        "secondary": "0xFFE8F4FF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "caramel_glide",
+        "name": "CARAMEL GLIDE!",
+        "short_name": "GLIDE",
+        "duration_seconds": 8,
+        "accent": "0xFFFFB347",
+        "secondary": "0xFFFFF3C4",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "triple_sprinkle",
+        "name": "3X SPRINKLE FEVER!",
+        "short_name": "3X SPRINKLE",
+        "duration_seconds": 8,
+        "accent": "0xFFFF6FD8",
+        "secondary": "0xFFFFE066",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "cane_combo_lock",
+        "name": "CANE COMBO LOCK!",
+        "short_name": "COMBO LOCK",
+        "duration_seconds": 9,
+        "accent": "0xFFFF4D6D",
+        "secondary": "0xFFFFFFFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "turbo_taffy",
+        "name": "TAFFY TURBO!",
+        "short_name": "TURBO",
+        "duration_seconds": 6,
+        "accent": "0xFFFF9A3C",
+        "secondary": "0xFFFFF0A0",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "candy_comet",
+        "name": "CANDY COMET!",
+        "short_name": "COMET",
+        "duration_seconds": 5,
+        "accent": "0xFF7AF0FF",
+        "secondary": "0xFFFFFFFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "sugar_wings",
+        "name": "SUGAR WINGS!",
+        "short_name": "WINGS",
+        "duration_seconds": 4,
+        "accent": "0xFFB8F0FF",
+        "secondary": "0xFFFFD6F5",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "berry_bonus",
+        "name": "BERRY BONANZA!",
+        "short_name": "BERRY 3X",
+        "duration_seconds": 10,
+        "accent": "0xFFFF477E",
+        "secondary": "0xFFFFB0C8",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "star_stomp",
+        "name": "STAR STOMP!",
+        "short_name": "STOMP",
+        "duration_seconds": 7,
+        "accent": "0xFF9B7BFF",
+        "secondary": "0xFFFFF2A6",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "marshmallow_float",
+        "name": "MARSHMALLOW FLOAT!",
+        "short_name": "FLOAT",
+        "duration_seconds": 9,
+        "accent": "0xFFFFDDF2",
+        "secondary": "0xFFFFFFFF",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      },
+      {
+        "id": "caramel_time",
+        "name": "CARAMEL SLOWDOWN!",
+        "short_name": "SLOW-MO",
+        "duration_seconds": 7.5,
+        "accent": "0xFFB97842",
+        "secondary": "0xFFFFD49A",
+        "source": "Candy Rush mobile app CandyRushEngine.kt PowerUpKind",
+        "status": "catalogued_not_yet_all_playable"
+      }
+    ]
+  },
+  "source_audit": {
+    "spritehollow": {
+      "repository": "solo23cute/SpriteHollow",
+      "file": "src/sprite-abilities.js",
+      "verified_ability_count": 164,
+      "note": "These are companion species abilities/passives and care/economy perks, not all runner pickups. Kept distinct from active bear power-ups."
+    },
+    "puffle_rush": {
+      "repository": "solo23cute/Puffle-Rush2",
+      "file": "src/hollow.js",
+      "verified_powerup_count": 21,
+      "note": "Exact POWERUPS constant copied into structured metadata. Trail and board cosmetics are not classified as active powers."
+    },
+    "candy_rush": {
+      "repository": "solo23cute/Candy-Rush-mobile-game-",
+      "file": "app/src/main/java/com/example/engine/CandyRushEngine.kt",
+      "verified_powerup_count": 19,
+      "note": "Exact PowerUpKind enum copied with original durations and UI labels. Source contains 19 active power-up kinds."
+    }
+  }
 }
