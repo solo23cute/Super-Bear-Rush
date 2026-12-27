@@ -1990,6 +1990,27 @@ func _run_smoke() -> void:
 	await _smoke_power("honey", Vector3(-3.4, 0.05, -62), "honey")
 	await _smoke_power("ember", Vector3(3.6, 0.05, -66.5), "fire")
 	await _smoke_power("candy", Vector3(-3.4, 3.65, -88), "crystal")
+	# Imported source-game power IDs must all resolve to a non-empty bear power.
+	var imported_ids := [
+		"candy_magnet", "candy_shield", "candy_double_score", "candy_double_coins",
+		"candy_super_jump", "candy_sugar_rush", "candy_candy_rain", "candy_peppermint_freeze",
+		"candy_jawbreaker", "candy_caramel_glide", "candy_triple_sprinkle", "candy_cane_combo_lock",
+		"candy_turbo_taffy", "candy_candy_comet", "candy_sugar_wings", "candy_berry_bonus",
+		"candy_star_stomp", "candy_marshmallow_float", "candy_caramel_time",
+		"puffle_magnet", "puffle_shield", "puffle_boost", "puffle_glide", "puffle_spring",
+		"puffle_berry", "puffle_freeze", "puffle_dash", "puffle_radio", "puffle_collector",
+		"puffle_rainbowDash", "puffle_crystalBooster", "puffle_giant", "puffle_doubleRewards",
+		"puffle_tripleXp", "puffle_rocket", "puffle_warp", "puffle_luckyStar",
+		"puffle_infiniteJump", "puffle_invisible", "puffle_megaCoin"
+	]
+	var imported_power_mapping_ok := true
+	for imported_id in imported_ids:
+		_on_power_collected(imported_id)
+		if String(player.get("power")) == "" or String(player.call("power_display")) == "":
+			imported_power_mapping_ok = false
+	print("SMOKE imported_power_mapping=", imported_power_mapping_ok,
+		" source_power_ids=", imported_ids.size(),
+		" course_power_pickups=", get_tree().get_nodes_in_group("power_item").size())
 	player.call("clear_power")
 	# castle check: stand outside, then inside, then back out
 	player.global_position = Vector3(4.0, 0.25, -64)
