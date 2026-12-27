@@ -5,7 +5,7 @@ class_name PuffleModelFactory
 ## at runtime so 9,000 species do not require 9,000 model files.
 
 const REGISTRY_PATH := "res://assets/puffle_model_registry.json"
-const MODEL_ROOT := "res://assets/companions/candy_rush/"
+const MODEL_ROOT := "res://assets/puffles/models/"
 var _registry: Dictionary = {}
 var _family_assignments: Array = []
 var _model_cache: Dictionary = {}
@@ -41,28 +41,32 @@ func _load_glb(model_id: String) -> Node3D:
 	if _model_cache.has(model_id):
 		var cached: PackedScene = _model_cache[model_id]
 		return cached.instantiate() as Node3D if cached != null else null
-	var path := MODEL_ROOT + model_id + ".glb.b64"
-	if not FileAccess.file_exists(path):
-		_model_cache[model_id] = null
-		return null
-	var file := FileAccess.open(path, FileAccess.READ)
-	if file == null:
-		return null
-	var raw := Marshalls.base64_to_raw(file.get_as_text().strip_edges())
-	if raw.is_empty():
-		return null
-	var document := GLTFDocument.new()
-	var state := GLTFState.new()
-	if document.append_from_buffer(raw, "", state) != OK:
-		push_warning("Could not import Puffle model archetype: " + model_id)
-		return null
-	var scene := document.generate_scene(state) as Node3D
-	if scene == null:
-		return null
-	var packed := PackedScene.new()
-	if packed.pack(scene) == OK:
-		_model_cache[model_id] = packed
-	return scene
+	# GLBs are imported directly from the Candy Rush / Puffle Rush source
+	# repositories and loaded as PackedScenes by Godot's resource importer.
+	var path := MODEL_ROOT + model_id + ".glb"
+	if ResourceLoader.exists(path):
+		var packed := load(path) as PackedScene
+		if packed != null:
+			_model_cache[model_id] = packed
+			return packed.instantiate() as Node3D
+	# Backward-compatible fallback for older base64 model bundles.
+	var legacy_path := "res://assets/companions/candy_rush/" + model_id + ".glb.b64"
+	if FileAccess.file_exists(legacy_path):
+		var file := FileAccess.open(legacy_path, FileAccess.READ)
+		if file != null:
+			var raw := Marshalls.base64_to_raw(file.get_as_text().strip_edges())
+			if not raw.is_empty():
+				var document := GLTFDocument.new()
+				var state := GLTFState.new()
+				if document.append_from_buffer(raw, "", state) == OK:
+					var scene := document.generate_scene(state) as Node3D
+					if scene != null:
+						var packed_legacy := PackedScene.new()
+						if packed_legacy.pack(scene) == OK:
+							_model_cache[model_id] = packed_legacy
+						return scene
+	_model_cache[model_id] = null
+	return null
 
 func _apply_species_palette(root: Node, body: Color, accent: Color, rarity: String) -> void:
 	var glow := rarity in ["mythic", "ancient", "divine", "cosmic", "celestial"]
