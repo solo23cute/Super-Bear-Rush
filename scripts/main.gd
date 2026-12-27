@@ -13,6 +13,7 @@ var player: CharacterBody3D
 var course: Node3D
 var camera: Camera3D
 var _climate_director: Node
+var _active_biome_key := "normal"
 var coins := 0
 var star_coins := 0
 var eggs_collected := 0
@@ -304,8 +305,29 @@ func _update_seen() -> void:
 
 ## Called by future planet/region portals when the player enters a new habitat.
 func set_overworld_biome(biome_key: String) -> void:
+	if biome_key == _active_biome_key:
+		return
+	_active_biome_key = biome_key
 	if _climate_director != null and is_instance_valid(_climate_director):
 		_climate_director.call("set_biome", biome_key)
+
+## The current proof overworld has several distinct physical habitats.
+## These transitions are deliberately data-driven by the climate director;
+## future planet scenes can call set_overworld_biome() from their own regions.
+func _sync_course_habitat() -> void:
+	if course == null or player == null:
+		return
+	var pos := player.global_position
+	var key := "normal"
+	if course.has_method("is_inside_cave") and bool(course.call("is_inside_cave", pos)):
+		key = "ghost"
+	elif course.has_method("swim_surface_at") and float(course.call("swim_surface_at", pos)) > -900.0:
+		key = "water"
+	elif course.has_method("is_inside_castle") and bool(course.call("is_inside_castle", pos)):
+		key = "fighting"
+	elif pos.x < -18.0 and pos.z < -52.0 and pos.z > -76.0:
+		key = "rock"
+	set_overworld_biome(key)
 
 ## Habitat encounter API used by overworld region triggers and portal worlds.
 func roll_habitat_encounter(biome_key: String) -> Dictionary:
@@ -1945,6 +1967,7 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("worldmap"):
 		_toggle_worlds()
 	_update_seen()
+	_sync_course_habitat()
 	var now := Time.get_ticks_msec() / 1000.0
 	if _msg_label.visible and now > _msg_until:
 		_msg_label.visible = false
