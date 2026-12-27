@@ -130,6 +130,14 @@ panels, warm wood/gold edging and scarf-red accents. Use the on-screen
 Beardex/collection, world map and restart. The scene tree pauses during the
 menu, while the pause controls remain interactive.
 
+The same pause menu includes **Game Settings** with a working master-volume
+slider, plus the **Puffle Egg Hatchery**. Three mystery eggs are currently
+hidden in a house, the Bear Den Keep and the hill cave. Finding an egg adds it
+to the saved inventory; hatching uses a weighted companion pool, adds the new
+individual to the Beardex/companion collection, and awards XP. Duplicate
+species can still hatch as a new individual, supporting the existing bond and
+mastery system.
+
 The pause menu also opens two first-pass arcade activities: **Bear Den Plinko**
 (drop a paw-coin through the peg board for a coin payout and XP) and **Daily
 Lucky Drop** (choose one of three capsules once per calendar day). XP is
