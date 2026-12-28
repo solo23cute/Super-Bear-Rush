@@ -74,7 +74,7 @@ jobs:
           retention-days: 14
 
   windows-playtest:
-    name: Build Super Bear Rush Windows playtest
+    name: Validate Super Bear Rush Windows export
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
@@ -86,7 +86,18 @@ jobs:
       - name: Import project resources
         shell: pwsh
         run: godot --headless --editor --path . --quit
-      - name: Export Windows executable
+      - name: Validate Windows executable export
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path builds/windows | Out-Null
+          godot --headless --path . --export-release "Windows Desktop" builds/windows/Super-Bear-Rush.exe
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $exportPath = Join-Path $PWD "builds/windows/Super-Bear-Rush.exe"
+          if (-not (Test-Path -LiteralPath $exportPath -PathType Leaf)) { throw "Windows export did not produce an executable file" }
+          $exportItem = Get-Item -LiteralPath $exportPath
+          if ($exportItem.Length -lt 100000) { throw "Windows executable is unexpectedly small ($($exportItem.Length) bytes)" }
+          Write-Output ("Windows export validated: " + $exportItem.Length + " bytes.")
+
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Force -Path builds/windows | Out-Null
