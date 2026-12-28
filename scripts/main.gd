@@ -2557,8 +2557,8 @@ func _run_smoke() -> void:
 			player.velocity.z = to_ring.normalized().z * 5.0
 	print("SMOKE portal_locked_before_boss=", String(course.call("portal_state")) == "locked" and _travels == trav_before,
 		" state=", course.call("portal_state"))
-	# the boss fight: first let the BUDDY's skill land a hit from a
-	# safe distance, then roll in and finish it with the bear
+	# the boss encounter is bear-only. Legacy buddy damage is disabled;
+	# the player must defeat the boss through their own roll/pounce actions.
 	player.global_position = Vector3(0, 3.8, -85.9)
 	player.velocity = Vector3.ZERO
 	for i in range(20):
@@ -2567,9 +2567,8 @@ func _run_smoke() -> void:
 	var bear_hit := false
 	var buddy_hit := false
 	var fight_frames := 0
-	# phase 0: hold position near the boss (re-staged if a
-	# shockwave knocks the bear off the plaza) until the buddy's
-	# skill lands a hit of its own
+	# Legacy companion phase intentionally disabled: no Puffle
+	# follower or companion damage is permitted in single-player combat.
 	while false and fight_frames < 3600 and not buddy_hit and bool(course.call("boss_alive")):
 		fight_frames += 1
 		await get_tree().physics_frame
@@ -2993,10 +2992,13 @@ func _run_capture() -> void:
 	await _stage(Vector3(1.25, 2.85, -42.6), PI)
 	await _take(Vector3(0.6, 3.7, -39.4), Vector3(0, 2.95, -44.3), out + "/3d-proof-companion-tunnel.png")
 	# 29: the Glitch Nest is staged as a Puffle keepsake collection area.
+	var capture_companion_start := _companions.size()
 	_on_companion_extracted("comp_dripple_classic", "tube")
 	_on_companion_extracted("comp_dripple_classic", "tube")
-	set_buddy("comp_dripple_classic")
-	_grant_buddy_bond(BOND_MAX)
+	var capture_raised_index := capture_companion_start
+	var capture_stats := Label.new()
+	for i in range(BOND_MAX):
+		_care_for_companion(capture_raised_index, "play", capture_stats)
 	await _stage((course.call("nest_position") as Vector3) + Vector3(0, 0.25, 1.1), 2.4)
 	play_static_duet()
 	await get_tree().create_timer(0.5).timeout
