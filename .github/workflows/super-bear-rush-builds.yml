@@ -98,31 +98,3 @@ jobs:
           if ($exportItem.Length -lt 100000) { throw "Windows executable is unexpectedly small ($($exportItem.Length) bytes)" }
           Write-Output ("Windows export validated: " + $exportItem.Length + " bytes.")
 
-        shell: pwsh
-        run: |
-          New-Item -ItemType Directory -Force -Path builds/windows | Out-Null
-          godot --headless --path . --export-release "Windows Desktop" builds/windows/Super-Bear-Rush.exe
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          $exportPath = Join-Path $PWD "builds/windows/Super-Bear-Rush.exe"
-          if (-not (Test-Path -LiteralPath $exportPath -PathType Leaf)) {
-            Get-ChildItem -Path builds -Recurse -Force | Select-Object FullName,Length | Format-Table | Out-String | Write-Host
-            throw "Windows export did not produce a regular executable file at $exportPath"
-          }
-          $exportItem = Get-Item -LiteralPath $exportPath
-          if ($exportItem.Length -lt 100000) { throw "Windows executable is unexpectedly small ($($exportItem.Length) bytes)" }
-          $artifactDir = Join-Path $env:GITHUB_WORKSPACE "ci-artifacts"
-          New-Item -ItemType Directory -Force -Path $artifactDir | Out-Null
-          $payloadPath = Join-Path $artifactDir "Super-Bear-Rush-Windows-playtest.payload"
-          Copy-Item -LiteralPath $exportPath -Destination $payloadPath -Force
-          Set-Content -LiteralPath (Join-Path $artifactDir "README.txt") -Encoding ascii -Value "Windows playtest executable. Rename Super-Bear-Rush-Windows-playtest.payload to Super-Bear-Rush.exe before running."
-          if (-not (Test-Path -LiteralPath $payloadPath -PathType Leaf)) { throw "Playtest executable copy missing" }
-          $artifactFiles = Get-ChildItem -LiteralPath $artifactDir -Force
-          foreach ($file in $artifactFiles) { Write-Output ("ARTIFACT_FILE=" + $file.FullName + ";BYTES=" + $file.Length) }
-          if ($artifactFiles.Count -lt 2) { throw "Expected executable payload and README in artifact directory" }
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Super-Bear-Rush-Windows-playtest
-          path: ${{ github.workspace }}/ci-artifacts/*
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 14
