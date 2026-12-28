@@ -72,10 +72,8 @@ var _dex_base_entries := 0
 var _dex_base_families := 0
 ## Extraction / raising / mastering state. Individuals matter: the
 ## Glitch needs TWO of the same type+finish — one young, one raised.
-## BOND (the minimal honest raising track): a fresh extraction is
-## young (bond 0); adventuring with the companion as your battle
-## buddy raises it — coins gathered with it alongside, and finishing
-## the course with it, feed the same bond the hooks below grant.
+## Bond grows through PLAY in the Bear Den only; Puffles never follow
+## the bear or participate in level combat.
 const BOND_MAX := 5
 const BOND_YOUNG := 1
 var _companions: Array = [] ## {dex, bond, mastered}
@@ -719,7 +717,7 @@ func _show_start_screen() -> void:
 	controls_stack.add_theme_constant_override("separation", 12)
 	controls_card.add_child(controls_stack)
 	var controls_text := Label.new()
-	controls_text.text = "MOVE  —  WASD / ARROW KEYS\\nJUMP  —  SPACE\\nTUCK & ROLL  —  SHIFT / K\\nSPECIAL ACTIONS  —  FOLLOW THE ON-SCREEN PROMPTS"
+	controls_text.text = "MOVE  —  WASD / ARROW KEYS\\nJUMP  —  SPACE\\nTUCK & ROLL  —  SHIFT / K\\nINTERACT  —  G NEAR THE GLITCH NEST"
 	controls_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	controls_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	controls_text.add_theme_font_size_override("font_size", 18)
@@ -1151,7 +1149,7 @@ func _open_den_care() -> void:
 			body.add_child(name)
 			var stats := Label.new()
 			stats.name = "CareStats"
-			stats.text = _companion_care_summary(care_data)
+			stats.text = _companion_care_summary(care_data, int(individual.get("bond", 0)))
 			stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			stats.add_theme_font_size_override("font_size", 14)
 			body.add_child(stats)
@@ -1188,13 +1186,13 @@ func _open_den_care() -> void:
 	close.pressed.connect(_close_minigame)
 	stack.add_child(close)
 
-func _companion_care_summary(care_data: Dictionary) -> String:
+func _companion_care_summary(care_data: Dictionary, bond: int) -> String:
 	var growth := int(care_data.get("growth", 0))
 	var stage := "BABY" if growth < 25 else ("YOUNG" if growth < 60 else ("ADULT" if growth < 90 else "ELDER"))
 	var health := "SICK — needs care" if bool(care_data.get("sick", false)) else "HEALTHY"
-	return "%s  ·  %s\nHunger %d%%   Energy %d%%   Clean %d%%   Mood %d%%   Growth %d%%" % [
+	return "%s  ·  %s\nHunger %d%%   Energy %d%%   Clean %d%%   Mood %d%%   Growth %d%%   Bond %d/%d" % [
 		health, stage, int(care_data.get("hunger", 75)), int(care_data.get("energy", 75)),
-		int(care_data.get("cleanliness", 75)), int(care_data.get("mood", 70)), growth]
+		int(care_data.get("cleanliness", 75)), int(care_data.get("mood", 70)), growth, bond, BOND_MAX]
 
 func _care_for_companion(index: int, action: String, stats: Label) -> void:
 	if index < 0 or index >= _companions.size():
@@ -1213,6 +1211,7 @@ func _care_for_companion(index: int, action: String, stats: Label) -> void:
 			care_data["energy"] = maxi(0, int(care_data.get("energy", 75)) - 12)
 			care_data["mood"] = mini(100, int(care_data.get("mood", 70)) + 20)
 			care_data["growth"] = mini(100, int(care_data.get("growth", 0)) + 3)
+			individual["bond"] = mini(BOND_MAX, int(individual.get("bond", 0)) + 1)
 		"clean":
 			care_data["cleanliness"] = 100
 			care_data["mood"] = mini(100, int(care_data.get("mood", 70)) + 5)
@@ -1222,7 +1221,8 @@ func _care_for_companion(index: int, action: String, stats: Label) -> void:
 			care_data["cleanliness"] = mini(100, int(care_data.get("cleanliness", 75)) + 10)
 	if int(care_data.get("hunger", 75)) <= 5 or int(care_data.get("cleanliness", 75)) <= 5:
 		care_data["sick"] = true
-	stats.text = _companion_care_summary(care_data)
+	_companions[index] = individual
+	stats.text = _companion_care_summary(care_data, int(individual.get("bond", 0)))
 	_save_profile()
 
 
@@ -1528,11 +1528,10 @@ func _on_companion_extracted(dex_id: String, spot: String) -> void:
 func _on_companion_spooked(dex_id: String, spot: String) -> void:
 	_show_msg("IT DOVE BACK INTO HIDING... (that spot is lost for this attempt)")
 
-## Raise the active companion buddy's bond: the most-raised
-## not-yet-mastered individual of the buddy's type+finish grows —
-## that is the companion you are raising toward the duet.
+## Legacy in-level bond hook. Den keepsakes gain bond only when
+## the player chooses PLAY in the Bear Den care menu.
 func _grant_buddy_bond(_points: int) -> void:
-	# Collection keepsakes do not gain in-level follower bonds.
+	# Compatibility no-op: companion bond grows only through Den care.
 	return
 ## THE PUFFLE GLITCH (§4): at the Glitch Nest, with a young + a
 ## fully-raised companion of the same type+finish, play the Static
@@ -1562,9 +1561,7 @@ func play_static_duet() -> bool:
 			raised["mastered"] = true
 			_mastered_ids[dex_id] = true
 			course.call("duet_fx")
-			_show_msg("STATIC DUET! BOTH %s ARE MASTERED!" % String(dex_entry(dex_id).get("name", "COMPANIONS")).to_upper())
-			if buddy_type == dex_id:
-				set_buddy(dex_id) # refresh: crown of light + Sparkle
+			_show_msg("STATIC DUET! BOTH %s ARE MASTERED IN THE DEN!" % String(dex_entry(dex_id).get("name", "COMPANIONS")).to_upper())
 			if _dex_panel != null and _dex_panel.visible:
 				_refresh_dex()
 			return true
@@ -2003,6 +2000,8 @@ func _process(delta: float) -> void:
 		_toggle_dex()
 	if Input.is_action_just_pressed("worldmap"):
 		_toggle_worlds()
+	if Input.is_action_just_pressed("interact") and course != null and player.global_position.distance_to(course.call("nest_position")) <= 3.6:
+		play_static_duet()
 	_update_seen()
 	_sync_course_habitat()
 	var now := Time.get_ticks_msec() / 1000.0
@@ -2506,8 +2505,35 @@ func _run_smoke() -> void:
 	set_buddy("comp_dripple_classic")
 	for i in range(10):
 		await get_tree().physics_frame
-	print("SMOKE puffle_keepsake_no_follower=", String(course.call("buddy_type")) == "" and not bool(course.call("buddy_mastered")),
-		" buddy=", course.call("buddy_type"))
+	var no_follower := String(course.call("buddy_type")) == "" and not bool(course.call("buddy_mastered"))
+	print("SMOKE puffle_keepsake_no_follower=", no_follower, " buddy=", course.call("buddy_type"))
+	# Den play raises one individual; the second remains young. The pair
+	# can master at the secret Glitch Nest without any in-level follower.
+	var raised_index := -1
+	for i in range(_companions.size()):
+		if String(_companions[i].get("dex", "")) == "comp_dripple_classic":
+			raised_index = i
+			break
+	var den_stats := Label.new()
+	if raised_index >= 0 and companion_individuals("comp_dripple_classic").size() >= 2:
+		for i in range(BOND_MAX):
+			_care_for_companion(raised_index, "play", den_stats)
+	player.global_position = (course.call("nest_position") as Vector3) + Vector3(0, 0.25, 1.1)
+	player.velocity = Vector3.ZERO
+	for i in range(10):
+		await get_tree().physics_frame
+	var duet_ok := play_static_duet()
+	var mastered_pair := true
+	var dripple_individuals := companion_individuals("comp_dripple_classic")
+	for individual in dripple_individuals:
+		if not bool(individual.get("mastered", false)):
+			mastered_pair = false
+	var den_mastery_ok := duet_ok and mastered_pair and no_follower
+	print("SMOKE den_care_mastery_no_follower=", den_mastery_ok,
+		" individuals=", dripple_individuals.size(), " buddy=", course.call("buddy_type"))
+	assert(den_mastery_ok, "Den care must master a matching pair without spawning a follower")
+	player.global_position = Vector3(0, 0.3, 3.2)
+	player.velocity = Vector3.ZERO
 	# bonus accounting: total includes the 4 companion spots; the
 	# flag (checked below) never asks for any of them
 	print("SMOKE companion_bonus_total=", _puffle_total == 7, " total=", _puffle_total)
@@ -2528,7 +2554,7 @@ func _run_smoke() -> void:
 	print("SMOKE beardex_worlds=", _world_names.has(dom_air) and dom_air != "" and dex_habitat_line("sp_air").contains(dom_air),
 		" sp_air_domain=", dom_air, " course_world=", _course_world)
 	# catch the Fire Sprite Puffle too (it only bolts from a RUNNING
-	# bear — a still bear's orb lands) and make it the battle buddy
+	# bear — a still bear's orb lands), then verify it remains a keepsake
 	var fire_ok := await _smoke_catch("sp_fire")
 	set_buddy("sp_fire")
 	print("SMOKE puffle_collection_no_follower=", fire_ok and String(course.call("buddy_type")) == "")
@@ -2547,8 +2573,8 @@ func _run_smoke() -> void:
 			player.velocity.z = to_ring.normalized().z * 5.0
 	print("SMOKE portal_locked_before_boss=", String(course.call("portal_state")) == "locked" and _travels == trav_before,
 		" state=", course.call("portal_state"))
-	# the boss fight: first let the BUDDY's skill land a hit from a
-	# safe distance, then roll in and finish it with the bear
+	# the boss encounter is bear-only. Legacy buddy damage is disabled;
+	# the player must defeat the boss through their own roll/pounce actions.
 	player.global_position = Vector3(0, 3.8, -85.9)
 	player.velocity = Vector3.ZERO
 	for i in range(20):
@@ -2557,9 +2583,8 @@ func _run_smoke() -> void:
 	var bear_hit := false
 	var buddy_hit := false
 	var fight_frames := 0
-	# phase 0: hold position near the boss (re-staged if a
-	# shockwave knocks the bear off the plaza) until the buddy's
-	# skill lands a hit of its own
+	# Legacy companion phase intentionally disabled: no Puffle
+	# follower or companion damage is permitted in single-player combat.
 	while false and fight_frames < 3600 and not buddy_hit and bool(course.call("boss_alive")):
 		fight_frames += 1
 		await get_tree().physics_frame
@@ -2983,10 +3008,13 @@ func _run_capture() -> void:
 	await _stage(Vector3(1.25, 2.85, -42.6), PI)
 	await _take(Vector3(0.6, 3.7, -39.4), Vector3(0, 2.95, -44.3), out + "/3d-proof-companion-tunnel.png")
 	# 29: the Glitch Nest is staged as a Puffle keepsake collection area.
+	var capture_companion_start := _companions.size()
 	_on_companion_extracted("comp_dripple_classic", "tube")
 	_on_companion_extracted("comp_dripple_classic", "tube")
-	set_buddy("comp_dripple_classic")
-	_grant_buddy_bond(BOND_MAX)
+	var capture_raised_index := capture_companion_start
+	var capture_stats := Label.new()
+	for i in range(BOND_MAX):
+		_care_for_companion(capture_raised_index, "play", capture_stats)
 	await _stage((course.call("nest_position") as Vector3) + Vector3(0, 0.25, 1.1), 2.4)
 	play_static_duet()
 	await get_tree().create_timer(0.5).timeout

@@ -948,16 +948,19 @@ copy (`~/workspace/sbr-sprite-puffles/`) adds, per DESIGN.md §2–§6:
   were fabricated.
 - **Companion Puffles are Den keepsakes only.** The approved 3D
   Puffle models and collection records can be displayed, cared for
-  and collected in the Bear Den. They do not spawn as level
-  followers, battle buddies or autonomous combat helpers. Do not
-  restore the old companion extraction/bond-as-battle-buddy loop.
-  Level Puffles remain pickups/hidden bonus finds whose rewards are
-  granted to the bear; collecting one can unlock its Den keepsake.
-- Any Puffle growth, finish or mastery progression must be a Den
-  collection/care feature and must never require adventuring with a
-  follower. The boss and all combat remain bear-only. Smoke tests
-  must assert that no Puffle follower or buddy is spawned and that
-  boss damage is credited to the bear alone.
+  and collected in the Bear Den. Wild companions may still be gently
+  extracted from hidden spots and added to the collection; extraction
+  is a one-time discovery action, not a follower system. They never
+  spawn as level followers, battle buddies or autonomous combat
+  helpers. Level Puffles remain pickups/hidden bonus finds whose
+  rewards are granted to the bear; collecting one can unlock its Den
+  keepsake.
+- Puffle bond/mastery progression happens through Den care (PLAY),
+  never by adventuring with a follower. A young + raised matching pair
+  may be mastered at the secret Glitch Nest by interacting as the bear
+  alone. The boss and all combat remain bear-only. Smoke tests must
+  assert that no Puffle follower or buddy is spawned and that Den
+  mastery succeeds without creating one.
 
 ## Repository storage note (.b64 files — Solo's choice, 2026-12-26)
 
