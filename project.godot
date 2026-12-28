@@ -8,8 +8,8 @@ config_version=5
 
 [application]
 
-config/name="Super Bear Rush 3D (Proof)"
-config/description="Proof-of-concept for Super Bear Rush (Solo's name for the 3D game): 3D bear character and one longer 3D course slice with a secret area and an enterable castle, for Solo's verdict. The 2D game (Super Bear Run) is untouched."
+config/name="Super Bear Rush"
+config/description="Super Bear Rush 3D proof build: original bear platforming course, exploration, secrets, power-ups and Bear Den Keep."
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
