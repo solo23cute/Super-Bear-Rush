@@ -7,12 +7,18 @@ extends Node3D
 
 const PlayerScript := preload("res://scripts/player.gd")
 const CourseScript := preload("res://scripts/course.gd")
+const ClimateScript := preload("res://scripts/world_climate.gd")
+const PuffleModelFactoryScript := preload("res://scripts/puffle_model_factory.gd")
+const ArmyverseCosmosScript := preload("res://scripts/armyverse_cosmos.gd")
 
 var player: CharacterBody3D
 var course: Node3D
 var camera: Camera3D
+var _climate_director: Node
+var _active_biome_key := "normal"
 var coins := 0
 var star_coins := 0
+var eggs_collected := 0
 var puffles_found := 0
 var cleared := false
 
@@ -25,6 +31,11 @@ var _clear_label: Label
 # ROUND 9 HUD + Beardex state
 var _hearts_label: Label
 var _caught_label: Label
+var _xp_label: Label
+var _egg_label: Label
+var experience_points := 0
+var player_level := 1
+const PROFILE_SAVE_PATH := "user://super_bear_rush_profile.json"
 var _msg_label: Label
 var _msg_until := 0.0
 var _boss_holder: Control
@@ -32,6 +43,7 @@ var _boss_fg: ColorRect
 var _arrival_panel: PanelContainer
 var _arrival_until := 0.0
 var _travels := 0
+var _cosmos_world_id := 1
 var caught_count := 0
 var buddy_type := ""
 var _seen_ids := {}
@@ -60,10 +72,8 @@ var _dex_base_entries := 0
 var _dex_base_families := 0
 ## Extraction / raising / mastering state. Individuals matter: the
 ## Glitch needs TWO of the same type+finish — one young, one raised.
-## BOND (the minimal honest raising track): a fresh extraction is
-## young (bond 0); adventuring with the companion as your battle
-## buddy raises it — coins gathered with it alongside, and finishing
-## the course with it, feed the same bond the hooks below grant.
+## Bond grows through PLAY in the Bear Den only; Puffles never follow
+## the bear or participate in level combat.
 const BOND_MAX := 5
 const BOND_YOUNG := 1
 var _companions: Array = [] ## {dex, bond, mastered}
@@ -99,6 +109,14 @@ var _respawn := Vector3(0, 0.2, 3.2)
 var _capture_mode := false
 var _smoke_mode := false
 var _out_dir := ""
+var _hud_layer: CanvasLayer
+var _start_layer: CanvasLayer
+var _loading_layer: CanvasLayer
+var _menu_active := false
+var _paused := false
+var _pause_layer: CanvasLayer
+var _minigame_layer: CanvasLayer
+var _daily_lucky_day := ""
 
 # checkpoint z thresholds -> respawn point (checked in order)
 var _checkpoints := [
@@ -109,6 +127,8 @@ var _checkpoints := [
 ]
 
 func _ready() -> void:
+	# The main controller remains active to receive Resume while the scene tree is paused.
+	process_mode = Node.PROCESS_MODE_ALWAYS
 	for a in OS.get_cmdline_user_args():
 		if a == "--capture":
 			_capture_mode = true
@@ -117,9 +137,20 @@ func _ready() -> void:
 		elif a.begins_with("--out="):
 			_out_dir = a.trim_prefix("--out=")
 	_build_environment()
+	_climate_director = ClimateScript.new()
+	_climate_director.name = "ArmyverseClimateDirector"
+	add_child(_climate_director)
+	_climate_director.call("set_biome", "normal")
 	_load_beardex()
+	_load_profile()
+	for cosmos_id in _caught_ids.keys() + _seen_ids.keys():
+		var cosmos_key := String(cosmos_id)
+		if cosmos_key.begins_with("spritehollow_"):
+			_register_cosmos_bloodline(int(cosmos_key.trim_prefix("spritehollow_")))
 	course = CourseScript.new()
+	course.call("set_cosmos_world_id", _cosmos_world_id)
 	add_child(course)
+	course.process_mode = Node.PROCESS_MODE_PAUSABLE
 	_puffle_total = int(course.call("puffle_total"))
 	course.connect("pickup_collected", _on_pickup)
 	course.connect("power_collected", _on_power_collected)
@@ -131,70 +162,34 @@ func _ready() -> void:
 	course.connect("boss_health_changed", _on_boss_health)
 	course.connect("boss_defeated", _on_boss_defeated)
 	course.connect("portal_traveled", _on_portal_traveled)
+	course.connect("dish_power_collected", _on_dish_power_collected)
 	player = PlayerScript.new()
 	player.add_to_group("player")
 	player.position = Vector3(0, 0.2, 3.2)
 	add_child(player)
+	player.process_mode = Node.PROCESS_MODE_PAUSABLE
 	player.connect("power_changed", _on_power_changed)
 	player.connect("health_changed", _on_health_changed)
 	player.connect("health_depleted", _on_health_depleted)
 	camera = Camera3D.new()
 	camera.fov = 55.0
 	add_child(camera)
+	camera.process_mode = Node.PROCESS_MODE_PAUSABLE
 	camera.current = true
-	_load_progress()
 	_build_hud()
-	_update_hud()
-	_caught_label.text = "CAUGHT  %d" % caught_count
-	_clear_label.visible = cleared
 	if _smoke_mode:
 		_run_smoke()
 	elif _capture_mode:
 		_run_capture()
 	else:
 		_snap_camera(1.0)
-
-## Persistent single-player progression. Smoke/capture runs are isolated
-## and never read or overwrite the player's real save.
-const SAVE_PATH := "user://super_bear_rush_save.cfg"
-
-func _load_progress() -> void:
-	if _smoke_mode or _capture_mode:
-		return
-	var cfg := ConfigFile.new()
-	if cfg.load(SAVE_PATH) != OK:
-		return
-	coins = int(cfg.get_value("progress", "coins", 0))
-	star_coins = int(cfg.get_value("progress", "star_coins", 0))
-	puffles_found = int(cfg.get_value("progress", "puffles_found", 0))
-	cleared = bool(cfg.get_value("progress", "cleared", false))
-	_travels = int(cfg.get_value("progress", "travels", 0))
-	var caught: Array = cfg.get_value("collection", "caught_ids", [])
-	var seen: Array = cfg.get_value("collection", "seen_ids", [])
-	for id in caught:
-		_caught_ids[String(id)] = true
-	for id in seen:
-		_seen_ids[String(id)] = true
-	caught_count = _caught_ids.size()
-	var spots: Array = cfg.get_value("collection", "extracted_spots", [])
-	for spot in spots:
-		_extracted_spots[String(spot)] = true
-
-func _save_progress() -> void:
-	if _smoke_mode or _capture_mode:
-		return
-	var cfg := ConfigFile.new()
-	cfg.set_value("progress", "coins", coins)
-	cfg.set_value("progress", "star_coins", star_coins)
-	cfg.set_value("progress", "puffles_found", puffles_found)
-	cfg.set_value("progress", "cleared", cleared)
-	cfg.set_value("progress", "travels", _travels)
-	cfg.set_value("collection", "caught_ids", _caught_ids.keys())
-	cfg.set_value("collection", "seen_ids", _seen_ids.keys())
-	cfg.set_value("collection", "extracted_spots", _extracted_spots.keys())
-	var err := cfg.save(SAVE_PATH)
-	if err != OK:
-		push_warning("Could not save Super Bear Rush progress (error %d)." % err)
+		if get_tree().root.has_meta("start_directly") and bool(get_tree().root.get_meta("start_directly")):
+			get_tree().root.remove_meta("start_directly")
+			_hud_layer.visible = true
+			player.set_physics_process(true)
+		else:
+			player.set_physics_process(false)
+			_show_start_screen()
 
 ## The Beardex data: EVERY SpriteHollow puffle family, carried
 ## over from Solo's own collections as ported into Puffle Rush
@@ -279,15 +274,12 @@ func dex_habitat_line(type_id: String) -> String:
 		return "Roams here — %s: %s" % [_course_world, String(ROAM_SPOTS[type_id])]
 	return "Domain: %s" % dex_domain_of(type_id)
 
-## Puffles are collectibles and Bear Den keepsakes, never level followers.
-## Kept as a compatibility entry point for old UI/save data; selecting one
-## cannot spawn a follower or grant an automatic combat skill.
 func set_buddy(_type_id: String) -> void:
+	## Puffles are collected and kept in the Den; they never follow or fight in levels.
 	buddy_type = ""
 	if course != null and is_instance_valid(course):
 		course.call("set_buddy", "")
-	_show_msg("PUFFLES ARE COLLECTIBLES — THEY WON'T FOLLOW YOU IN LEVELS")
-
+	_show_msg("PUFFLES ARE COLLECTION KEEPSAKES — NO LEVEL FOLLOWER")
 func _show_msg(text: String) -> void:
 	_msg_label.text = text
 	_msg_label.visible = true
@@ -302,10 +294,44 @@ func _update_seen() -> void:
 			continue
 		if (node as Node3D).global_position.distance_to(player.global_position) < 7.5:
 			_seen_ids[id] = true
-			_save_progress()
+			_grant_xp(10, "new Puffle discovered")
+			_save_profile()
 			_show_msg("BEARDEX: A NEW PUFFLE SEEN!")
 			if _dex_panel != null and _dex_panel.visible:
 				_refresh_dex()
+
+## Called by future planet/region portals when the player enters a new habitat.
+func set_overworld_biome(biome_key: String) -> void:
+	if biome_key == _active_biome_key:
+		return
+	_active_biome_key = biome_key
+	if _climate_director != null and is_instance_valid(_climate_director):
+		_climate_director.call("set_biome", biome_key)
+
+## The current proof overworld has several distinct physical habitats.
+## These transitions are deliberately data-driven by the climate director;
+## future planet scenes can call set_overworld_biome() from their own regions.
+func _sync_course_habitat() -> void:
+	if course == null or player == null:
+		return
+	var pos := player.global_position
+	var key := "normal"
+	if course.has_method("is_inside_cave") and bool(course.call("is_inside_cave", pos)):
+		key = "ghost"
+	elif course.has_method("swim_surface_at") and float(course.call("swim_surface_at", pos)) > -900.0:
+		key = "water"
+	elif course.has_method("is_inside_castle") and bool(course.call("is_inside_castle", pos)):
+		key = "fighting"
+	elif pos.x < -18.0 and pos.z < -52.0 and pos.z > -76.0:
+		key = "rock"
+	set_overworld_biome(key)
+
+## Habitat encounter API used by overworld region triggers and portal worlds.
+func roll_habitat_encounter(biome_key: String) -> Dictionary:
+	if _climate_director == null or not is_instance_valid(_climate_director):
+		return {}
+	_climate_director.call("set_biome", biome_key)
+	return _climate_director.call("roll_habitat_encounter")
 
 func _build_environment() -> void:
 	# ROUND 2 light & shadow pass (Solo: "too greeny, too lighty — no dark
@@ -385,6 +411,7 @@ func _build_environment() -> void:
 
 func _build_hud() -> void:
 	var layer := CanvasLayer.new()
+	_hud_layer = layer
 	add_child(layer)
 	var style := LabelSettings.new()
 	style.font_size = 34
@@ -454,6 +481,11 @@ func _build_hud() -> void:
 	_caught_label.label_settings = cts
 	_caught_label.position = Vector2(26, 200)
 	layer.add_child(_caught_label)
+	_egg_label = Label.new()
+	_egg_label.text = "EGGS  %d" % eggs_collected
+	_egg_label.label_settings = cts
+	_egg_label.position = Vector2(26, 246)
+	layer.add_child(_egg_label)
 	var world_label := Label.new()
 	world_label.text = "WORLD: %s" % _course_world.to_upper()
 	var ws := LabelSettings.new()
@@ -464,6 +496,21 @@ func _build_hud() -> void:
 	world_label.label_settings = ws
 	world_label.position = Vector2(830, 16)
 	layer.add_child(world_label)
+	_xp_label = Label.new()
+	_xp_label.text = "LEVEL %d  ·  XP %d/%d" % [player_level, experience_points, xp_to_next_level()]
+	_xp_label.add_theme_font_size_override("font_size", 23)
+	_xp_label.add_theme_color_override("font_color", Color(1.0, 0.88, 0.48))
+	_xp_label.add_theme_color_override("font_outline_color", Color(0.16, 0.08, 0.03))
+	_xp_label.add_theme_constant_override("outline_size", 7)
+	_xp_label.position = Vector2(830, 58)
+	layer.add_child(_xp_label)
+	var pause_button := _make_menu_button("Ⅱ  PAUSE")
+	pause_button.custom_minimum_size = Vector2(170, 52)
+	pause_button.add_theme_font_size_override("font_size", 20)
+	pause_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	pause_button.position = Vector2(-196, 18)
+	pause_button.pressed.connect(_pause_game)
+	layer.add_child(pause_button)
 	hint.text = "WASD / Arrows — move    Space — jump    Shift / K — tuck & roll    F — fireball    E — Honey Orb    B — Beardex    M — Worlds"
 	_msg_label = Label.new()
 	var ms := LabelSettings.new()
@@ -513,26 +560,922 @@ func _build_hud() -> void:
 	_clear_label.position = Vector2(400, 250)
 	_clear_label.visible = false
 	layer.add_child(_clear_label)
+	_update_hud()
+
+
+## Opening flow: a bright, candy-colour title treatment built from
+## Super Bear Rush's own world and bear. The title screen is an overlay
+## on the live 3D start plaza; the gameplay HUD stays hidden until Start.
+func _make_menu_button(label_text: String) -> Button:
+	var button := Button.new()
+	button.text = label_text
+	button.custom_minimum_size = Vector2(300, 62)
+	button.add_theme_font_size_override("font_size", 25)
+	button.add_theme_color_override("font_color", Color(0.20, 0.10, 0.04))
+	button.add_theme_color_override("font_hover_color", Color(0.12, 0.07, 0.03))
+	button.add_theme_color_override("font_pressed_color", Color(0.12, 0.07, 0.03))
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color(1.0, 0.78, 0.20)
+	normal.border_color = Color(0.48, 0.22, 0.06)
+	normal.set_border_width_all(3)
+	normal.set_corner_radius_all(22)
+	normal.shadow_color = Color(0.08, 0.04, 0.02, 0.55)
+	normal.shadow_size = 7
+	normal.content_margin_left = 18
+	normal.content_margin_right = 18
+	var hover := normal.duplicate() as StyleBoxFlat
+	hover.bg_color = Color(1.0, 0.88, 0.38)
+	var pressed := normal.duplicate() as StyleBoxFlat
+	pressed.bg_color = Color(0.94, 0.58, 0.13)
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("focus", hover)
+	return button
+
+func _show_start_screen() -> void:
+	_menu_active = true
+	_hud_layer.visible = false
+	_start_layer = CanvasLayer.new()
+	_start_layer.layer = 10
+	add_child(_start_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_start_layer.add_child(root)
+
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.035, 0.055, 0.10, 0.58)
+	root.add_child(shade)
+
+	# Soft glowing colour accents frame the logo without hiding the 3D
+	# meadow, mountains, or the bear standing in the start plaza.
+	var glow := ColorRect.new()
+	glow.position = Vector2(0, 0)
+	glow.size = Vector2(1280, 12)
+	glow.color = Color(1.0, 0.48, 0.18, 0.95)
+	root.add_child(glow)
+	var glow2 := ColorRect.new()
+	glow2.position = Vector2(0, 12)
+	glow2.size = Vector2(1280, 5)
+	glow2.color = Color(1.0, 0.83, 0.25, 0.9)
+	root.add_child(glow2)
+
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-365, -285)
+	panel.size = Vector2(730, 570)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.10, 0.15, 0.20, 0.92)
+	panel_style.border_color = Color(1.0, 0.72, 0.22, 0.98)
+	panel_style.set_border_width_all(5)
+	panel_style.set_corner_radius_all(34)
+	panel_style.shadow_color = Color(0.02, 0.02, 0.04, 0.65)
+	panel_style.shadow_size = 18
+	panel_style.content_margin_left = 38
+	panel_style.content_margin_right = 38
+	panel_style.content_margin_top = 28
+	panel_style.content_margin_bottom = 28
+	panel.add_theme_stylebox_override("panel", panel_style)
+	root.add_child(panel)
+
+	var stack := VBoxContainer.new()
+	stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.add_theme_constant_override("separation", 13)
+	panel.add_child(stack)
+
+	var eyebrow := Label.new()
+	eyebrow.text = "WELCOME TO THE BEAR DEN"
+	eyebrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	eyebrow.add_theme_font_size_override("font_size", 20)
+	eyebrow.add_theme_color_override("font_color", Color(0.74, 0.91, 1.0))
+	stack.add_child(eyebrow)
+
+	var title := Label.new()
+	title.text = "SUPER BEAR RUSH"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 58)
+	title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.24))
+	title.add_theme_color_override("font_shadow_color", Color(0.28, 0.08, 0.02, 0.95))
+	title.add_theme_constant_override("shadow_offset_x", 3)
+	title.add_theme_constant_override("shadow_offset_y", 5)
+	title.add_theme_constant_override("outline_size", 8)
+	title.add_theme_color_override("font_outline_color", Color(0.24, 0.10, 0.04))
+	stack.add_child(title)
+
+	var subtitle := Label.new()
+	subtitle.text = "EXPLORE • DISCOVER • ROLL INTO ADVENTURE"
+	subtitle.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	subtitle.add_theme_font_size_override("font_size", 18)
+	subtitle.add_theme_color_override("font_color", Color(1.0, 0.91, 0.77))
+	stack.add_child(subtitle)
+
+	var divider := ColorRect.new()
+	divider.custom_minimum_size = Vector2(520, 3)
+	divider.color = Color(1.0, 0.68, 0.20, 0.9)
+	stack.add_child(divider)
+
+	var start := _make_menu_button("START ADVENTURE")
+	start.custom_minimum_size = Vector2(330, 72)
+	start.pressed.connect(_start_adventure)
+	stack.add_child(start)
+
+	var controls := _make_menu_button("HOW TO PLAY")
+	controls.custom_minimum_size = Vector2(270, 54)
+	controls.add_theme_font_size_override("font_size", 21)
+	controls.pressed.connect(_show_controls_card)
+	stack.add_child(controls)
+
+	var quit := _make_menu_button("QUIT GAME")
+	quit.custom_minimum_size = Vector2(220, 48)
+	quit.add_theme_font_size_override("font_size", 19)
+	quit.pressed.connect(_show_quit_confirmation)
+	stack.add_child(quit)
+
+	var footer := Label.new()
+	footer.text = "A BIG WORLD. A LITTLE BEAR. A HUGE ADVENTURE."
+	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	footer.add_theme_font_size_override("font_size", 15)
+	footer.add_theme_color_override("font_color", Color(0.82, 0.87, 0.91))
+	stack.add_child(footer)
+
+	var controls_card := PanelContainer.new()
+	controls_card.name = "ControlsCard"
+	controls_card.set_anchors_preset(Control.PRESET_CENTER)
+	controls_card.position = Vector2(-245, 125)
+	controls_card.size = Vector2(490, 190)
+	controls_card.visible = false
+	var card_style := StyleBoxFlat.new()
+	card_style.bg_color = Color(0.07, 0.10, 0.15, 0.97)
+	card_style.border_color = Color(0.42, 0.78, 0.94)
+	card_style.set_border_width_all(3)
+	card_style.set_corner_radius_all(18)
+	card_style.set_content_margin_all(18)
+	controls_card.add_theme_stylebox_override("panel", card_style)
+	var controls_stack := VBoxContainer.new()
+	controls_stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	controls_stack.add_theme_constant_override("separation", 12)
+	controls_card.add_child(controls_stack)
+	var controls_text := Label.new()
+	controls_text.text = "MOVE  —  WASD / ARROW KEYS\\nJUMP  —  SPACE\\nTUCK & ROLL  —  SHIFT / K\\nINTERACT  —  G NEAR THE GLITCH NEST"
+	controls_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	controls_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	controls_text.add_theme_font_size_override("font_size", 18)
+	controls_text.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))
+	controls_stack.add_child(controls_text)
+	var close_controls := _make_menu_button("BACK")
+	close_controls.custom_minimum_size = Vector2(150, 42)
+	close_controls.add_theme_font_size_override("font_size", 17)
+	close_controls.pressed.connect(func(): controls_card.visible = false)
+	controls_stack.add_child(close_controls)
+	root.add_child(controls_card)
+
+func _show_controls_card() -> void:
+	if _start_layer == null:
+		return
+	var card := _start_layer.find_child("ControlsCard", true, false) as Control
+	if card != null:
+		card.visible = true
+
+func _start_adventure() -> void:
+	if not _menu_active:
+		return
+	_menu_active = false
+	_start_layer.visible = false
+	_loading_layer = CanvasLayer.new()
+	_loading_layer.layer = 20
+	add_child(_loading_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_loading_layer.add_child(root)
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.035, 0.055, 0.10, 0.88)
+	root.add_child(shade)
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-280, -115)
+	panel.size = Vector2(560, 230)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.10, 0.15, 0.20, 0.98)
+	style.border_color = Color(1.0, 0.72, 0.22)
+	style.set_border_width_all(4)
+	style.set_corner_radius_all(28)
+	style.set_content_margin_all(28)
+	panel.add_theme_stylebox_override("panel", style)
+	root.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.add_theme_constant_override("separation", 20)
+	panel.add_child(stack)
+	var heading := Label.new()
+	heading.text = "GETTING THE DEN READY..."
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 29)
+	heading.add_theme_color_override("font_color", Color(1.0, 0.82, 0.24))
+	stack.add_child(heading)
+	var progress := ProgressBar.new()
+	progress.custom_minimum_size = Vector2(470, 28)
+	progress.min_value = 0
+	progress.max_value = 100
+	progress.value = 8
+	stack.add_child(progress)
+	var tip := Label.new()
+	tip.text = "TIP: ROLLING CAN HELP YOU BREAK THROUGH ENEMIES."
+	tip.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tip.add_theme_font_size_override("font_size", 15)
+	tip.add_theme_color_override("font_color", Color(0.90, 0.94, 1.0))
+	stack.add_child(tip)
+	for step in range(1, 6):
+		await get_tree().create_timer(0.12).timeout
+		if is_instance_valid(progress):
+			progress.value = step * 20
+	_hud_layer.visible = true
+	player.set_physics_process(true)
+	if is_instance_valid(_loading_layer):
+		_loading_layer.queue_free()
+	if is_instance_valid(_start_layer):
+		_start_layer.queue_free()
+	_start_layer = null
+	_loading_layer = null
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not (event is InputEventKey) or not event.pressed or event.echo:
+		return
+	if _menu_active:
+		if event.keycode == KEY_ENTER or event.keycode == KEY_KP_ENTER:
+			_start_adventure()
+		return
+	if event.keycode == KEY_ESCAPE or event.keycode == KEY_P:
+		if _paused:
+			_resume_game()
+		else:
+			_pause_game()
+
+
+# ---------------------------------------------------------------- PAUSE MENU
+# The pause UI is deliberately distinct from Candy Rush: warm wood, forest
+# green, scarf-red accents, paw-shaped details and a quiet view of the bear's
+# current world behind it.
+func _pause_game() -> void:
+	if _paused or _menu_active or _capture_mode or _smoke_mode or cleared:
+		return
+	_paused = true
+	get_tree().paused = true
+	_pause_layer = CanvasLayer.new()
+	_pause_layer.layer = 30
+	_pause_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_pause_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.process_mode = Node.PROCESS_MODE_ALWAYS
+	_pause_layer.add_child(root)
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.025, 0.045, 0.035, 0.76)
+	root.add_child(shade)
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-300, -370)
+	panel.size = Vector2(600, 740)
+	var panel_style := StyleBoxFlat.new()
+	panel_style.bg_color = Color(0.12, 0.17, 0.12, 0.98)
+	panel_style.border_color = Color(0.88, 0.67, 0.34)
+	panel_style.set_border_width_all(5)
+	panel_style.set_corner_radius_all(30)
+	panel_style.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	panel_style.shadow_size = 20
+	panel_style.set_content_margin_all(32)
+	panel.add_theme_stylebox_override("panel", panel_style)
+	root.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.add_theme_constant_override("separation", 10)
+	panel.add_child(stack)
+	var eyebrow := Label.new()
+	eyebrow.text = "TAKE A BREATHER, LITTLE BEAR"
+	eyebrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	eyebrow.add_theme_font_size_override("font_size", 18)
+	eyebrow.add_theme_color_override("font_color", Color(0.88, 0.80, 0.62))
+	stack.add_child(eyebrow)
+	var title := Label.new()
+	title.text = "ADVENTURE PAUSED"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 42)
+	title.add_theme_color_override("font_color", Color(1.0, 0.78, 0.42))
+	title.add_theme_color_override("font_outline_color", Color(0.18, 0.08, 0.04))
+	title.add_theme_constant_override("outline_size", 7)
+	stack.add_child(title)
+	var stats := Label.new()
+	stats.text = "COINS  %d     ★  %d/3     PUFFLES  %d/%d" % [coins, star_coins, puffles_found, _puffle_total]
+	stats.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	stats.add_theme_font_size_override("font_size", 19)
+	stats.add_theme_color_override("font_color", Color(0.96, 0.92, 0.82))
+	stack.add_child(stats)
+	var divider := ColorRect.new()
+	divider.custom_minimum_size = Vector2(450, 3)
+	divider.color = Color(0.70, 0.40, 0.20)
+	stack.add_child(divider)
+	var resume := _make_menu_button("RESUME ADVENTURE")
+	resume.custom_minimum_size = Vector2(350, 64)
+	resume.pressed.connect(_resume_game)
+	stack.add_child(resume)
+	var collection_row := HBoxContainer.new()
+	collection_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	collection_row.add_theme_constant_override("separation", 10)
+	stack.add_child(collection_row)
+	var dex := _make_menu_button("BEARDEX & COLLECTION")
+	dex.custom_minimum_size = Vector2(245, 50)
+	dex.add_theme_font_size_override("font_size", 17)
+	dex.pressed.connect(func():
+		_resume_game()
+		_toggle_dex())
+	collection_row.add_child(dex)
+	var worlds := _make_menu_button("WORLD MAP")
+	worlds.custom_minimum_size = Vector2(245, 50)
+	worlds.add_theme_font_size_override("font_size", 17)
+	worlds.pressed.connect(func():
+		_resume_game()
+		_toggle_worlds())
+	collection_row.add_child(worlds)
+
+	var arcade_row := HBoxContainer.new()
+	arcade_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	arcade_row.add_theme_constant_override("separation", 10)
+	stack.add_child(arcade_row)
+	var plinko := _make_menu_button("PLINKO ARCADE")
+	plinko.custom_minimum_size = Vector2(245, 48)
+	plinko.add_theme_font_size_override("font_size", 17)
+	plinko.pressed.connect(_open_plinko)
+	arcade_row.add_child(plinko)
+	var lucky := _make_menu_button("DAILY LUCKY DROP")
+	lucky.custom_minimum_size = Vector2(245, 48)
+	lucky.add_theme_font_size_override("font_size", 17)
+	lucky.pressed.connect(_open_lucky_drop)
+	arcade_row.add_child(lucky)
+
+	var den_row := HBoxContainer.new()
+	den_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	den_row.add_theme_constant_override("separation", 10)
+	stack.add_child(den_row)
+	var hatchery := _make_menu_button("PUFFLE EGG HATCHERY")
+	hatchery.custom_minimum_size = Vector2(245, 48)
+	hatchery.add_theme_font_size_override("font_size", 16)
+	hatchery.pressed.connect(_open_hatchery)
+	den_row.add_child(hatchery)
+	var settings := _make_menu_button("GAME SETTINGS")
+	settings.custom_minimum_size = Vector2(245, 48)
+	settings.add_theme_font_size_override("font_size", 17)
+	settings.pressed.connect(_open_settings)
+	den_row.add_child(settings)
+
+	var care_row := HBoxContainer.new()
+	care_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.add_child(care_row)
+	var care := _make_menu_button("DEN & FAMILY CARE")
+	care.custom_minimum_size = Vector2(350, 46)
+	care.add_theme_font_size_override("font_size", 17)
+	care.pressed.connect(_open_den_care)
+	care_row.add_child(care)
+
+	var actions_row := HBoxContainer.new()
+	actions_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	actions_row.add_theme_constant_override("separation", 10)
+	stack.add_child(actions_row)
+	var restart := _make_menu_button("RESTART")
+	restart.custom_minimum_size = Vector2(245, 48)
+	restart.add_theme_font_size_override("font_size", 17)
+	restart.pressed.connect(_restart_adventure)
+	actions_row.add_child(restart)
+	var title_button := _make_menu_button("SAVE & TITLE")
+	title_button.custom_minimum_size = Vector2(155, 48)
+	title_button.add_theme_font_size_override("font_size", 15)
+	title_button.pressed.connect(_return_to_title)
+	actions_row.add_child(title_button)
+	var quit := _make_menu_button("QUIT GAME")
+	quit.custom_minimum_size = Vector2(155, 48)
+	quit.add_theme_font_size_override("font_size", 15)
+	quit.pressed.connect(_show_quit_confirmation)
+	actions_row.add_child(quit)
+	var footer := Label.new()
+	footer.text = "ESC / P  •  BACK TO THE ADVENTURE"
+	footer.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	footer.add_theme_font_size_override("font_size", 15)
+	footer.add_theme_color_override("font_color", Color(0.82, 0.86, 0.76))
+	stack.add_child(footer)
+
+
+# ---------------------------------------------------------- MINI-GAME ARCADE
+# These are native Godot activities, not embedded web/Android runtimes.
+func _make_minigame_shell(title_text: String) -> VBoxContainer:
+	if is_instance_valid(_minigame_layer):
+		_minigame_layer.queue_free()
+	_minigame_layer = CanvasLayer.new()
+	_minigame_layer.layer = 40
+	_minigame_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_minigame_layer)
+	var root := Control.new()
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	root.process_mode = Node.PROCESS_MODE_ALWAYS
+	_minigame_layer.add_child(root)
+	var shade := ColorRect.new()
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.color = Color(0.015, 0.025, 0.02, 0.88)
+	root.add_child(shade)
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER)
+	panel.position = Vector2(-310, -300)
+	panel.size = Vector2(620, 600)
+	panel.add_theme_stylebox_override("panel", _panel_style())
+	root.add_child(panel)
+	var stack := VBoxContainer.new()
+	stack.alignment = BoxContainer.ALIGNMENT_CENTER
+	stack.add_theme_constant_override("separation", 12)
+	panel.add_child(stack)
+	var title := Label.new()
+	title.text = title_text
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 34)
+	title.add_theme_color_override("font_color", Color(1.0, 0.82, 0.38))
+	stack.add_child(title)
+	return stack
+
+func _close_minigame() -> void:
+	if is_instance_valid(_minigame_layer):
+		_minigame_layer.queue_free()
+	_minigame_layer = null
+
+
+
+func _open_hatchery() -> void:
+	var stack := _make_minigame_shell("THE PUFFLE HATCHERY")
+	var count := Label.new()
+	count.text = "EGGS WAITING TO HATCH: %d" % eggs_collected
+	count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	count.add_theme_font_size_override("font_size", 22)
+	count.add_theme_color_override("font_color", Color(0.96, 0.91, 0.78))
+	stack.add_child(count)
+	var egg := Label.new()
+	egg.text = "🥚"
+	egg.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	egg.add_theme_font_size_override("font_size", 76)
+	stack.add_child(egg)
+	var result := Label.new()
+	result.text = "Find mystery eggs in houses, caves and hidden corners. Bring them here to hatch a new companion."
+	result.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	result.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	result.add_theme_font_size_override("font_size", 18)
+	result.add_theme_color_override("font_color", Color(0.90, 0.94, 0.84))
+	stack.add_child(result)
+	var hatch := _make_menu_button("HATCH ONE EGG")
+	hatch.custom_minimum_size = Vector2(280, 54)
+	hatch.disabled = eggs_collected <= 0
+	hatch.pressed.connect(func(): _hatch_puffle_egg(count, egg, result, hatch))
+	stack.add_child(hatch)
+	var close := _make_menu_button("BACK TO PAUSE MENU")
+	close.custom_minimum_size = Vector2(270, 48)
+	close.pressed.connect(_close_minigame)
+	stack.add_child(close)
+
+func _hatch_puffle_egg(count: Label, egg: Label, result: Label, hatch: Button) -> void:
+	if eggs_collected <= 0 or hatch.disabled:
+		return
+	var candidates: Array = []
+	for entry in companion_entries():
+		if not _caught_ids.has(String(entry["id"])):
+			var tier := String(entry.get("tier", ""))
+			var weight := 1
+			match tier:
+				"Everyday friend": weight = 12
+				"Sweet & silly": weight = 10
+				"Treasure": weight = 7
+				"Precious": weight = 4
+				"Cosmic": weight = 3
+				"Shiny card energy": weight = 2
+				"Seasonal (winter events)": weight = 2
+				"Ultra-rare showpiece": weight = 1
+			for n in range(weight):
+				candidates.append(entry)
+	if candidates.is_empty():
+		for entry in companion_entries():
+			candidates.append(entry)
+	if candidates.is_empty():
+		result.text = "THE HATCHERY HAS NO COMPANION DATA TO HATCH YET."
+		return
+	eggs_collected -= 1
+	hatch.disabled = true
+	count.text = "EGGS WAITING TO HATCH: %d" % eggs_collected
+	result.text = "A LITTLE COMPANION IS WAKING UP..."
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	for i in range(8):
+		egg.rotation = deg_to_rad(12.0 if i % 2 == 0 else -12.0)
+		egg.scale = Vector2.ONE * (1.0 + (0.08 if i % 2 == 0 else 0.0))
+		await get_tree().create_timer(0.14, true).timeout
+	egg.rotation = 0.0
+	egg.scale = Vector2.ONE
+	var entry: Dictionary = candidates[rng.randi_range(0, candidates.size() - 1)]
+	var dex_id := String(entry["id"])
+	var duplicate := _caught_ids.has(dex_id)
+	_companions.append({"dex": dex_id, "bond": 0, "mastered": false})
+	_caught_ids[dex_id] = true
+	_seen_ids[dex_id] = true
+	caught_count = _caught_ids.size()
+	_grant_xp(60, "Puffle egg hatched")
+	_update_hud()
+	_save_profile()
+	result.text = "IT'S %s!\n%s finish · %s\n%s" % [
+		String(entry.get("name", "A NEW PUFFLE")).to_upper(),
+		String(entry.get("finish", "Classic")),
+		String(entry.get("skill", "A new companion skill")),
+		"A new individual joined your collection!" if duplicate else "A new Beardex discovery was recorded!"]
+	_show_msg("A NEW COMPANION HATCHED!")
+	if _dex_panel != null and _dex_panel.visible:
+		_refresh_dex()
+	hatch.disabled = eggs_collected <= 0
+
+
+
+func _ensure_companion_care(individual: Dictionary) -> void:
+	# Older saves are migrated lazily when the Den is opened.
+	if not individual.has("care"):
+		individual["care"] = {
+			"hunger": 75,
+			"energy": 75,
+			"cleanliness": 75,
+			"mood": 70,
+			"growth": 0,
+			"sick": false
+		}
+
+func _open_den_care() -> void:
+	var stack := _make_minigame_shell("THE BEAR DEN — FAMILY CARE")
+	var intro := Label.new()
+	intro.text = "Look after each collected family member. Care is free; your saved companions keep their individual progress."
+	intro.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	intro.add_theme_color_override("font_color", Color(0.92, 0.95, 0.84))
+	stack.add_child(intro)
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(520, 390)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	stack.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	list.add_theme_constant_override("separation", 10)
+	scroll.add_child(list)
+	if _companions.is_empty():
+		var empty := Label.new()
+		empty.text = "YOUR DEN IS QUIET FOR NOW. Find a hidden Puffle or hatch an egg to welcome your first family member!"
+		empty.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		empty.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		list.add_child(empty)
+	else:
+		for index in range(_companions.size()):
+			var individual: Dictionary = _companions[index]
+			_ensure_companion_care(individual)
+			var entry := dex_entry(String(individual.get("dex", "")))
+			var care_data: Dictionary = individual["care"]
+			var card := PanelContainer.new()
+			card.add_theme_stylebox_override("panel", _panel_style())
+			list.add_child(card)
+			var body := VBoxContainer.new()
+			body.add_theme_constant_override("separation", 5)
+			card.add_child(body)
+			var name := Label.new()
+			name.text = "%s  ·  %s" % [String(entry.get("name", "MYSTERY PUFFLE")), String(entry.get("family", "Family"))]
+			name.add_theme_font_size_override("font_size", 19)
+			name.add_theme_color_override("font_color", Color(1.0, 0.83, 0.42))
+			body.add_child(name)
+			var stats := Label.new()
+			stats.name = "CareStats"
+			stats.text = _companion_care_summary(care_data, int(individual.get("bond", 0)))
+			stats.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			stats.add_theme_font_size_override("font_size", 14)
+			body.add_child(stats)
+			var actions := HBoxContainer.new()
+			actions.add_theme_constant_override("separation", 6)
+			body.add_child(actions)
+			var feed := _make_menu_button("FEED")
+			feed.custom_minimum_size = Vector2(82, 38)
+			feed.add_theme_font_size_override("font_size", 12)
+			feed.pressed.connect(func(): _care_for_companion(index, "feed", stats))
+			actions.add_child(feed)
+			var rest := _make_menu_button("REST")
+			rest.custom_minimum_size = Vector2(82, 38)
+			rest.add_theme_font_size_override("font_size", 12)
+			rest.pressed.connect(func(): _care_for_companion(index, "rest", stats))
+			actions.add_child(rest)
+			var play := _make_menu_button("PLAY")
+			play.custom_minimum_size = Vector2(82, 38)
+			play.add_theme_font_size_override("font_size", 12)
+			play.pressed.connect(func(): _care_for_companion(index, "play", stats))
+			actions.add_child(play)
+			var clean := _make_menu_button("CLEAN")
+			clean.custom_minimum_size = Vector2(82, 38)
+			clean.add_theme_font_size_override("font_size", 12)
+			clean.pressed.connect(func(): _care_for_companion(index, "clean", stats))
+			actions.add_child(clean)
+			var treat := _make_menu_button("TREAT")
+			treat.custom_minimum_size = Vector2(82, 38)
+			treat.add_theme_font_size_override("font_size", 13)
+			treat.pressed.connect(func(): _care_for_companion(index, "treat", stats))
+			actions.add_child(treat)
+	var close := _make_menu_button("BACK TO PAUSE MENU")
+	close.custom_minimum_size = Vector2(270, 46)
+	close.pressed.connect(_close_minigame)
+	stack.add_child(close)
+
+func _companion_care_summary(care_data: Dictionary, bond: int) -> String:
+	var growth := int(care_data.get("growth", 0))
+	var stage := "BABY" if growth < 25 else ("YOUNG" if growth < 60 else ("ADULT" if growth < 90 else "ELDER"))
+	var health := "SICK — needs care" if bool(care_data.get("sick", false)) else "HEALTHY"
+	return "%s  ·  %s\nHunger %d%%   Energy %d%%   Clean %d%%   Mood %d%%   Growth %d%%   Bond %d/%d" % [
+		health, stage, int(care_data.get("hunger", 75)), int(care_data.get("energy", 75)),
+		int(care_data.get("cleanliness", 75)), int(care_data.get("mood", 70)), growth, bond, BOND_MAX]
+
+func _care_for_companion(index: int, action: String, stats: Label) -> void:
+	if index < 0 or index >= _companions.size():
+		return
+	var individual: Dictionary = _companions[index]
+	_ensure_companion_care(individual)
+	var care_data: Dictionary = individual["care"]
+	match action:
+		"feed":
+			care_data["hunger"] = mini(100, int(care_data.get("hunger", 75)) + 25)
+			care_data["mood"] = mini(100, int(care_data.get("mood", 70)) + 5)
+		"rest":
+			care_data["energy"] = mini(100, int(care_data.get("energy", 75)) + 30)
+		"play":
+			care_data["hunger"] = maxi(0, int(care_data.get("hunger", 75)) - 10)
+			care_data["energy"] = maxi(0, int(care_data.get("energy", 75)) - 12)
+			care_data["mood"] = mini(100, int(care_data.get("mood", 70)) + 20)
+			care_data["growth"] = mini(100, int(care_data.get("growth", 0)) + 3)
+			individual["bond"] = mini(BOND_MAX, int(individual.get("bond", 0)) + 1)
+		"clean":
+			care_data["cleanliness"] = 100
+			care_data["mood"] = mini(100, int(care_data.get("mood", 70)) + 5)
+		"treat":
+			care_data["sick"] = false
+			care_data["hunger"] = mini(100, int(care_data.get("hunger", 75)) + 10)
+			care_data["cleanliness"] = mini(100, int(care_data.get("cleanliness", 75)) + 10)
+	if int(care_data.get("hunger", 75)) <= 5 or int(care_data.get("cleanliness", 75)) <= 5:
+		care_data["sick"] = true
+	_companions[index] = individual
+	stats.text = _companion_care_summary(care_data, int(individual.get("bond", 0)))
+	_save_profile()
+
+
+func _open_settings() -> void:
+	var stack := _make_minigame_shell("BEAR DEN SETTINGS")
+	var heading := Label.new()
+	heading.text = "MASTER AUDIO"
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_size_override("font_size", 22)
+	heading.add_theme_color_override("font_color", Color(0.96, 0.91, 0.78))
+	stack.add_child(heading)
+	var bus := AudioServer.get_bus_index("Master")
+	var volume := HSlider.new()
+	volume.custom_minimum_size = Vector2(440, 42)
+	volume.min_value = 0
+	volume.max_value = 100
+	volume.step = 1
+	volume.value = db_to_linear(AudioServer.get_bus_volume_db(bus)) * 100.0 if bus >= 0 else 100.0
+	volume.value_changed.connect(_set_master_volume)
+	stack.add_child(volume)
+	var hint := Label.new()
+	hint.text = "Adjust the game's master sound level. Music and sound effects will follow this control as they are added."
+	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	hint.add_theme_color_override("font_color", Color(0.86, 0.88, 0.78))
+	stack.add_child(hint)
+	var close := _make_menu_button("BACK TO PAUSE MENU")
+	close.custom_minimum_size = Vector2(270, 48)
+	close.pressed.connect(_close_minigame)
+	stack.add_child(close)
+
+func _set_master_volume(value: float) -> void:
+	var bus := AudioServer.get_bus_index("Master")
+	if bus < 0:
+		return
+	AudioServer.set_bus_mute(bus, value <= 0.0)
+	AudioServer.set_bus_volume_db(bus, linear_to_db(maxf(value / 100.0, 0.0001)))
+
+
+func _open_plinko() -> void:
+	var stack := _make_minigame_shell("BEAR DEN PLINKO")
+	var instructions := Label.new()
+	instructions.text = "DROP A PAW-COIN THROUGH THE PEGS. WHERE IT LANDS SETS YOUR PRIZE!"
+	instructions.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	instructions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	instructions.add_theme_color_override("font_color", Color(0.96, 0.91, 0.78))
+	stack.add_child(instructions)
+	var board := Control.new()
+	board.custom_minimum_size = Vector2(440, 240)
+	board.size = Vector2(440, 240)
+	var board_style := Panel.new()
+	board_style.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var board_bg := StyleBoxFlat.new()
+	board_bg.bg_color = Color(0.08, 0.13, 0.10)
+	board_bg.border_color = Color(0.76, 0.57, 0.31)
+	board_bg.set_border_width_all(3)
+	board_bg.set_corner_radius_all(12)
+	board.add_theme_stylebox_override("panel", board_bg)
+	board.add_child(board_style)
+	for row in range(7):
+		for col in range(5):
+			var peg := Label.new()
+			peg.text = "◆"
+			peg.add_theme_font_size_override("font_size", 16)
+			peg.add_theme_color_override("font_color", Color(0.93, 0.75, 0.43))
+			peg.position = Vector2(42 + col * 76 + (row % 2) * 18, 8 + row * 35)
+			board.add_child(peg)
+	var ball := ColorRect.new()
+	ball.color = Color(1.0, 0.35, 0.26)
+	ball.size = Vector2(18, 18)
+	ball.position = Vector2(211, 0)
+	ball.visible = false
+	board.add_child(ball)
+	stack.add_child(board)
+	var bins := Label.new()
+	bins.text = "10 COINS     20 COINS     50 COINS     20 COINS     10 COINS"
+	bins.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	bins.add_theme_font_size_override("font_size", 16)
+	bins.add_theme_color_override("font_color", Color(1.0, 0.85, 0.45))
+	stack.add_child(bins)
+	var payout := Label.new()
+	payout.text = "YOUR PRIZE WILL APPEAR HERE"
+	payout.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	payout.add_theme_font_size_override("font_size", 18)
+	payout.add_theme_color_override("font_color", Color(0.92, 0.96, 0.84))
+	stack.add_child(payout)
+	var drop := _make_menu_button("DROP PAW-COIN")
+	drop.custom_minimum_size = Vector2(270, 50)
+	drop.pressed.connect(func(): _drop_plinko_ball(ball, payout, drop))
+	stack.add_child(drop)
+	var close := _make_menu_button("BACK TO PAUSE MENU")
+	close.custom_minimum_size = Vector2(270, 44)
+	close.add_theme_font_size_override("font_size", 17)
+	close.pressed.connect(_close_minigame)
+	stack.add_child(close)
+
+func _drop_plinko_ball(ball: ColorRect, payout: Label, drop: Button) -> void:
+	if drop.disabled:
+		return
+	drop.disabled = true
+	ball.visible = true
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var x := 211.0
+	for row in range(7):
+		x = clampf(x + rng.randf_range(-31.0, 31.0), 12.0, 410.0)
+		ball.position = Vector2(x, 10.0 + row * 35.0)
+		await get_tree().create_timer(0.09, true).timeout
+	var bin := clampi(int(x / 88.0), 0, 4)
+	var rewards := [10, 20, 50, 20, 10]
+	var reward: int = rewards[bin]
+	coins += reward
+	_grant_xp(15, "Plinko played")
+	_update_hud()
+	_save_profile()
+	payout.text = "PAW-COIN LANDED IN BIN %d — +%d COINS AND +15 XP!" % [bin + 1, reward]
+	ball.visible = false
+	drop.disabled = false
+
+func _open_lucky_drop() -> void:
+	var stack := _make_minigame_shell("DAILY LUCKY DROP")
+	var today := Time.get_date_string_from_system()
+	var status := Label.new()
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	status.add_theme_font_size_override("font_size", 19)
+	status.add_theme_color_override("font_color", Color(0.96, 0.91, 0.78))
+	if _daily_lucky_day == today:
+		status.text = "YOU ALREADY OPENED TODAY'S DROP. COME BACK TOMORROW!"
+	else:
+		status.text = "PICK ONE OF THREE MYSTERY CAPSULES. ONE FREE PICK EACH DAY!"
+	stack.add_child(status)
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_theme_constant_override("separation", 12)
+	stack.add_child(row)
+	var choices: Array[Button] = []
+	for i in range(3):
+		var capsule := _make_menu_button(["SUN CAPSULE", "STAR CAPSULE", "MOON CAPSULE"][i])
+		capsule.custom_minimum_size = Vector2(170, 110)
+		capsule.add_theme_font_size_override("font_size", 18)
+		capsule.disabled = _daily_lucky_day == today
+		capsule.pressed.connect(_claim_lucky_drop.bind(i, status, choices))
+		row.add_child(capsule)
+		choices.append(capsule)
+	var close := _make_menu_button("BACK TO PAUSE MENU")
+	close.custom_minimum_size = Vector2(270, 48)
+	close.pressed.connect(_close_minigame)
+	stack.add_child(close)
+
+func _claim_lucky_drop(choice: int, status: Label, choices: Array[Button]) -> void:
+	var today := Time.get_date_string_from_system()
+	if _daily_lucky_day == today:
+		status.text = "TODAY'S DROP HAS ALREADY BEEN CLAIMED."
+		return
+	_daily_lucky_day = today
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var reward := [30, 45, 60, 90][rng.randi_range(0, 3)]
+	coins += reward
+	_grant_xp(40, "Daily Lucky Drop")
+	_update_hud()
+	_save_profile()
+	for capsule in choices:
+		capsule.disabled = true
+	status.text = "CAPSULE %d CONTAINED %d COINS AND 40 XP! SEE YOU TOMORROW." % [choice + 1, reward]
+
+
+func _resume_game() -> void:
+	if not _paused:
+		return
+	_paused = false
+	get_tree().paused = false
+	if is_instance_valid(_pause_layer):
+		_pause_layer.queue_free()
+	_pause_layer = null
+
+func _restart_adventure() -> void:
+	_save_profile()
+	get_tree().root.set_meta("start_directly", true)
+	get_tree().paused = false
+	_paused = false
+	get_tree().reload_current_scene()
+
+func _return_to_title() -> void:
+	_save_profile()
+	get_tree().root.remove_meta("start_directly")
+	get_tree().paused = false
+	_paused = false
+	get_tree().reload_current_scene()
+
+func _show_quit_confirmation() -> void:
+	var dialog := ConfirmationDialog.new()
+	dialog.title = "LEAVE THE BEAR DEN?"
+	dialog.dialog_text = "Your adventure progress will be saved before Super Bear Rush closes."
+	dialog.ok_button_text = "SAVE & QUIT"
+	dialog.cancel_button_text = "KEEP PLAYING"
+	dialog.process_mode = Node.PROCESS_MODE_ALWAYS
+	dialog.confirmed.connect(_quit_game)
+	add_child(dialog)
+	dialog.popup_centered(Vector2i(520, 220))
+	dialog.close_requested.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.confirmed.connect(dialog.queue_free)
+
+func _quit_game() -> void:
+	_save_profile()
+	get_tree().paused = false
+	get_tree().quit()
+
 
 func _on_pickup(kind: String) -> void:
 	if kind == "coin" or kind == "stomp":
-		coins += 1
-		_save_progress()
+		var active_power := String(player.get("power"))
+		var coin_multiplier := 3 if active_power == "berry_bonus" else (2 if active_power in ["double_coins", "double_score"] else 1)
+		coins += coin_multiplier
+		var xp_multiplier := 3 if active_power == "triple_sprinkle" else (2 if active_power == "double_score" else 1)
+		_grant_xp(5 * xp_multiplier, "coin collected")
+		_save_profile()
 	elif kind.begins_with("star"):
 		star_coins += 1
-		_save_progress()
+		_grant_xp(50, "star found")
+		_save_profile()
 	elif kind.begins_with("puffle"):
-		# ROUND 6: a found hidden puffle is the bonus — and grabbing it
-		# grants its colour's power on the spot, like the blocks do
 		puffles_found += 1
+		_grant_xp(35, "hidden Puffle found")
 		var power: String = {"puffle_red": "fire", "puffle_yellow": "honey", "puffle_crystal": "crystal"}.get(kind, "")
 		if power != "":
 			player.call("apply_power", power)
-		_save_progress()
+		_save_profile()
 	_update_hud()
-
 func _on_power_collected(item_kind: String) -> void:
-	var power: String = {"berry": "big", "honey": "honey", "ember": "fire", "candy": "crystal"}.get(item_kind, "")
+	var imported := {
+		"candy_magnet":"magnet", "candy_shield":"crystal", "candy_double_score":"double_score",
+		"candy_double_coins":"double_coins", "candy_super_jump":"super_jump", "candy_sugar_rush":"sugar_rush",
+		"candy_candy_rain":"candy_rain", "candy_peppermint_freeze":"peppermint_freeze",
+		"candy_jawbreaker":"jawbreaker", "candy_caramel_glide":"caramel_glide",
+		"candy_triple_sprinkle":"triple_sprinkle", "candy_cane_combo_lock":"cane_combo_lock",
+		"candy_turbo_taffy":"turbo_taffy", "candy_candy_comet":"candy_comet",
+		"candy_sugar_wings":"sugar_wings", "candy_berry_bonus":"berry_bonus",
+		"candy_star_stomp":"star_stomp", "candy_marshmallow_float":"marshmallow_float",
+		"candy_caramel_time":"caramel_time",
+		"puffle_magnet":"magnet", "puffle_shield":"crystal", "puffle_boost":"boost",
+		"puffle_glide":"glide", "puffle_spring":"spring", "puffle_berry":"berry",
+		"puffle_freeze":"freeze", "puffle_dash":"dash", "puffle_radio":"radio",
+		"puffle_collector":"collector", "puffle_rainbowDash":"rainbowDash",
+		"puffle_crystalBooster":"crystalBooster", "puffle_giant":"giant",
+		"puffle_doubleRewards":"doubleRewards", "puffle_tripleXp":"tripleXp",
+		"puffle_rocket":"rocket", "puffle_warp":"warp", "puffle_luckyStar":"luckyStar",
+		"puffle_infiniteJump":"infiniteJump", "puffle_invisible":"invisible", "puffle_megaCoin":"megaCoin",
+		"berry":"big", "honey":"honey", "ember":"fire", "candy":"crystal"
+	}
+	var power := String(imported.get(item_kind, ""))
 	if power != "":
 		player.call("apply_power", power)
 
@@ -544,13 +1487,18 @@ func _update_hud() -> void:
 	_coin_label.text = "COINS  %d" % coins
 	_star_label.text = "STAR COINS  %d/3" % star_coins
 	_puffle_label.text = "PUFFLES  %d/%d" % [puffles_found, _puffle_total]
+	if _caught_label != null:
+		_caught_label.text = "CAUGHT  %d" % _caught_ids.size()
+	if _egg_label != null:
+		_egg_label.text = "EGGS  %d" % eggs_collected
+	if _xp_label != null:
+		_xp_label.text = "LEVEL %d  ·  XP %d/%d" % [player_level, experience_points, xp_to_next_level()]
 
 func _on_flag() -> void:
 	cleared = true
 	_clear_label.visible = true
-	_save_progress()
-
-# ------------------------------------------------- COMPANION PUFFLES: extraction, bond, glitch
+	_grant_xp(150, "stage cleared")
+	_save_profile()
 func companion_individuals(dex_id: String) -> Array:
 	var out: Array = []
 	for ind in _companions:
@@ -570,7 +1518,8 @@ func _on_companion_extracted(dex_id: String, spot: String) -> void:
 		_extracted_spots[spot] = true
 		puffles_found += 1
 		_update_hud()
-		_save_progress()
+	_grant_xp(40, "companion extracted")
+	_save_profile()
 	var e := dex_entry(dex_id)
 	_show_msg("EXTRACTED %s (%s)! BEARDEX STAMPED" % [String(e.get("name", "COMPANION")).to_upper(), String(e.get("finish", "")).to_upper()])
 	if _dex_panel != null and _dex_panel.visible:
@@ -579,14 +1528,11 @@ func _on_companion_extracted(dex_id: String, spot: String) -> void:
 func _on_companion_spooked(dex_id: String, spot: String) -> void:
 	_show_msg("IT DOVE BACK INTO HIDING... (that spot is lost for this attempt)")
 
-## Raise the active companion buddy's bond: the most-raised
-## not-yet-mastered individual of the buddy's type+finish grows —
-## that is the companion you are raising toward the duet.
-## Puffle collection progress is recorded on discovery only. There is
-## no in-level follower bonding or companion combat progression.
+## Legacy in-level bond hook. Den keepsakes gain bond only when
+## the player chooses PLAY in the Bear Den care menu.
 func _grant_buddy_bond(_points: int) -> void:
+	# Compatibility no-op: companion bond grows only through Den care.
 	return
-
 ## THE PUFFLE GLITCH (§4): at the Glitch Nest, with a young + a
 ## fully-raised companion of the same type+finish, play the Static
 ## Duet — BOTH come out Mastered. Never takes a puffle away, never
@@ -615,9 +1561,7 @@ func play_static_duet() -> bool:
 			raised["mastered"] = true
 			_mastered_ids[dex_id] = true
 			course.call("duet_fx")
-			_show_msg("STATIC DUET! BOTH %s ARE MASTERED!" % String(dex_entry(dex_id).get("name", "COMPANIONS")).to_upper())
-			if buddy_type == dex_id:
-				set_buddy(dex_id) # refresh: crown of light + Sparkle
+			_show_msg("STATIC DUET! BOTH %s ARE MASTERED IN THE DEN!" % String(dex_entry(dex_id).get("name", "COMPANIONS")).to_upper())
 			if _dex_panel != null and _dex_panel.visible:
 				_refresh_dex()
 			return true
@@ -630,6 +1574,87 @@ func play_static_duet() -> bool:
 		return false
 	_show_msg("THE NEST IS QUIET — EXTRACT A WILD COMPANION FIRST")
 	return false
+
+
+# ------------------------------------------------------------ PROFILE / XP
+func xp_to_next_level() -> int:
+	return 100 + maxi(0, player_level - 1) * 50
+
+func _grant_xp(amount: int, reason: String) -> void:
+	if amount <= 0:
+		return
+	experience_points += amount
+	var levels_gained := 0
+	while experience_points >= xp_to_next_level():
+		experience_points -= xp_to_next_level()
+		player_level += 1
+		coins += 25 # level-up celebration bonus
+		levels_gained += 1
+	_update_hud()
+	if levels_gained > 0:
+		_show_msg("LEVEL UP!  LEVEL %d  ·  %s" % [player_level, reason.to_upper()])
+	_save_profile()
+
+func _load_profile() -> void:
+	if not FileAccess.file_exists(PROFILE_SAVE_PATH):
+		return
+	var file := FileAccess.open(PROFILE_SAVE_PATH, FileAccess.READ)
+	if file == null:
+		return
+	var parsed = JSON.parse_string(file.get_as_text())
+	file.close()
+	if not parsed is Dictionary or int(parsed.get("schema_version", 0)) > 1:
+		return
+	var data: Dictionary = parsed
+	experience_points = maxi(0, int(data.get("experience_points", 0)))
+	player_level = maxi(1, int(data.get("player_level", 1)))
+	_travels = maxi(0, int(data.get("portal_travels", 0)))
+	_cosmos_world_id = posmod(int(data.get("cosmos_world_id", 1)) - 1, ArmyverseCosmosScript.WORLD_COUNT) + 1
+	coins = maxi(0, int(data.get("coins", 0)))
+	star_coins = maxi(0, int(data.get("star_coins", 0)))
+	eggs_collected = maxi(0, int(data.get("eggs_collected", 0)))
+	puffles_found = maxi(0, int(data.get("puffles_found", 0)))
+	for id in data.get("seen_ids", []):
+		_seen_ids[String(id)] = true
+	for id in data.get("caught_ids", []):
+		_caught_ids[String(id)] = true
+	for id in data.get("mastered_ids", []):
+		_mastered_ids[String(id)] = true
+	for spot in data.get("extracted_spots", []):
+		_extracted_spots[String(spot)] = true
+	_daily_lucky_day = String(data.get("daily_lucky_day", ""))
+	var saved_companions = data.get("companions", [])
+	if saved_companions is Array:
+		_companions = saved_companions.duplicate(true)
+	caught_count = _caught_ids.size()
+
+func _save_profile() -> void:
+	var data := {
+		"schema_version": 1,
+		"player_level": player_level,
+		"experience_points": experience_points,
+		"coins": coins,
+		"star_coins": star_coins,
+		"eggs_collected": eggs_collected,
+		"puffles_found": puffles_found,
+		"seen_ids": _seen_ids.keys(),
+		"caught_ids": _caught_ids.keys(),
+		"companions": _companions,
+		"mastered_ids": _mastered_ids.keys(),
+		"extracted_spots": _extracted_spots.keys(),
+		"daily_lucky_day": _daily_lucky_day,
+		"portal_travels": _travels,
+		"cosmos_world_id": _cosmos_world_id
+	}
+	var file := FileAccess.open(PROFILE_SAVE_PATH, FileAccess.WRITE)
+	if file != null:
+		file.store_string(JSON.stringify(data))
+		file.close()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_save_profile()
+
 
 # ------------------------------------------------------------------ ROUND 9 handlers
 func _on_health_changed(h: int, m: int) -> void:
@@ -661,6 +1686,10 @@ func _on_item_collected(kind: String) -> void:
 		"crystal_candy":
 			player.call("apply_power", "crystal")
 			_show_msg("CRYSTAL CANDY!  SHIELD RESTORED")
+		"puffle_egg":
+			eggs_collected += 1
+			_grant_xp(20, "mystery Puffle egg found")
+			_show_msg("MYSTERY PUFFLE EGG FOUND! VISIT THE HATCHERY")
 
 func _on_puffle_caught(type_id: String) -> void:
 	if _caught_ids.has(type_id):
@@ -669,7 +1698,8 @@ func _on_puffle_caught(type_id: String) -> void:
 	_seen_ids[type_id] = true
 	caught_count = _caught_ids.size()
 	_caught_label.text = "CAUGHT  %d" % caught_count
-	_save_progress()
+	_grant_xp(35, "Puffle caught")
+	_save_profile()
 	_show_msg("CAUGHT %s!" % String(dex_entry(type_id).get("name", "A PUFFLE")).to_upper())
 	if _dex_panel != null and _dex_panel.visible:
 		_refresh_dex()
@@ -680,11 +1710,60 @@ func _on_boss_health(hp: int, max_hp: int) -> void:
 
 func _on_boss_defeated() -> void:
 	_boss_holder.visible = false
+	_grant_xp(100, "boss defeated")
 	_show_msg("BOSS DOWN! THE WAY TO THE FLAG IS OPEN — AND THE PORTAL GLOWS")
 
-func _on_portal_traveled() -> void:
+func _cosmos_bloodline_id_for_world(world_id: int) -> int:
+	# Each generated world owns a block of 100 bloodlines. Select the
+	# first stable species in that block so the registry's world_id and
+	# galaxy_id always match the portal destination.
+	var normalized_world := posmod(maxi(world_id, 1) - 1, ArmyverseCosmosScript.WORLD_COUNT) + 1
+	return (normalized_world - 1) * 100 + 1
+
+func _register_cosmos_bloodline(bloodline_id: int) -> void:
+	var bloodline := ArmyverseCosmosScript.bloodline(bloodline_id)
+	var galaxy := ArmyverseCosmosScript.galaxy(int(bloodline["galaxy_id"]))
+	var family_key := "cosmos_%07d" % int(bloodline["family_id"])
+	if not _dex_family_by_key.has(family_key):
+		var cosmos_family := {"key": family_key, "name": "Cosmos Family %07d" % int(bloodline["family_id"]), "domain": String(galaxy["name"]), "element": String(bloodline["element"])}
+		_dex_families.append(cosmos_family)
+		_dex_family_by_key[family_key] = cosmos_family
+	var dex_id := "spritehollow_%04d" % bloodline_id
+	if not _dex_by_id.has(dex_id):
+		var entry := {"id": dex_id, "name": String(bloodline["name"]), "family": family_key, "rarity": String(bloodline["rarity"]), "domain": String(galaxy["name"]), "model": String(bloodline["model_id"]), "element": String(bloodline["element"]), "bloodline_id": bloodline_id, "companion": true}
+		_dex_entries.append(entry)
+		_dex_by_id[dex_id] = entry
+
+func _on_dish_power_collected(dish_name: String) -> void:
+	_show_msg("DISH POWER-UP: " + dish_name.to_upper())
+
+func _on_portal_traveled(galaxy_id: int, world_id: int, dish_id: int) -> void:
 	_travels += 1
-	_save_progress()
+	# The course emits the destination before advancing its own ID.
+	# Persist the NEXT destination so a restart continues after this portal.
+	_cosmos_world_id = posmod(world_id, ArmyverseCosmosScript.WORLD_COUNT) + 1
+	var galaxy := ArmyverseCosmosScript.galaxy(galaxy_id)
+	var world := ArmyverseCosmosScript.world(world_id)
+	var dish := ArmyverseCosmosScript.dish(dish_id)
+	var climate_key := "normal"
+	match String(world["element"]):
+		"star": climate_key = "fairy"
+		"moon": climate_key = "dark"
+		"crystal": climate_key = "rock"
+		"void": climate_key = "ghost"
+		"frost": climate_key = "ice"
+		"ember": climate_key = "fire"
+		"tide": climate_key = "water"
+		"grove": climate_key = "grass"
+		"storm": climate_key = "electric"
+		"prism": climate_key = "psychic"
+	set_overworld_biome(climate_key)
+	var bloodline_id := _cosmos_bloodline_id_for_world(world_id)
+	_register_cosmos_bloodline(bloodline_id)
+	if course != null and course.has_method("spawn_cosmos_bloodline"):
+		course.call("spawn_cosmos_bloodline", bloodline_id, Vector3(4.5, 0.35, -18.0))
+	if course != null and course.has_method("spawn_cosmos_dish_powerup"):
+		course.call("spawn_cosmos_dish_powerup", dish_id, Vector3(-4.0, 1.0, -18.0))
 	# The proof's stand-in for the full world hop: a named arrival
 	# moment for the NEXT SpriteHollow world, then the bear is
 	# returned to the course start.
@@ -693,11 +1772,12 @@ func _on_portal_traveled() -> void:
 	for f in _dex_families:
 		if String(f["domain"]) == _next_world:
 			fams.append(String(f["name"]))
-	label.text = "THE PORTAL TAKES YOU ONWARD...\n\n%s\n\nThe next world of SpriteHollow. Its families are\nwaiting there: %s.\n\n(The full game builds this world. In this proof,\nthe portal returns you to the meadow.)" % [_next_world.to_upper(), ", ".join(fams.slice(0, 4))]
+	label.text = "ARMYVERSE PORTAL ARRIVAL\n\n%s · %s\nWorld %d of 10,000 · Galaxy %d of 100\n\nDish power-up discovered: %s\n\nA new Puffle bloodline is roaming nearby: #%07d." % [String(galaxy["name"]), String(world["name"]), world_id, galaxy_id, String(dish["name"]), bloodline_id]
 	_arrival_panel.visible = true
 	_arrival_until = Time.get_ticks_msec() / 1000.0 + 6.0
 	player.global_position = Vector3(0, 0.2, 3.2)
 	player.velocity = Vector3.ZERO
+	_save_profile()
 
 # ------------------------------------------------------------------ ROUND 9 panels
 func _panel_style() -> StyleBoxFlat:
@@ -736,6 +1816,9 @@ func _build_worlds_panel(layer: CanvasLayer) -> void:
 	title.add_theme_color_override("font_color", Color(1.0, 0.85, 0.3))
 	v.add_child(title)
 	var lines: Array = []
+	for galaxy_id in range(1, ArmyverseCosmosScript.GALAXY_COUNT + 1):
+		var galaxy := ArmyverseCosmosScript.galaxy(galaxy_id)
+		lines.append("• %s — Worlds %d–%d · 100 playable stages" % [String(galaxy["name"]), int(galaxy["world_start"]), int(galaxy["world_end"])])
 	for w in _world_names:
 		var wn := String(w)
 		if wn == _course_world:
@@ -840,7 +1923,7 @@ func _dex_entry_row(e: Dictionary) -> Control:
 	var fam: Dictionary = _dex_family_by_key.get(String(e["family"]), {})
 	if is_companion(id):
 		if _mastered_ids.has(id):
-			status_label.text = "MASTERED ★ — Beardex Mastered stamp · crown of light · Sparkle buddy"
+			status_label.text = "MASTERED ★ — Beardex collection milestone"
 		elif status == "caught":
 			var bonds: Array = []
 			for ind in companion_individuals(id):
@@ -874,7 +1957,7 @@ func _dex_entry_row(e: Dictionary) -> Control:
 	var roaming := ROAM_SPOTS.has(id)
 	var skill_label := Label.new()
 	if is_companion(id):
-		skill_label.text = "Skill (companion help): %s — %s%s" % [String(e["skill"]), String(SKILL_EFFECTS.get(String(e.get("skill_key", "")), "")), " · Mastered Sparkle when Mastered" if _mastered_ids.has(id) else ""]
+		skill_label.text = "Collection affinity: %s" % String(e["skill"])
 	elif roaming:
 		var key := ""
 		for r in course.call("roaming_types"):
@@ -889,7 +1972,7 @@ func _dex_entry_row(e: Dictionary) -> Control:
 	box.add_child(skill_label)
 	if status == "caught" and (roaming or is_companion(id)):
 		var keepsake_note := Label.new()
-		keepsake_note.text = "COLLECTED — KEEPSAKE ONLY (NO LEVEL FOLLOWER)"
+		keepsake_note.text = "COLLECTED — BEAR DEN KEEPSAKE (NO LEVEL FOLLOWER)"
 		keepsake_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		box.add_child(keepsake_note)
 	var sep := HSeparator.new()
@@ -899,7 +1982,7 @@ func _dex_entry_row(e: Dictionary) -> Control:
 	course.call("lower_flag")
 
 func _physics_process(_delta: float) -> void:
-	if _capture_mode or _smoke_mode:
+	if _paused or _capture_mode or _smoke_mode:
 		return
 	# checkpoints
 	for cp in _checkpoints:
@@ -911,13 +1994,16 @@ func _physics_process(_delta: float) -> void:
 		player.velocity = Vector3.ZERO
 
 func _process(delta: float) -> void:
-	if _capture_mode or _smoke_mode:
+	if _paused or _capture_mode or _smoke_mode:
 		return
 	if Input.is_action_just_pressed("beardex"):
 		_toggle_dex()
 	if Input.is_action_just_pressed("worldmap"):
 		_toggle_worlds()
+	if Input.is_action_just_pressed("interact") and course != null and player.global_position.distance_to(course.call("nest_position")) <= 3.6:
+		play_static_duet()
 	_update_seen()
+	_sync_course_habitat()
 	var now := Time.get_ticks_msec() / 1000.0
 	if _msg_label.visible and now > _msg_until:
 		_msg_label.visible = false
@@ -956,6 +2042,14 @@ func _snap_camera(delta: float) -> void:
 # --------------------------------------------------------------------- smoke
 func _run_smoke() -> void:
 	await get_tree().create_timer(0.6).timeout
+	var cosmos_mapping_ok := true
+	for sample_world_id in [1, 2, 10, 100, 101, 1000, ArmyverseCosmosScript.WORLD_COUNT]:
+		var sample_bloodline_id := _cosmos_bloodline_id_for_world(sample_world_id)
+		var sample_bloodline := ArmyverseCosmosScript.bloodline(sample_bloodline_id)
+		if int(sample_bloodline["world_id"]) != sample_world_id:
+			cosmos_mapping_ok = false
+	print("SMOKE cosmos_bloodline_world_mapping=", cosmos_mapping_ok)
+	assert(cosmos_mapping_ok, "Portal bloodline must belong to the destination world")
 	var start_z := player.global_position.z
 	print("SMOKE pickups=", get_tree().get_nodes_in_group("pickup").size(),
 		" enemies=", get_tree().get_nodes_in_group("enemy").size(),
@@ -966,6 +2060,29 @@ func _run_smoke() -> void:
 	player.set("auto_forward", false)
 	print("SMOKE ran from z=", start_z, " to z=", player.global_position.z,
 		" pos=", player.global_position, " on_floor=", player.is_on_floor())
+	# Every SpriteHollow habitat must resolve to a roster-backed Puffle.
+	var habitat_registry_ok := true
+	for habitat_key in ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"]:
+		var habitat_pick: Dictionary = roll_habitat_encounter(habitat_key)
+		if habitat_pick.is_empty():
+			habitat_registry_ok = false
+		print("SMOKE habitat_", habitat_key, "_encounter=", habitat_pick.get("id", "MISSING"))
+	print("SMOKE habitat_registry_all_biomes=", habitat_registry_ok)
+	# Validate the unified 300-family Candy Rush / Puffle Rush model registry.
+	var model_factory = PuffleModelFactoryScript.new()
+	var model_report: Dictionary = model_factory.validate_model_library()
+	print("SMOKE puffle_model_library_ok=", model_report.get("ok", false),
+		" families=", model_report.get("families", 0),
+		" unique_models=", model_report.get("models", 0),
+		" missing=", model_report.get("missing", []))
+	var model_samples_ok := true
+	for sample_id in [1, 30, 301, 4500, 9000]:
+		var sample_model: Node3D = model_factory.build_for_species(sample_id, -1, "legendary")
+		if sample_model == null:
+			model_samples_ok = false
+		else:
+			sample_model.free()
+	print("SMOKE puffle_species_model_samples=", model_samples_ok)
 	# jump check
 	var y0 := player.global_position.y
 	player.velocity.y = 9.8
@@ -981,6 +2098,27 @@ func _run_smoke() -> void:
 	await _smoke_power("honey", Vector3(-3.4, 0.05, -62), "honey")
 	await _smoke_power("ember", Vector3(3.6, 0.05, -66.5), "fire")
 	await _smoke_power("candy", Vector3(-3.4, 3.65, -88), "crystal")
+	# Imported source-game power IDs must all resolve to a non-empty bear power.
+	var imported_ids := [
+		"candy_magnet", "candy_shield", "candy_double_score", "candy_double_coins",
+		"candy_super_jump", "candy_sugar_rush", "candy_candy_rain", "candy_peppermint_freeze",
+		"candy_jawbreaker", "candy_caramel_glide", "candy_triple_sprinkle", "candy_cane_combo_lock",
+		"candy_turbo_taffy", "candy_candy_comet", "candy_sugar_wings", "candy_berry_bonus",
+		"candy_star_stomp", "candy_marshmallow_float", "candy_caramel_time",
+		"puffle_magnet", "puffle_shield", "puffle_boost", "puffle_glide", "puffle_spring",
+		"puffle_berry", "puffle_freeze", "puffle_dash", "puffle_radio", "puffle_collector",
+		"puffle_rainbowDash", "puffle_crystalBooster", "puffle_giant", "puffle_doubleRewards",
+		"puffle_tripleXp", "puffle_rocket", "puffle_warp", "puffle_luckyStar",
+		"puffle_infiniteJump", "puffle_invisible", "puffle_megaCoin"
+	]
+	var imported_power_mapping_ok := true
+	for imported_id in imported_ids:
+		_on_power_collected(imported_id)
+		if String(player.get("power")) == "" or String(player.call("power_display")) == "":
+			imported_power_mapping_ok = false
+	print("SMOKE imported_power_mapping=", imported_power_mapping_ok,
+		" source_power_ids=", imported_ids.size(),
+		" course_power_pickups=", get_tree().get_nodes_in_group("power_item").size())
 	player.call("clear_power")
 	# castle check: stand outside, then inside, then back out
 	player.global_position = Vector3(4.0, 0.25, -64)
@@ -1363,31 +2501,39 @@ func _run_smoke() -> void:
 	var ext2 := await _smoke_coax(tube_home, "comp_dripple_classic")
 	print("SMOKE companion_respawn_young=", respawned and ext2,
 		" individuals=", companion_individuals("comp_dripple_classic").size())
-	# RAISE one (adventuring bond — the same grant the coin/flag
-	# hooks use), then the GLITCH DUET at the Nest masters BOTH
-	set_buddy("comp_dripple_classic")
-	_grant_buddy_bond(BOND_MAX)
-	var pair_ready := false
-	var bonds_seen: Array = []
-	for ind in companion_individuals("comp_dripple_classic"):
-		bonds_seen.append(int(ind["bond"]))
-		if int(ind["bond"]) >= BOND_MAX:
-			pair_ready = true
-	pair_ready = pair_ready and bonds_seen.has(0)
-	player.global_position = (course.call("nest_position") as Vector3) + Vector3(0, 0.3, 1.0)
-	player.velocity = Vector3.ZERO
-	for i in range(15):
-		await get_tree().physics_frame
-	var duet_ok := play_static_duet()
-	var all_mastered := duet_ok and _mastered_ids.has("comp_dripple_classic")
-	for ind in companion_individuals("comp_dripple_classic"):
-		all_mastered = all_mastered and bool(ind["mastered"])
-	print("SMOKE glitch_duet=", all_mastered, " pair_ready=", pair_ready, " bonds=", bonds_seen)
-	# Selecting a collected Puffle must not create a level follower.
+	# Puffles are keepsakes, not level followers or automatic combat helpers.
 	set_buddy("comp_dripple_classic")
 	for i in range(10):
 		await get_tree().physics_frame
-	print("SMOKE no_puffle_follower=", String(course.call("buddy_type")) == "" and not bool(course.call("buddy_mastered")))
+	var no_follower := String(course.call("buddy_type")) == "" and not bool(course.call("buddy_mastered"))
+	print("SMOKE puffle_keepsake_no_follower=", no_follower, " buddy=", course.call("buddy_type"))
+	# Den play raises one individual; the second remains young. The pair
+	# can master at the secret Glitch Nest without any in-level follower.
+	var raised_index := -1
+	for i in range(_companions.size()):
+		if String(_companions[i].get("dex", "")) == "comp_dripple_classic":
+			raised_index = i
+			break
+	var den_stats := Label.new()
+	if raised_index >= 0 and companion_individuals("comp_dripple_classic").size() >= 2:
+		for i in range(BOND_MAX):
+			_care_for_companion(raised_index, "play", den_stats)
+	player.global_position = (course.call("nest_position") as Vector3) + Vector3(0, 0.25, 1.1)
+	player.velocity = Vector3.ZERO
+	for i in range(10):
+		await get_tree().physics_frame
+	var duet_ok := play_static_duet()
+	var mastered_pair := true
+	var dripple_individuals := companion_individuals("comp_dripple_classic")
+	for individual in dripple_individuals:
+		if not bool(individual.get("mastered", false)):
+			mastered_pair = false
+	var den_mastery_ok := duet_ok and mastered_pair and no_follower
+	print("SMOKE den_care_mastery_no_follower=", den_mastery_ok,
+		" individuals=", dripple_individuals.size(), " buddy=", course.call("buddy_type"))
+	assert(den_mastery_ok, "Den care must master a matching pair without spawning a follower")
+	player.global_position = Vector3(0, 0.3, 3.2)
+	player.velocity = Vector3.ZERO
 	# bonus accounting: total includes the 4 companion spots; the
 	# flag (checked below) never asks for any of them
 	print("SMOKE companion_bonus_total=", _puffle_total == 7, " total=", _puffle_total)
@@ -1408,7 +2554,7 @@ func _run_smoke() -> void:
 	print("SMOKE beardex_worlds=", _world_names.has(dom_air) and dom_air != "" and dex_habitat_line("sp_air").contains(dom_air),
 		" sp_air_domain=", dom_air, " course_world=", _course_world)
 	# catch the Fire Sprite Puffle too (it only bolts from a RUNNING
-	# bear — a still bear's orb lands) and make it the battle buddy
+	# bear — a still bear's orb lands), then verify it remains a keepsake
 	var fire_ok := await _smoke_catch("sp_fire")
 	set_buddy("sp_fire")
 	print("SMOKE puffle_collection_no_follower=", fire_ok and String(course.call("buddy_type")) == "")
@@ -1427,7 +2573,8 @@ func _run_smoke() -> void:
 			player.velocity.z = to_ring.normalized().z * 5.0
 	print("SMOKE portal_locked_before_boss=", String(course.call("portal_state")) == "locked" and _travels == trav_before,
 		" state=", course.call("portal_state"))
-	# The boss fight is bear-only: Puffles are collectibles, never combat helpers.
+	# the boss encounter is bear-only. Legacy buddy damage is disabled;
+	# the player must defeat the boss through their own roll/pounce actions.
 	player.global_position = Vector3(0, 3.8, -85.9)
 	player.velocity = Vector3.ZERO
 	for i in range(20):
@@ -1436,7 +2583,8 @@ func _run_smoke() -> void:
 	var bear_hit := false
 	var buddy_hit := false
 	var fight_frames := 0
-	# No companion combat phase; the bear handles the entire boss fight.
+	# Legacy companion phase intentionally disabled: no Puffle
+	# follower or companion damage is permitted in single-player combat.
 	while false and fight_frames < 3600 and not buddy_hit and bool(course.call("boss_alive")):
 		fight_frames += 1
 		await get_tree().physics_frame
@@ -1508,6 +2656,15 @@ func _run_smoke() -> void:
 			player.velocity.z = to_ring2.normalized().z * 5.0
 	print("SMOKE portal_travel=", _travels > trav_before and String(course.call("portal_state")) == "gone",
 		" travels=", _travels, " state=", course.call("portal_state"))
+	var expected_world_id := int(course.call("get_cosmos_world_id"))
+	var expected_travels := _travels
+	_cosmos_world_id = 1
+	_travels = 0
+	_load_profile()
+	var portal_progress_restored := _cosmos_world_id == expected_world_id and _travels == expected_travels
+	print("SMOKE portal_progress_restore=", portal_progress_restored,
+		" world=", _cosmos_world_id, " expected_world=", expected_world_id,
+		" travels=", _travels, " expected_travels=", expected_travels)
 	# flag-gated configuration: rebuild the portal in "flag" mode —
 	# dark until the flag is touched, then it lights and works.
 	# (The boss is finished off first if it somehow survived: its
@@ -1819,12 +2976,11 @@ func _run_capture() -> void:
 	_refresh_dex()
 	await _take(Vector3(6, 3.2, 7), Vector3(0, 0.8, -2), out + "/3d-proof-beardex-skill.png")
 	_dex_panel.visible = false
-	# 24: the boss fight — bear + Fire buddy vs the giant Boss
-	# Sprite Puffle, its health bar already dented by the buddy
+	# 24: bear-only boss encounter; Puffles remain collection keepsakes.
 	course.call("reset_boss")
 	set_buddy("sp_fire")
 	await _stage(Vector3(1.9, 3.75, -85.7), PI)
-	course.call("damage_boss", 3, "buddy")
+	course.call("damage_boss", 3, "bear")
 	await _take(Vector3(7.6, 6.8, -80.0), Vector3(-0.5, 4.2, -89.5), out + "/3d-proof-boss.png")
 	_boss_holder.visible = false
 	# 25: the portal LOCKED (ROUND 10) — Solo's round brick ring
@@ -1851,13 +3007,14 @@ func _run_capture() -> void:
 	_dex_panel.visible = false
 	await _stage(Vector3(1.25, 2.85, -42.6), PI)
 	await _take(Vector3(0.6, 3.7, -39.4), Vector3(0, 2.95, -44.3), out + "/3d-proof-companion-tunnel.png")
-	# 29: the Glitch Nest on the secret ledge — stage a young + a
-	# raised Dripple, play the duet, and shoot the Mastered buddy
-	# (crown of light + sparkle) beside the bear at the Nest
+	# 29: the Glitch Nest is staged as a Puffle keepsake collection area.
+	var capture_companion_start := _companions.size()
 	_on_companion_extracted("comp_dripple_classic", "tube")
 	_on_companion_extracted("comp_dripple_classic", "tube")
-	set_buddy("comp_dripple_classic")
-	_grant_buddy_bond(BOND_MAX)
+	var capture_raised_index := capture_companion_start
+	var capture_stats := Label.new()
+	for i in range(BOND_MAX):
+		_care_for_companion(capture_raised_index, "play", capture_stats)
 	await _stage((course.call("nest_position") as Vector3) + Vector3(0, 0.25, 1.1), 2.4)
 	play_static_duet()
 	await get_tree().create_timer(0.5).timeout
