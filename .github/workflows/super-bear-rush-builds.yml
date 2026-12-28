@@ -100,12 +100,13 @@ jobs:
           $exportItem = Get-Item -LiteralPath $exportPath
           if ($exportItem.Length -lt 100000) { throw "Windows executable is unexpectedly small ($($exportItem.Length) bytes)" }
           New-Item -ItemType Directory -Force -Path ci-artifacts | Out-Null
-          Copy-Item -LiteralPath $exportPath -Destination "ci-artifacts/Super-Bear-Rush.exe" -Force
+          Copy-Item -LiteralPath $exportPath -Destination "ci-artifacts/Super-Bear-Rush-Windows-playtest.payload" -Force
+          Set-Content -Path "ci-artifacts/README.txt" -Encoding ascii -Value "Windows playtest executable. Rename Super-Bear-Rush-Windows-playtest.payload to Super-Bear-Rush.exe before running."
           Get-ChildItem -Path ci-artifacts -Force | Select-Object Name,Length | Format-Table | Out-String | Write-Host
-          if (-not (Test-Path -LiteralPath "ci-artifacts/Super-Bear-Rush.exe" -PathType Leaf)) { throw "Playtest executable copy missing" }
+          if (-not (Test-Path -LiteralPath "ci-artifacts/Super-Bear-Rush-Windows-playtest.payload" -PathType Leaf)) { throw "Playtest executable copy missing" }
       - uses: actions/upload-artifact@v4
         with:
           name: Super-Bear-Rush-Windows-playtest
-          path: ci-artifacts/Super-Bear-Rush.exe
+          path: ci-artifacts/
           if-no-files-found: error
           retention-days: 14
