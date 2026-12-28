@@ -23,6 +23,10 @@ on:
       - ".github/workflows/super-bear-rush-builds.yml"
   workflow_dispatch:
 
+concurrency:
+  group: super-bear-rush-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 
