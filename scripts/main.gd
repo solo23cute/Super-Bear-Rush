@@ -1528,9 +1528,8 @@ func _on_companion_extracted(dex_id: String, spot: String) -> void:
 func _on_companion_spooked(dex_id: String, spot: String) -> void:
 	_show_msg("IT DOVE BACK INTO HIDING... (that spot is lost for this attempt)")
 
-## Raise the active companion buddy's bond: the most-raised
-## not-yet-mastered individual of the buddy's type+finish grows —
-## that is the companion you are raising toward the duet.
+## Legacy in-level bond hook. Den keepsakes gain bond only when
+## the player chooses PLAY in the Bear Den care menu.
 func _grant_buddy_bond(_points: int) -> void:
 	# Compatibility no-op: companion bond grows only through Den care.
 	return
@@ -2538,7 +2537,7 @@ func _run_smoke() -> void:
 	print("SMOKE beardex_worlds=", _world_names.has(dom_air) and dom_air != "" and dex_habitat_line("sp_air").contains(dom_air),
 		" sp_air_domain=", dom_air, " course_world=", _course_world)
 	# catch the Fire Sprite Puffle too (it only bolts from a RUNNING
-	# bear — a still bear's orb lands) and make it the battle buddy
+	# bear — a still bear's orb lands), then verify it remains a keepsake
 	var fire_ok := await _smoke_catch("sp_fire")
 	set_buddy("sp_fire")
 	print("SMOKE puffle_collection_no_follower=", fire_ok and String(course.call("buddy_type")) == "")
