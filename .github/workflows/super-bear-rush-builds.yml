@@ -92,13 +92,20 @@ jobs:
           New-Item -ItemType Directory -Force -Path builds/windows | Out-Null
           godot --headless --path . --export-release "Windows Desktop" builds/windows/Super-Bear-Rush.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if (-not (Test-Path builds/windows/Super-Bear-Rush.exe)) { throw "Windows export missing" }
-          Get-ChildItem builds/windows | Format-Table Name,Length
-          Compress-Archive -Path builds/windows/* -DestinationPath "Super-Bear-Rush-Windows-playtest.zip" -Force
-          if (-not (Test-Path "Super-Bear-Rush-Windows-playtest.zip")) { throw "Windows playtest archive missing" }
+          $exportPath = Join-Path $PWD "builds/windows/Super-Bear-Rush.exe"
+          if (-not (Test-Path -LiteralPath $exportPath -PathType Leaf)) {
+            Get-ChildItem -Path builds -Recurse -Force | Select-Object FullName,Length | Format-Table | Out-String | Write-Host
+            throw "Windows export did not produce a regular executable file at $exportPath"
+          }
+          $exportItem = Get-Item -LiteralPath $exportPath
+          if ($exportItem.Length -lt 100000) { throw "Windows executable is unexpectedly small ($($exportItem.Length) bytes)" }
+          New-Item -ItemType Directory -Force -Path ci-artifacts | Out-Null
+          Copy-Item -LiteralPath $exportPath -Destination "ci-artifacts/Super-Bear-Rush.exe" -Force
+          Get-ChildItem -Path ci-artifacts -Force | Select-Object Name,Length | Format-Table | Out-String | Write-Host
+          if (-not (Test-Path -LiteralPath "ci-artifacts/Super-Bear-Rush.exe" -PathType Leaf)) { throw "Playtest executable copy missing" }
       - uses: actions/upload-artifact@v4
         with:
           name: Super-Bear-Rush-Windows-playtest
-          path: Super-Bear-Rush-Windows-playtest.zip
+          path: ci-artifacts/Super-Bear-Rush.exe
           if-no-files-found: error
           retention-days: 14
