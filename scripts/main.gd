@@ -2513,8 +2513,10 @@ func _run_smoke() -> void:
 	for individual in dripple_individuals:
 		if not bool(individual.get("mastered", false)):
 			mastered_pair = false
-	print("SMOKE den_care_mastery_no_follower=", duet_ok and mastered_pair and no_follower,
+	var den_mastery_ok := duet_ok and mastered_pair and no_follower
+	print("SMOKE den_care_mastery_no_follower=", den_mastery_ok,
 		" individuals=", dripple_individuals.size(), " buddy=", course.call("buddy_type"))
+	assert(den_mastery_ok, "Den care must master a matching pair without spawning a follower")
 	player.global_position = Vector3(0, 0.3, 3.2)
 	player.velocity = Vector3.ZERO
 	# bonus accounting: total includes the 4 companion spots; the
