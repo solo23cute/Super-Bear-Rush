@@ -99,14 +99,19 @@ jobs:
           }
           $exportItem = Get-Item -LiteralPath $exportPath
           if ($exportItem.Length -lt 100000) { throw "Windows executable is unexpectedly small ($($exportItem.Length) bytes)" }
-          New-Item -ItemType Directory -Force -Path ci-artifacts | Out-Null
-          Copy-Item -LiteralPath $exportPath -Destination "ci-artifacts/Super-Bear-Rush-Windows-playtest.payload" -Force
-          Set-Content -Path "ci-artifacts/README.txt" -Encoding ascii -Value "Windows playtest executable. Rename Super-Bear-Rush-Windows-playtest.payload to Super-Bear-Rush.exe before running."
-          Get-ChildItem -Path ci-artifacts -Force | Select-Object Name,Length | Format-Table | Out-String | Write-Host
-          if (-not (Test-Path -LiteralPath "ci-artifacts/Super-Bear-Rush-Windows-playtest.payload" -PathType Leaf)) { throw "Playtest executable copy missing" }
+          $artifactDir = Join-Path $env:GITHUB_WORKSPACE "ci-artifacts"
+          New-Item -ItemType Directory -Force -Path $artifactDir | Out-Null
+          $payloadPath = Join-Path $artifactDir "Super-Bear-Rush-Windows-playtest.payload"
+          Copy-Item -LiteralPath $exportPath -Destination $payloadPath -Force
+          Set-Content -LiteralPath (Join-Path $artifactDir "README.txt") -Encoding ascii -Value "Windows playtest executable. Rename Super-Bear-Rush-Windows-playtest.payload to Super-Bear-Rush.exe before running."
+          if (-not (Test-Path -LiteralPath $payloadPath -PathType Leaf)) { throw "Playtest executable copy missing" }
+          $artifactFiles = Get-ChildItem -LiteralPath $artifactDir -Force
+          foreach ($file in $artifactFiles) { Write-Output ("ARTIFACT_FILE=" + $file.FullName + ";BYTES=" + $file.Length) }
+          if ($artifactFiles.Count -lt 2) { throw "Expected executable payload and README in artifact directory" }
       - uses: actions/upload-artifact@v4
         with:
           name: Super-Bear-Rush-Windows-playtest
-          path: ci-artifacts/
+          path: ${{ github.workspace }}/ci-artifacts/*
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 14
