@@ -35,26 +35,14 @@ Climate and weather belong to the **overworld locations and portal levels**. A p
 Use deterministic planet/region climate seeds so saved locations remain coherent across visits. The catalog currently documents climate and habitat rules; it does not mean weather is already active in every scene.
 
 ## Puffles, familiars and Beast Tamer collection
-The collection is a major game system throughout the overworld and portal levels, not a menu-only feature.
+The collection is a single-player discovery and pet-care system. Puffles and other approved creatures may be found at nests, caves, settlements, landmarks, hidden routes and portal stages, using family, habitat, climate, season, time-of-day, rarity and unlock rules. Tracking clues may include footprints, calls, nests and environmental signs. Successful discoveries add an individual and provenance record to the collection.
 
-- Find Puffles and other familiar creatures in the wild, at nests, caves, settlements, special landmarks, hidden routes, and portal stages.
-- Spawn encounters using the correct family, biome/habitat affinity, climate, season, time of day, rarity, and unlock conditions.
-- Use tracking clues—footprints, calls, nests, environmental signs, tracks, and companion reactions—to locate creatures.
-- Bond with or catch creatures through a non-lethal skill encounter. A successful encounter adds that individual and its discovery record to the unified collection.
-- Hatch eggs found through exploration, quests, rewards, and portal stages.
-- Raise collected individuals at the Den with feeding, rest, grooming/cleaning, play, treatment, training, growth, bond, mood, sickness and evolution.
-- Preserve family, tier, rarity, variant, age/growth stage, source ID, and provenance. Duplicates become additional individuals or meaningful bond/variant progress; they never silently overwrite an existing creature.
+- Hatch eggs found through exploration, quests, rewards and portal stages.
+- Raise collected individuals at the Den with feeding, rest, grooming/cleaning, play, treatment, growth, mood, sickness and appropriate evolution systems.
+- Preserve family, tier, rarity, variant, age/growth stage, source ID and provenance. Duplicates become additional individuals or meaningful collection/care progress; they never silently overwrite an existing creature.
 
-### Familiar party and abilities
-The player can choose a primary familiar to follow the bear through the explorable world. Its follow AI must handle navigation, jumping, slopes, doors, portals, water, and temporary separation/rejoining. Additional owned familiars are stored in the collection and can be assigned to den/habitat tasks or displayed where appropriate.
-
-Familiar skill roles can include:
-- habitat and creature scouting;
-- weather warnings and climate adaptation;
-- secret-route, treasure and collectible detection;
-- traversal support such as gliding, swimming, climbing or elemental interactions;
-- protection, recovery and support during boss/portal challenges;
-- den care, gathering and crafting assistance.
+### Pet presentation and abilities
+Collected Puffles are Den pets/keepsakes. They do **not** follow the bear through levels or the overworld, do not form a battle party, and do not autonomously attack, stun or protect the player. Do not implement companion-follow AI or battle-buddy cooldowns in Super Bear Rush. Creature abilities may inspire bear-controlled power-ups, environmental interactions, discovery clues or Den-care activities, but the bear remains the sole combat actor. Additional owned pets may be displayed or assigned non-combat Den/habitat activities.
 
 Skills unlock through bond, growth, rarity, training, and family abilities. Familiar support should enhance the player's skill, not automate every challenge. The game remains single-player; no multiplayer or online PvP.
 
@@ -95,7 +83,7 @@ The Beast Tamer visual library uses the original GLB companion models from Candy
 
 The catalogue maps all 300 SpriteHollow procedural families to a base model, elemental identity, habitat, and family accent palette. Species #1–#9,000 resolve deterministically to a family and instantiate that family's model on demand. Rarity finishes and hybrid/tri-brid family accents alter the presentation without creating 9,000 separate mesh assets. `scripts/puffle_model_factory.gd` caches the imported PackedScenes, applies family tinting, and exposes `build_for_species()` for the collection, wild encounter and familiar systems. The full 9,000 roster is not preloaded at startup.
 
-This is a model-library integration step: actual encounter spawning, capture/bonding UI, follower AI and in-world use still need their separate runtime connections and verification. Puffle Rush's source `src/puffle.js` also documents its procedural Puffle construction (soft gradient body, fur fringe, face, species headpieces); it remains a source reference for future richer family-specific procedural detail, not a claim that all those JS animations have already been ported into Godot.
+This is a model-library integration step: actual encounter spawning, discovery UI, Den presentation and care still need their separate runtime connections and verification. Companion-follow AI and battle-buddy combat are explicitly out of scope. Puffle Rush's source `src/puffle.js` also documents its procedural Puffle construction (soft gradient body, fur fringe, face, species headpieces); it remains a source reference for future richer family-specific procedural detail, not a claim that all those JS animations have already been ported into Godot.
 
 
 ## Candy Rush + Puffle Rush model assignment for the full SpriteHollow roster
