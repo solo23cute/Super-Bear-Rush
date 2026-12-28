@@ -1716,6 +1716,13 @@ func _on_boss_defeated() -> void:
 	_grant_xp(100, "boss defeated")
 	_show_msg("BOSS DOWN! THE WAY TO THE FLAG IS OPEN — AND THE PORTAL GLOWS")
 
+func _cosmos_bloodline_id_for_world(world_id: int) -> int:
+	# Each generated world owns a block of 100 bloodlines. Select the
+	# first stable species in that block so the registry's world_id and
+	# galaxy_id always match the portal destination.
+	var normalized_world := posmod(maxi(world_id, 1) - 1, ArmyverseCosmosScript.WORLD_COUNT) + 1
+	return (normalized_world - 1) * 100 + 1
+
 func _register_cosmos_bloodline(bloodline_id: int) -> void:
 	var bloodline := ArmyverseCosmosScript.bloodline(bloodline_id)
 	var galaxy := ArmyverseCosmosScript.galaxy(int(bloodline["galaxy_id"]))
@@ -1754,7 +1761,7 @@ func _on_portal_traveled(galaxy_id: int, world_id: int, dish_id: int) -> void:
 		"storm": climate_key = "electric"
 		"prism": climate_key = "psychic"
 	set_overworld_biome(climate_key)
-	var bloodline_id := posmod((world_id - 1) * 10 + posmod(world_id - 1, 10), ArmyverseCosmosScript.BLOODLINE_COUNT) + 1
+	var bloodline_id := _cosmos_bloodline_id_for_world(world_id)
 	_register_cosmos_bloodline(bloodline_id)
 	if course != null and course.has_method("spawn_cosmos_bloodline"):
 		course.call("spawn_cosmos_bloodline", bloodline_id, Vector3(4.5, 0.35, -18.0))
@@ -2036,6 +2043,14 @@ func _snap_camera(delta: float) -> void:
 # --------------------------------------------------------------------- smoke
 func _run_smoke() -> void:
 	await get_tree().create_timer(0.6).timeout
+	var cosmos_mapping_ok := true
+	for sample_world_id in [1, 2, 10, 100, 101, 1000, ArmyverseCosmosScript.WORLD_COUNT]:
+		var sample_bloodline_id := _cosmos_bloodline_id_for_world(sample_world_id)
+		var sample_bloodline := ArmyverseCosmosScript.bloodline(sample_bloodline_id)
+		if int(sample_bloodline["world_id"]) != sample_world_id:
+			cosmos_mapping_ok = false
+	print("SMOKE cosmos_bloodline_world_mapping=", cosmos_mapping_ok)
+	assert(cosmos_mapping_ok, "Portal bloodline must belong to the destination world")
 	var start_z := player.global_position.z
 	print("SMOKE pickups=", get_tree().get_nodes_in_group("pickup").size(),
 		" enemies=", get_tree().get_nodes_in_group("enemy").size(),
