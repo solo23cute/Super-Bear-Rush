@@ -941,13 +941,9 @@ func _update_companions(delta: float) -> void:
 			c["trust"] = maxf(0.0, float(c["trust"]) - delta * 0.5)
 			node.position.y = float(c["ground_y"]) + sin(_t * 2.0) * 0.02
 
-# ------------------------------------------------------------------ battle buddy (ROUND 9)
-## The ONE caught puffle Solo picks in the Beardex as the battle
-## buddy (Solo's standing rule stands: this chosen buddy is the
-## exception — puffle pickups in levels are still pickups, never
-## follower trails). It runs beside the bear and uses its own
-## skill on a readable cooldown, all by itself.
-## Compatibility stubs: Puffles never follow the player during a level.
+# ---------------------------------------------------------------- no-follower compatibility
+## Collected Puffles are Den keepsakes. These legacy method stubs remain
+## so older callers cannot accidentally spawn a follower or battle buddy.
 func _clear_buddy() -> void:
 	if _buddy != null and is_instance_valid(_buddy):
 		_buddy.queue_free()
