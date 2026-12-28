@@ -610,28 +610,18 @@ all of it is in:
   Header: "Caught X of 591". The data lives in
   `assets/beardex_data.json`, generated from the source
   collections.
-- **SKILLS + BATTLE BUDDY.** Every roaming type has a battle
-  skill assigned **from its SpriteHollow nature** (the Beardex
-  skill line says so): Classic Cheer → bear speed boost; Healing
-  Waters → a splash that stuns; Treasure Sensing → digs up
-  coins; Nightfall → a shadow veil that keeps the bear safe;
-  Prism Hide → a shield bubble; Plant Growth → healing pollen;
-  Flame Burst → fire that hurts foes. From the Beardex, pick ONE
-  caught puffle as the **battle buddy**: it runs beside the bear
-  (the chosen buddy is the standing exception to the
-  no-followers rule) and uses its skill by itself on a readable
-  cooldown.
-- **THE BOSS.** The course ends with a boss now: the **Boss
-  Sprite Puffle** from SpriteHollow (sprite-advanced family —
-  "Huge · Gentle · Takes up the doorway", skill: Massive Stat
-  Scaling), grown giant and grumpy at the flag plaza. Health bar
-  on the HUD; three readable patterns — a telegraphed charge, a
-  hop whose landing sends a shockwave, and summoning two blob
-  minions. The bear hurts it by rolling into it or pouncing on
-  it; the buddy's skills hurt or stun it too (the buddy's hits
-  visibly count). Beat it and the stone gate to the flag drops.
-  Smoke: `boss_fight=true` (boss took damage from BOTH the bear
-  and the buddy, reached zero, gate opened).
+- **PUFFLE POWERS — NO BATTLE BUDDIES.** SpriteHollow skill
+  identities can inspire bear abilities, collectible power-ups,
+  environmental interactions and Den activities. They do not
+  create a companion that follows or fights beside the bear.
+  Collected Puffles are Den keepsakes/pets; the in-level player
+  character remains the bear alone (with the separately defined
+  shadow-clone power as an echo of the bear, not a creature).
+- **THE BOSS.** The course boss is a bear-only encounter. The
+  bear damages it through the player's own movement, roll and
+  pounce actions; no Puffle companion attacks, stuns or assists
+  in combat. The boss health, patterns, defeat and gate-opening
+  flow must be validated by the headless smoke test.
 - **WORLDS.** Super Bear Rush's worlds **are SpriteHollow's
   worlds** — all 23 of them, named from SpriteHollow's own data.
   Every Beardex family's habitat line names its **domain world**
@@ -956,35 +946,18 @@ copy (`~/workspace/sbr-sprite-puffles/`) adds, per DESIGN.md §2–§6:
   entries without a model show the Beardex portrait and use the
   primitive puffle visual in the Den; no unapproved model finishes
   were fabricated.
-- **Extraction (§5)**: wild companions hide in the level's secret
-  spots — Dripple Classic inside the Den Tunnel tube, Emburr Frozen
-  under the river bridge, Booberry Infinite on the highest rooftop,
-  Paige Classic behind the new lake waterfall (north shore). Coax,
-  don't grab: approach slowly and a treat toss + hop-along builds
-  trust until the puffle hops into the carrier and its Beardex page
-  is stamped. Rush it (running or rolling up close) and it dives
-  back into hiding — lost for that level attempt. Companions count
-  toward the hidden-puffle bonus total (now 7) once per spot; the
-  bonus is never required. After an extraction, one new young wild
-  companion of the same type+finish wanders back to the spot once
-  the bear leaves the area — the young half a duet pair needs.
-- **The Puffle Glitch (§4)**: the Glitch Nest (fizzy static ring)
-  sits on the secret ledge beneath the Den Tunnel tube. Raising is
-  a minimal honest bond track: a fresh extraction is young (bond
-  0/5); adventuring with the companion as battle buddy raises it
-  (+1 per 20 coins gathered alongside, +2 for finishing the course
-  together). Bring a young + a fully-raised companion of the same
-  type+finish to the Nest and `play_static_duet()` masters BOTH:
-  Mastered stamp, crown of light + glow trail as EFFECT layers
-  (never baked into skin; Mastered Dripple uses its real mastered
-  GLB), and the Mastered companion can be the battle buddy with the
-  Mastered Sparkle (glow trail + bonus treat coins). The Nest gives
-  the friendly humming hint when no pair is ready — never an error,
-  never a cost, never takes a puffle away.
-- Smoke: all round-10 lines still true, plus companion_chapter,
-  companion_extraction, companion_spooked, companion_respawn_young,
-  glitch_duet, mastered_buddy, companion_bonus_total and
-  beardex_companions — all true, zero script errors.
+- **Companion Puffles are Den keepsakes only.** The approved 3D
+  Puffle models and collection records can be displayed, cared for
+  and collected in the Bear Den. They do not spawn as level
+  followers, battle buddies or autonomous combat helpers. Do not
+  restore the old companion extraction/bond-as-battle-buddy loop.
+  Level Puffles remain pickups/hidden bonus finds whose rewards are
+  granted to the bear; collecting one can unlock its Den keepsake.
+- Any Puffle growth, finish or mastery progression must be a Den
+  collection/care feature and must never require adventuring with a
+  follower. The boss and all combat remain bear-only. Smoke tests
+  must assert that no Puffle follower or buddy is spawned and that
+  boss damage is credited to the bear alone.
 
 ## Repository storage note (.b64 files — Solo's choice, 2026-12-26)
 
