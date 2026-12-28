@@ -93,9 +93,12 @@ jobs:
           godot --headless --path . --export-release "Windows Desktop" builds/windows/Super-Bear-Rush.exe
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path builds/windows/Super-Bear-Rush.exe)) { throw "Windows export missing" }
+          Get-ChildItem builds/windows | Format-Table Name,Length
+          Compress-Archive -Path builds/windows/* -DestinationPath "$env:RUNNER_TEMP/Super-Bear-Rush-Windows-playtest.zip" -Force
+          if (-not (Test-Path "$env:RUNNER_TEMP/Super-Bear-Rush-Windows-playtest.zip")) { throw "Windows playtest archive missing" }
       - uses: actions/upload-artifact@v4
         with:
           name: Super-Bear-Rush-Windows-playtest
-          path: builds/windows/
+          path: ${{ runner.temp }}/Super-Bear-Rush-Windows-playtest.zip
           if-no-files-found: error
           retention-days: 14
