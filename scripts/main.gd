@@ -2050,6 +2050,7 @@ func _run_smoke() -> void:
 		if int(sample_bloodline["world_id"]) != sample_world_id:
 			cosmos_mapping_ok = false
 	print("SMOKE cosmos_bloodline_world_mapping=", cosmos_mapping_ok)
+	assert(cosmos_mapping_ok, "Portal bloodline must belong to the destination world")
 	var start_z := player.global_position.z
 	print("SMOKE pickups=", get_tree().get_nodes_in_group("pickup").size(),
 		" enemies=", get_tree().get_nodes_in_group("enemy").size(),
