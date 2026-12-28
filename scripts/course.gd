@@ -71,8 +71,8 @@ var _flag_done := false
 var _bonk_ready_at := 0.0
 var _t := 0.0
 
-# ROUND 9 state: enterable buildings, explorable items, wild puffles,
-# the battle buddy, the boss and the portal.
+# ROUND 9 state: enterable buildings, explorable items, Den-keepsake
+# Puffle extraction, the bear-only boss and the portal.
 var _buildings: Array = [] ## {name, min: Vector2, max: Vector2, roof_top, roof_bodies}
 var _last_interior := ""
 var _items: Array[Area3D] = []
@@ -115,8 +115,8 @@ var _portal_center := Vector3(3.6, 3.6, -93.0)
 ## its ceiling here ({name, min, max, y}); ceiling_overhead() is
 ## what the smoke suite asks while the bear stands inside.
 var _ceilings: Array = []
-## COMPANION PUFFLES state: wild companions in secret spots, the
-## Glitch Nest, and the companion battle buddy's mastered flag.
+## COMPANION PUFFLES state: wild keepsakes in secret spots and the
+## Glitch Nest used for Den-care mastery; no level followers.
 var _companions: Array = [] ## {node, spot, id, home, ground_y, trust, state, generation, respawn_pending, treated}
 var _buddy_mastered := false
 var _sparkle_cd := 5.0
@@ -617,7 +617,7 @@ func _catch_sequence(node: Node3D, type_id: String) -> void:
 	tw.tween_callback(node.queue_free)
 	emit_signal("puffle_caught", type_id)
 
-## A little poof of sparkles (used by catches and buddy skills).
+## A little poof of sparkles (used by catches and environmental effects).
 func _burst(at: Vector3, col: Color, count: int = 7) -> void:
 	for i in range(count):
 		var s := SBRUtil.sphere(0.06, SBRUtil.mat(col, 0.4, 1.2))
@@ -979,8 +979,8 @@ func _skill_shot(from: Vector3, to: Vector3, col: Color) -> void:
 	tw.tween_property(s, "position", to, 0.28).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	tw.tween_callback(s.queue_free)
 
-## Squash a blob enemy flat (the stomp's visual, shared with the
-## buddy's fire spit). `credit` pays the stomp coin like a stomp.
+## Squash a blob enemy flat (the stomp's visual). `credit` pays the
+## stomp coin like a stomp.
 func _defeat_enemy(enemy: Area3D, credit: bool) -> void:
 	_enemies.erase(enemy)
 	var tw := create_tween()
@@ -2812,7 +2812,7 @@ func lower_flag() -> void:
 ## plaza. Readable fight, three patterns: a telegraphed CHARGE, a
 ## HOP whose landing sends a shockwave, and SUMMONING two blob
 ## minions. The bear hurts it by rolling into it or pouncing on
-## it; the buddy's skills hurt or stun it too. When it falls, the
+## it through the bear's own movement and attacks. When it falls, the
 ## stone gate to the flag drops and the portal lights.
 ## STANDING LEVEL RULES (Solo): a level WITH a boss — defeat the
 ## boss to light the portal. A level WITHOUT a boss — touching
