@@ -10,6 +10,8 @@ const CourseScript := preload("res://scripts/course.gd")
 const ClimateScript := preload("res://scripts/world_climate.gd")
 const PuffleModelFactoryScript := preload("res://scripts/puffle_model_factory.gd")
 const ArmyverseCosmosScript := preload("res://scripts/armyverse_cosmos.gd")
+const BearStyleScript := preload("res://scripts/bear_style.gd")
+const EndlessRollScript := preload("res://scripts/endless_roll.gd")
 
 var player: CharacterBody3D
 var course: Node3D
@@ -43,6 +45,20 @@ var _boss_fg: ColorRect
 var _arrival_panel: PanelContainer
 var _arrival_until := 0.0
 var _travels := 0
+## Rollo features: trails + bear variants owned/equipped (coins only,
+## saved in the local profile) and the Endless Roll best distance.
+var _owned_trails: Array = ["meadow"]
+var _equipped_trail := "meadow"
+var _owned_variants: Array = ["classic"]
+var _equipped_variant := "classic"
+var _endless_best := 0
+var _endless: Node3D = null
+var _endless_active := false
+var _endless_label: Label
+var _endless_end_layer: CanvasLayer
+var _endless_final_label: Label
+var _style_layer: CanvasLayer
+var _style_box: VBoxContainer
 var _cosmos_world_id := 1
 var caught_count := 0
 var buddy_type := ""
@@ -171,6 +187,11 @@ func _ready() -> void:
 	player.connect("power_changed", _on_power_changed)
 	player.connect("health_changed", _on_health_changed)
 	player.connect("health_depleted", _on_health_depleted)
+	_endless = EndlessRollScript.new()
+	add_child(_endless)
+	_endless.connect("coin_collected", _on_endless_coin)
+	_endless.connect("run_ended", _on_endless_ended)
+	_apply_bear_style()
 	camera = Camera3D.new()
 	camera.fov = 55.0
 	add_child(camera)
@@ -433,6 +454,17 @@ func _build_hud() -> void:
 	_puffle_label.label_settings = style
 	_puffle_label.position = Vector2(26, 108)
 	layer.add_child(_puffle_label)
+	_endless_label = Label.new()
+	_endless_label.text = ""
+	var endless_style := LabelSettings.new()
+	endless_style.font_size = 26
+	endless_style.font_color = Color(1, 1, 1)
+	endless_style.outline_size = 8
+	endless_style.outline_color = Color(0.16, 0.08, 0.03)
+	_endless_label.label_settings = endless_style
+	_endless_label.position = Vector2(330, 60)
+	_endless_label.visible = false
+	layer.add_child(_endless_label)
 	var title := Label.new()
 	title.text = "SUPER BEAR RUSH 3D — PROOF COURSE"
 	var ts := LabelSettings.new()
@@ -685,6 +717,18 @@ func _show_start_screen() -> void:
 	controls.add_theme_font_size_override("font_size", 21)
 	controls.pressed.connect(_show_controls_card)
 	stack.add_child(controls)
+
+	var endless_btn := _make_menu_button("ENDLESS ROLL")
+	endless_btn.custom_minimum_size = Vector2(270, 54)
+	endless_btn.add_theme_font_size_override("font_size", 21)
+	endless_btn.pressed.connect(_start_endless)
+	stack.add_child(endless_btn)
+
+	var style_btn := _make_menu_button("BEAR STYLE")
+	style_btn.custom_minimum_size = Vector2(270, 54)
+	style_btn.add_theme_font_size_override("font_size", 21)
+	style_btn.pressed.connect(_show_style_panel)
+	stack.add_child(style_btn)
 
 	var quit := _make_menu_button("QUIT GAME")
 	quit.custom_minimum_size = Vector2(220, 48)
@@ -1381,7 +1425,7 @@ func _claim_lucky_drop(choice: int, status: Label, choices: Array[Button]) -> vo
 	_daily_lucky_day = today
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
-	var reward := [30, 45, 60, 90][rng.randi_range(0, 3)]
+	var reward: int = [30, 45, 60, 90][rng.randi_range(0, 3)]
 	coins += reward
 	_grant_xp(40, "Daily Lucky Drop")
 	_update_hud()
@@ -1413,6 +1457,199 @@ func _return_to_title() -> void:
 	get_tree().paused = false
 	_paused = false
 	get_tree().reload_current_scene()
+
+# ------------------------------------------------- Rollo features: trails,
+# bear variants and Endless Roll. Everything is earned with coins found
+# in play — no real money, no shop outside the game, no server.
+
+func _apply_bear_style() -> void:
+	if player == null:
+		return
+	player.call("apply_variant", BearStyleScript.variant_by_id(_equipped_variant))
+	player.call("set_trail", BearStyleScript.trail_by_id(_equipped_trail))
+
+func _start_endless() -> void:
+	if not _menu_active:
+		return
+	_menu_active = false
+	_start_layer.visible = false
+	_hud_layer.visible = true
+	_begin_endless_run()
+
+func _begin_endless_run() -> void:
+	_endless_active = true
+	if _endless_end_layer != null:
+		_endless_end_layer.visible = false
+	_endless.call("begin", player)
+	player.set_physics_process(true)
+	player.set("input_enabled", true)
+	player.set("auto_forward", true)
+	player.set("endless_steer", true)
+	player.set("roll_speed_scale", 1.0)
+	player.call("set_rolling", true)
+	_endless_label.visible = true
+	_update_endless_label()
+
+func _update_endless_label() -> void:
+	if _endless_label != null and _endless != null:
+		_endless_label.text = "ENDLESS  %d m    BEST  %d m    %s" % [int(float(_endless.get("distance"))), _endless_best, String(_endless.get("band_name"))]
+
+func _on_endless_coin() -> void:
+	coins += 1
+	_update_hud()
+
+func _on_endless_ended(distance: float) -> void:
+	_endless_active = false
+	player.set("auto_forward", false)
+	player.set("endless_steer", false)
+	player.set("roll_speed_scale", 1.0)
+	player.call("set_rolling", false)
+	player.velocity = Vector3.ZERO
+	player.global_position = EndlessRollScript.SPAWN + Vector3(0, 0.2, 0)
+	player.set_physics_process(false)
+	_endless_label.visible = false
+	if int(distance) > _endless_best:
+		_endless_best = int(distance)
+	_save_profile()
+	_update_hud()
+	_show_endless_end(distance)
+
+func _show_endless_end(distance: float) -> void:
+	if _endless_end_layer == null:
+		_endless_end_layer = CanvasLayer.new()
+		_endless_end_layer.layer = 30
+		add_child(_endless_end_layer)
+		var shade := ColorRect.new()
+		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		shade.color = Color(0.035, 0.055, 0.10, 0.72)
+		_endless_end_layer.add_child(shade)
+		var center := CenterContainer.new()
+		center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_endless_end_layer.add_child(center)
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 16)
+		center.add_child(box)
+		_endless_final_label = Label.new()
+		_endless_final_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_endless_final_label.add_theme_font_size_override("font_size", 34)
+		_endless_final_label.add_theme_color_override("font_color", Color(1, 1, 1))
+		box.add_child(_endless_final_label)
+		var again := _make_menu_button("ROLL AGAIN")
+		again.custom_minimum_size = Vector2(270, 54)
+		again.pressed.connect(_begin_endless_run)
+		box.add_child(again)
+		var title_btn := _make_menu_button("BACK TO TITLE")
+		title_btn.custom_minimum_size = Vector2(270, 54)
+		title_btn.pressed.connect(_return_to_title)
+		box.add_child(title_btn)
+	_endless_final_label.text = "ENDLESS ROLL\nYOU ROLLED %d m\nBEST  %d m" % [int(distance), _endless_best]
+	_endless_end_layer.visible = true
+
+func _show_style_panel() -> void:
+	if _style_layer == null:
+		_style_layer = CanvasLayer.new()
+		_style_layer.layer = 30
+		add_child(_style_layer)
+		var shade := ColorRect.new()
+		shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		shade.color = Color(0.035, 0.055, 0.10, 0.85)
+		_style_layer.add_child(shade)
+		var center := CenterContainer.new()
+		center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_style_layer.add_child(center)
+		var panel := PanelContainer.new()
+		center.add_child(panel)
+		var scroll := ScrollContainer.new()
+		scroll.custom_minimum_size = Vector2(680, 560)
+		panel.add_child(scroll)
+		_style_box = VBoxContainer.new()
+		_style_box.add_theme_constant_override("separation", 8)
+		_style_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scroll.add_child(_style_box)
+	_refresh_style_panel()
+	_style_layer.visible = true
+
+func _style_header(text: String) -> void:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", 22)
+	l.add_theme_color_override("font_color", Color(1.0, 0.80, 0.30))
+	_style_box.add_child(l)
+
+func _style_row(name_text: String, price: int, owned: bool, equipped: bool, action: Callable) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	var l := Label.new()
+	l.text = name_text
+	l.custom_minimum_size = Vector2(430, 0)
+	l.add_theme_font_size_override("font_size", 19)
+	row.add_child(l)
+	var b := Button.new()
+	b.custom_minimum_size = Vector2(190, 40)
+	b.add_theme_font_size_override("font_size", 17)
+	if equipped:
+		b.text = "ON"
+		b.disabled = true
+	elif owned:
+		b.text = "EQUIP"
+		b.pressed.connect(action)
+	elif coins >= price:
+		b.text = "BUY  %d COINS" % price
+		b.pressed.connect(action)
+	else:
+		b.text = "NEED %d COINS" % price
+		b.disabled = true
+	row.add_child(b)
+	_style_box.add_child(row)
+
+func _refresh_style_panel() -> void:
+	for c in _style_box.get_children():
+		c.queue_free()
+	var coins_label := Label.new()
+	coins_label.text = "YOUR COINS: %d   —   everything here is earned by playing. Nothing costs real money." % coins
+	coins_label.add_theme_font_size_override("font_size", 17)
+	_style_box.add_child(coins_label)
+	_style_header("GROUND TRAILS")
+	for t in BearStyleScript.trails():
+		var id := String(t["id"])
+		_style_row(String(t["name"]), int(t["price"]), _owned_trails.has(id), _equipped_trail == id, _buy_or_equip_trail.bind(id))
+	_style_header("BEAR LOOKS")
+	for v in BearStyleScript.variants():
+		var id := String(v["id"])
+		_style_row(String(v["name"]), int(v["price"]), _owned_variants.has(id), _equipped_variant == id, _buy_or_equip_variant.bind(id))
+	var close_btn := Button.new()
+	close_btn.text = "CLOSE"
+	close_btn.custom_minimum_size = Vector2(190, 44)
+	close_btn.pressed.connect(func() -> void: _style_layer.visible = false)
+	_style_box.add_child(close_btn)
+
+func _buy_or_equip_trail(id: String) -> void:
+	var def := BearStyleScript.trail_by_id(id)
+	if not _owned_trails.has(id):
+		var price := int(def["price"])
+		if coins < price:
+			return
+		coins -= price
+		_owned_trails.append(id)
+	_equipped_trail = id
+	_save_profile()
+	_update_hud()
+	_apply_bear_style()
+	_refresh_style_panel()
+
+func _buy_or_equip_variant(id: String) -> void:
+	var def := BearStyleScript.variant_by_id(id)
+	if not _owned_variants.has(id):
+		var price := int(def["price"])
+		if coins < price:
+			return
+		coins -= price
+		_owned_variants.append(id)
+	_equipped_variant = id
+	_save_profile()
+	_update_hud()
+	_apply_bear_style()
+	_refresh_style_panel()
 
 func _show_quit_confirmation() -> void:
 	var dialog := ConfirmationDialog.new()
@@ -1626,6 +1863,19 @@ func _load_profile() -> void:
 	var saved_companions = data.get("companions", [])
 	if saved_companions is Array:
 		_companions = saved_companions.duplicate(true)
+	for id in data.get("owned_trails", []):
+		if not _owned_trails.has(String(id)):
+			_owned_trails.append(String(id))
+	_equipped_trail = String(data.get("equipped_trail", _equipped_trail))
+	if not _owned_trails.has(_equipped_trail):
+		_equipped_trail = "meadow"
+	for id in data.get("owned_variants", []):
+		if not _owned_variants.has(String(id)):
+			_owned_variants.append(String(id))
+	_equipped_variant = String(data.get("equipped_variant", _equipped_variant))
+	if not _owned_variants.has(_equipped_variant):
+		_equipped_variant = "classic"
+	_endless_best = maxi(0, int(data.get("endless_best", 0)))
 	caught_count = _caught_ids.size()
 
 func _save_profile() -> void:
@@ -1644,7 +1894,12 @@ func _save_profile() -> void:
 		"extracted_spots": _extracted_spots.keys(),
 		"daily_lucky_day": _daily_lucky_day,
 		"portal_travels": _travels,
-		"cosmos_world_id": _cosmos_world_id
+		"cosmos_world_id": _cosmos_world_id,
+		"owned_trails": _owned_trails,
+		"equipped_trail": _equipped_trail,
+		"owned_variants": _owned_variants,
+		"equipped_variant": _equipped_variant,
+		"endless_best": _endless_best
 	}
 	var file := FileAccess.open(PROFILE_SAVE_PATH, FileAccess.WRITE)
 	if file != null:
@@ -2004,6 +2259,9 @@ func _process(delta: float) -> void:
 		play_static_duet()
 	_update_seen()
 	_sync_course_habitat()
+	if _endless_active and _endless != null:
+		player.set("roll_speed_scale", EndlessRollScript.speed_scale_for_distance(float(_endless.get("distance"))))
+		_update_endless_label()
 	var now := Time.get_ticks_msec() / 1000.0
 	if _msg_label.visible and now > _msg_until:
 		_msg_label.visible = false
@@ -2363,15 +2621,21 @@ func _run_smoke() -> void:
 	player.call("reset_health")
 	var hp_max0 := int(player.get("max_health"))
 	var foes_left := get_tree().get_nodes_in_group("enemy")
-	var foe9 := foes_left[0] as Node3D
-	player.global_position = Vector3(foe9.global_position.x, 0.3, foe9.global_position.z)
-	player.velocity = Vector3.ZERO
 	var dmg_taken := false
-	for i in range(90):
-		await get_tree().physics_frame
-		if int(player.get("health")) < hp_max0:
-			dmg_taken = true
-			break
+	if foes_left.is_empty():
+		# Earlier steps can roll through every enemy on a lucky run;
+		# indexing [0] here crashed the smoke run and left the game
+		# hanging instead of reporting. Guard it and say so honestly.
+		print("SMOKE damage_taken=false no_enemy_left=true")
+	else:
+		var foe9 := foes_left[0] as Node3D
+		player.global_position = Vector3(foe9.global_position.x, 0.3, foe9.global_position.z)
+		player.velocity = Vector3.ZERO
+		for i in range(90):
+			await get_tree().physics_frame
+			if int(player.get("health")) < hp_max0:
+				dmg_taken = true
+				break
 	print("SMOKE damage_taken=", dmg_taken, " health=", player.get("health"), "/", hp_max0)
 	# the Berry Bunch inside house B1 mends the heart back
 	player.global_position = Vector3(34.2, 0.4, -43.6)
@@ -2713,6 +2977,41 @@ func _run_smoke() -> void:
 	for i in range(50):
 		await get_tree().physics_frame
 	print("SMOKE flag_cleared=", cleared, " coins=", coins, " stars=", star_coins)
+	# Rollo features: trail paints behind a rolling bear, variants and
+	# trails are in the catalog, and Endless Roll streams its segments,
+	# recycles them and racks up distance with no finish line.
+	print("SMOKE rollo_trails=", BearStyleScript.trails().size(), " rollo_variants=", BearStyleScript.variants().size())
+	player.call("apply_variant", BearStyleScript.variant_by_id("frost"))
+	player.call("set_trail", BearStyleScript.trail_by_id("ember"))
+	player.global_position = Vector3(0, 0.3, 3.2)
+	player.velocity = Vector3.ZERO
+	player.set("auto_forward", true)
+	player.call("set_rolling", true)
+	for i in range(40):
+		await get_tree().physics_frame
+	var trail_pts := int(player.call("trail_point_count"))
+	print("SMOKE rollo_trail_points=", trail_pts, " trail_ok=", trail_pts > 5)
+	player.call("set_rolling", false)
+	player.set("auto_forward", false)
+	_endless.call("begin", player)
+	player.global_position = Vector3(600, 0.4, -280)
+	player.velocity = Vector3.ZERO
+	player.set("auto_forward", true)
+	player.set("endless_steer", true)
+	player.call("set_rolling", true)
+	for i in range(240):
+		await get_tree().physics_frame
+		player.set("roll_speed_scale", EndlessRollScript.speed_scale_for_distance(float(_endless.get("distance"))))
+	var endless_dist := float(_endless.get("distance"))
+	var endless_segs := int(_endless.call("segment_count"))
+	print("SMOKE rollo_endless_segments=", endless_segs, " rollo_endless_distance=", endless_dist, " endless_ok=", endless_dist > 300.0 and endless_segs == 6)
+	player.set("auto_forward", false)
+	player.set("endless_steer", false)
+	player.set("roll_speed_scale", 1.0)
+	player.call("set_rolling", false)
+	_endless.call("stop")
+	player.global_position = Vector3(0, 0.2, 3.2)
+	player.velocity = Vector3.ZERO
 	print("SMOKE_DONE")
 	get_tree().quit()
 
