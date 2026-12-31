@@ -9,6 +9,8 @@ extends CharacterBody3D
 ## The vendored Armyverse bear GLB was rejected as the player: it is a
 ## realistic quadruped wild bear (see report), not this upright character.
 
+const BearTrailScript := preload("res://scripts/bear_trail.gd")
+
 const SPEED := 6.4
 const ROLL_SPEED := 9.6 ## tucked roll is faster than running (Puffle-style)
 const ACCEL_GROUND := 42.0
@@ -19,6 +21,11 @@ const JUMP_VEL := 9.8
 var input_enabled := true
 var auto_forward := false ## smoke-test hook
 var celebrating := false
+## Rollo features: Endless Roll multiplies the tucked roll speed with
+## roll_speed_scale, and endless_steer keeps the bear tucked while the
+## player steers with the normal left/right input.
+var roll_speed_scale := 1.0
+var endless_steer := false
 var knockback := Vector3.ZERO
 var invuln_until := -1.0
 var rolling := false ## tucked into a ball: faster, and rolling HITS enemies
@@ -62,6 +69,10 @@ var _power_scale := 1.0
 var _power_scale_target := 1.0
 var _ss_current := Vector3.ONE
 var _red_mat: Material
+var _fur_mat: Material
+var _fur_dark_mat: Material
+var _belly_mat: Material
+var _trail: Node3D
 var _fire_mat: Material
 var _scarf_parts: Array[MeshInstance3D] = []
 var _shoe_parts: Array[MeshInstance3D] = []
@@ -87,6 +98,8 @@ func _ready() -> void:
 	add_child(shape)
 	floor_snap_length = 0.35
 	_build_bear()
+	_trail = BearTrailScript.new()
+	add_child(_trail)
 
 func _build_bear() -> void:
 	_visual = Node3D.new()
@@ -95,6 +108,9 @@ func _build_bear() -> void:
 	var brown := SBRUtil.outlined_mat(Color(0.42, 0.25, 0.13), 0.016)
 	var brown_dark := SBRUtil.outlined_mat(Color(0.33, 0.19, 0.10), 0.016)
 	var cream := SBRUtil.outlined_mat(Color(0.96, 0.87, 0.72), 0.012)
+	_fur_mat = brown
+	_fur_dark_mat = brown_dark
+	_belly_mat = cream
 	var red := SBRUtil.outlined_mat(Color(0.85, 0.16, 0.16), 0.016)
 	var salmon := SBRUtil.outlined_mat(Color(0.92, 0.38, 0.36), 0.008)
 	var dark := SBRUtil.outlined_mat(Color(0.10, 0.07, 0.05), 0.006)
@@ -346,6 +362,9 @@ func _physics_process(delta: float) -> void:
 			iz = Input.get_axis("move_forward", "move_back")
 		else:
 			iz = -1.0
+			if endless_steer:
+				# Endless Roll: stay tucked and auto-roll, but steer
+				ix = Input.get_axis("move_left", "move_right")
 		dir = Vector3(ix, 0, iz)
 		if dir.length() > 1.0:
 			dir = dir.normalized()
@@ -360,7 +379,7 @@ func _physics_process(delta: float) -> void:
 	if swimming and not was_swimming:
 		_make_splash(surface)
 	# tuck & roll toggle (Shift / K / gamepad X); water and celebrating cancel it
-	if input_enabled and not celebrating and Input.is_action_just_pressed("roll"):
+	if input_enabled and not celebrating and not endless_steer and Input.is_action_just_pressed("roll"):
 		set_rolling(not rolling)
 	if swimming and rolling:
 		set_rolling(false)
@@ -384,7 +403,7 @@ func _physics_process(delta: float) -> void:
 	# while tucked, the jump button UNCURLS instead of jumping
 	if input_enabled and not celebrating:
 		if Input.is_action_just_pressed("jump"):
-			if rolling:
+			if rolling and not endless_steer:
 				# Rock-form roll hop preserves momentum on uncurl.
 				set_rolling(false)
 				if power == "rock":
@@ -418,7 +437,7 @@ func _physics_process(delta: float) -> void:
 		if dir.length() > 0.1:
 			_roll_idle = 0.0
 			var roll_power := 1.35 if power == "rock" else 1.0
-			var rt := dir * (ROLL_SPEED * roll_power * (1.25 if boost_left > 0.0 else 1.0))
+			var rt := dir * (ROLL_SPEED * roll_speed_scale * roll_power * (1.25 if boost_left > 0.0 else 1.0))
 			velocity.x = move_toward(velocity.x, rt.x, 30.0 * delta)
 			velocity.z = move_toward(velocity.z, rt.z, 30.0 * delta)
 		else:
@@ -459,6 +478,9 @@ func _physics_process(delta: float) -> void:
 		_squash = 0.14
 	_was_on_floor = is_on_floor()
 	move_and_slide()
+	# the equipped trail paints while the bear moves on the ground
+	if _trail != null:
+		_trail.call("feed", global_position, is_on_floor() and (rolling or Vector2(velocity.x, velocity.z).length() > 1.2))
 	_animate(delta, dir, now)
 	# timed power countdown + loose projectiles / splash droplets
 	if power_left > 0.0:
@@ -469,6 +491,30 @@ func _physics_process(delta: float) -> void:
 		boost_left -= delta
 		_glow_shell.visible = power == "honey" or boost_left > 0.0
 	_update_projectiles(delta)
+
+## --- Rollo features: ground trails + bear variants -------------------
+## Equip a trail definition from BearStyle (empty dict = no trail).
+func set_trail(def: Dictionary) -> void:
+	if _trail != null:
+		_trail.call("set_style", def)
+
+func trail_point_count() -> int:
+	if _trail == null:
+		return 0
+	return int(_trail.call("point_count"))
+
+## Recolour the bear for a variant from BearStyle. The body, ball form,
+## legs and ears share the same material instances, so one pass here
+## recolours every form the bear takes.
+func apply_variant(v: Dictionary) -> void:
+	if _fur_mat is StandardMaterial3D:
+		(_fur_mat as StandardMaterial3D).albedo_color = v.get("fur", Color(0.42, 0.25, 0.13))
+	if _fur_dark_mat is StandardMaterial3D:
+		(_fur_dark_mat as StandardMaterial3D).albedo_color = v.get("fur_dark", Color(0.33, 0.19, 0.10))
+	if _belly_mat is StandardMaterial3D:
+		(_belly_mat as StandardMaterial3D).albedo_color = v.get("belly", Color(0.96, 0.87, 0.72))
+	if _red_mat is StandardMaterial3D:
+		(_red_mat as StandardMaterial3D).albedo_color = v.get("accent", Color(0.85, 0.16, 0.16))
 
 func set_rolling(on: bool) -> void:
 	if on == rolling:

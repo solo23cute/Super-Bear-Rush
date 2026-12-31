@@ -85,7 +85,7 @@ func _apply_species_palette(root: Node, body: Color, accent: Color, rarity: Stri
 	var glow := rarity in ["mythic", "ancient", "divine", "cosmic", "celestial"]
 	var stack: Array[Node] = [root]
 	while not stack.is_empty():
-		var node := stack.pop_back()
+		var node: Node = stack.pop_back()
 		for child in node.get_children():
 			stack.append(child)
 		if node is MeshInstance3D:

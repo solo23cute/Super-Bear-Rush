@@ -3755,12 +3755,12 @@ func _process(delta: float) -> void:
 	var magnet_active := active_power == "magnet"
 	for power_item in _power_items:
 		if is_instance_valid(power_item) and String(power_item.get_meta("state", "")) == "landed":
-			power_item.position.y = float(power_item.get_meta("base_y")) + sin(_t * 2.3 + float(power_item.get_meta("phase"))) * 0.10
+			power_item.position.y = float(power_item.get_meta("base_y", power_item.position.y)) + sin(_t * 2.3 + float(power_item.get_meta("phase", 0.0))) * 0.10
 			power_item.rotation.y += delta * 1.8
 	for area in _pickups:
 		if is_instance_valid(area):
 			area.rotation.y += delta * 2.4
-			area.position.y = float(area.get_meta("base_y")) + sin(_t * 2.0 + float(area.get_meta("phase"))) * 0.09
+			area.position.y = float(area.get_meta("base_y", area.position.y)) + sin(_t * 2.0 + float(area.get_meta("phase", 0.0))) * 0.09
 			if magnet_active and String(area.get_meta("kind", "")) == "coin":
 				var to_bear := bear.global_position - area.global_position
 				if to_bear.length() < 7.0 and to_bear.length() > 0.2:
@@ -3799,7 +3799,8 @@ func _process(delta: float) -> void:
 			_portal_halo_mat.set_shader_parameter("intensity", 1.0 + sin(_t * 3.2) * 0.25)
 	# ROUND 9: hide the roof of whichever building the bear is
 	# inside, so the camera can see the room
-	var bear := _player()
+	# (reuses the `bear` fetched at the top of _process — a second
+	# `var bear` here was a duplicate-declaration parse error)
 	var inside_now := interior_at(bear.global_position) if bear != null else ""
 	if inside_now != _last_interior:
 		_last_interior = inside_now
@@ -3811,8 +3812,12 @@ func _process(delta: float) -> void:
 						if child is MeshInstance3D:
 							(child as MeshInstance3D).visible = not hide_roof
 	for item in _power_items:
-		if is_instance_valid(item) and String(item.get_meta("state")) == "landed":
-			item.position.y = float(item.get_meta("land_y")) + sin(_t * 2.4 + float(item.get_meta("phase"))) * 0.07
+		if is_instance_valid(item) and String(item.get_meta("state", "")) == "landed":
+			# Dish-spawned items rest at "base_y"; tossed items land at
+			# "land_y". Reading land_y unconditionally errored every
+			# frame for dish items (they never set it).
+			var rest_y := float(item.get_meta("land_y")) if item.has_meta("land_y") else float(item.get_meta("base_y", item.position.y))
+			item.position.y = rest_y + sin(_t * 2.4 + float(item.get_meta("phase", 0.0))) * 0.07
 			item.rotation.y += delta * 2.0
 	for torch in _torches:
 		if is_instance_valid(torch):
