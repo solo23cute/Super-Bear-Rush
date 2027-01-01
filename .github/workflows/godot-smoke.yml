@@ -8,6 +8,7 @@ on:
   pull_request:
     branches:
       - main
+      - "feature/**"
 
 permissions:
   contents: read
@@ -31,6 +32,13 @@ jobs:
           version: 4.4.1
           use-dotnet: false
           include-templates: false
+
+      # A fresh checkout has no .godot global class cache, so without
+      # an import the main script fails to compile and the smoke test
+      # never starts, and the job then idles until the 10-minute timeout.
+      # Import first so global classes resolve before running it.
+      - name: Import project
+        run: godot --headless --import --path .
 
       - name: Run full gameplay smoke test
         run: godot --headless --path . -- --smoke
